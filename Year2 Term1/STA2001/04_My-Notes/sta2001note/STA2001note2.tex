@@ -1,0 +1,435 @@
+\documentclass[11pt,a4paper]{article}
+
+% ============================================================
+% Packages
+% ============================================================
+\usepackage[
+a4paper,
+left=1.8cm,
+right=1.8cm,
+top=2.2cm,
+bottom=2.2cm
+]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{bm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[inline]{enumitem}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{hyperref}
+\usepackage[nameinlink,capitalise]{cleveref}
+\usepackage{enumitem}
+\usepackage{tikz-cd}
+\usepackage{float}
+
+
+\usetikzlibrary{patterns.meta}
+\usetikzlibrary{decorations.pathreplacing}
+\usetikzlibrary{shapes.geometric}
+\usetikzlibrary{positioning}
+
+\setlength{\parindent}{0pt}
+
+% Uncomment the following two lines if you want Chinese text
+% and compile with XeLaTeX.
+% \usepackage[UTF8]{ctex}
+% \setCJKmainfont{FandolSong-Regular}
+
+% ============================================================
+% Hyperref setup
+% ============================================================
+\hypersetup{
+	colorlinks=true,
+	linkcolor=blue!55!black,
+	citecolor=green!45!black,
+	urlcolor=blue!65!black,
+	pdftitle={PDF Tittle},
+	pdfauthor={Your Name}
+}
+
+% ============================================================
+% Boxed theorem and definition
+% ============================================================
+
+% Create the main shared counter through the boxed theorem
+\definecolor{skybg}{HTML}{EAF4FB}
+\definecolor{skyframe}{HTML}{5B9BD5}
+\definecolor{skytitle}{HTML}{2E5F8A}
+
+\newtcbtheorem[number within=section]
+{theorem}{Theorem}
+{
+	enhanced,
+	breakable,
+	boxrule=0.8pt,
+	colback=skybg,
+	colframe=skyframe,
+	colbacktitle=skyframe,
+	coltitle=white,
+	fonttitle=\bfseries,
+	left=8pt,
+	right=8pt,
+	top=8pt,
+	bottom=8pt,
+	before skip=10pt,
+	after skip=10pt
+}
+{thm}
+
+% Definition uses the same counter as theorem
+\definecolor{mintbg}{HTML}{EAF7F0}
+\definecolor{mintframe}{HTML}{4FAE8A}
+\definecolor{minttitle}{HTML}{2E7D5B}
+\definecolor{rodred}{RGB}{190,105,105}
+\definecolor{rodgreen}{RGB}{103,158,119}
+\definecolor{rodblue}{RGB}{105,128,181}
+\definecolor{eigorange}{RGB}{222,151,62}
+\definecolor{gsGreen}{RGB}{55,130,95}
+\definecolor{gsBlue}{RGB}{55,115,190}
+\definecolor{gsRed}{RGB}{190,70,65}
+\definecolor{gsPurple}{RGB}{125,80,160}
+\definecolor{gsOrange}{RGB}{220,145,45}
+\definecolor{normalpurple}{RGB}{125,80,160}
+\definecolor{selfblue}{RGB}{75,120,180}
+\definecolor{unitaryorange}{RGB}{210,135,55}
+\definecolor{overlapgreen}{RGB}{105,160,115}
+
+\newtcbtheorem[use counter from=theorem]
+{definition}{Definition}
+{
+	enhanced,
+	breakable,
+	boxrule=0.8pt,
+	colback=mintbg,
+	colframe=mintframe,
+	colbacktitle=mintframe,
+	coltitle=white,
+	fonttitle=\bfseries,
+	left=8pt,
+	right=8pt,
+	top=8pt,
+	bottom=8pt,
+	before skip=10pt,
+	after skip=10pt
+}
+{def}
+
+% ============================================================
+% Plain theorem environments using the same counter
+% ============================================================
+
+\makeatletter
+
+\theoremstyle{plain}
+\newtheorem{proposition}[tcb@cnt@theorem]{Proposition}
+\newtheorem{lemma}[tcb@cnt@theorem]{Lemma}
+\newtheorem{corollary}[tcb@cnt@theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{example}[tcb@cnt@theorem]{Example}
+
+\theoremstyle{remark}
+\newtheorem{remark}[tcb@cnt@theorem]{Remark}
+
+\makeatother
+
+
+% ============================================================
+% Boxes
+% ============================================================
+
+
+\newtcolorbox{keyidea}{
+	breakable,
+	colback=purple!4,
+	colframe=purple!55!pink,
+	title=Key Idea,
+	fonttitle=\bfseries
+}
+
+\definecolor{coralbg}{HTML}{FDF1EC}
+\definecolor{coralframe}{HTML}{E8926B}
+\definecolor{coraltitle}{HTML}{C05B36}
+
+\newtcolorbox{warningbox}{
+	breakable,
+	colback=coralbg,
+	colframe=coralframe,
+	colbacktitle=coralframe,
+	title=Warning,
+	fonttitle=\bfseries
+}
+
+\definecolor{lavenderbg}{HTML}{F3F0FA}
+\definecolor{lavenderframe}{HTML}{9B8AC4}
+\definecolor{lavendertitle}{HTML}{6C5B9E}
+
+\newtcolorbox{notationbox}[1][Notation]{
+	enhanced,
+	breakable,
+	boxrule=0.8pt,
+	colback=lavenderbg,
+	colframe=lavenderframe,
+	colbacktitle=lavenderframe,
+	coltitle=white,
+	fonttitle=\bfseries,
+	title={#1},
+	left=8pt,
+	right=8pt,
+	top=8pt,
+	bottom=8pt,
+	before skip=10pt,
+	after skip=10pt
+}
+
+\newtcolorbox{derivationbox}{
+	breakable,
+	colback=green!3,
+	colframe=green!45!black,
+	title=Derivation,
+	fonttitle=\bfseries
+}
+
+% ============================================================
+% Commands
+% ============================================================
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\D}{\mathrm{D}}
+\newcommand{\grad}{\nabla}
+\newcommand{\J}{\mathrm{J}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\softmax}{\operatorname{softmax}}
+\newcommand{\ReLU}{\operatorname{ReLU}}
+\newcommand{\ip}[2]{\left\langle #1,#2\right\rangle}
+\newcommand{\froip}[2]{\left\langle #1,#2\right\rangle_F}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\transpose}{^{\mathsf T}}
+\newcommand{\placeholder}[1]{%
+	\par\medskip
+	\noindent
+	\fbox{\parbox{0.95\linewidth}{\textbf{To be completed:} #1}}
+	\par\medskip
+}
+\newcommand{\basisnode}[1]{%
+	\begin{gathered}
+		V\\[-0.3em]
+		{\scriptstyle #1}
+	\end{gathered}
+}
+
+\newcommand{\blockcell}[1]{\rule[-1.5em]{0pt}{3.5em}\mathmakebox[5.5em][c]{#1}}
+% ============================================================
+% Proof style
+% ============================================================
+\renewcommand{\proofname}{\textnormal{\textbf{\underline{Proof}}}}
+
+\newenvironment{solution}
+{\begin{proof}[\textnormal{\textbf{\underline{Sol}}}]}
+	{\end{proof}}
+
+
+\title{\textbf{STA2001 Notes}}
+\author{Francis LU}
+\date{Lecture 2}
+
+\begin{document}
+
+	\maketitle
+
+	\section{Finite Sample Spaces}
+
+	\begin{itemize}
+		\item Let $S = \{w_1, w_2, \ldots, w_N\}$, let $A_i = \{w_i\}$, $i = 1, \ldots, N$, and let $p_i = P(A_i) = P(\{w_i\})$, $i = 1, \ldots, N$.
+
+		\item By axiom A1 we have $p_i \geq 0$.
+
+		\item By axioms A2 and A3, we have
+		\[
+		P(S) = \sum_{i=1}^{N} P(A_i) = \sum_{i=1}^{N} p_i = 1.
+		\]
+
+		\item By axiom A3, for any subset $A$ of $S$, we have
+		\[
+		P(A) = \sum_{i: w_i \in A} p_i.
+		\]
+	\end{itemize}
+
+	\vspace{0.5em}
+
+	\begin{example}
+		$S = \{w_1, \ldots, w_N\}$, $A_i = \{w_i\}$, $i = 1, \ldots, N$.
+		\begin{itemize}
+			\item What if all the outcomes are equally likely?
+
+			\item Then $p_i = P(A_i) = p$ for every $i = 1, \ldots, N$ and $1 = \sum_{i=1}^{N} p_i = Np$ so $p = 1/N$, and $P(A)$ is equal to the number of elements of $A$ divided by $N$.
+
+			\item Or you can think that for an event $A$
+			\[
+			P(A) := \frac{|A|}{|S|}.
+			\]
+		\end{itemize}
+	\end{example}
+
+	\section{Counting Techniques}
+
+	For equally likely outcomes, the key question is: \textbf{how do we count the number of outcomes in the sample space and in events?} This section introduces several fundamental counting methods.
+
+	\vspace{0.5em}
+
+	\begin{example}[Toy Example]
+		Consider the set $C = \{c_1, c_2, c_3\}$ and list all possible \textbf{orderings} consisting of two elements of $C$.
+		\begin{itemize}
+			\item \textbf{With replacement:}
+			$c_1c_1,\; c_1c_2,\; c_1c_3,\; c_2c_1,\; c_2c_2,\; c_2c_3,\; c_3c_1,\; c_3c_2,\; c_3c_3$
+
+			There are $9 = 3^2$ orderings with replacement.
+
+			\item \textbf{Without replacement:}
+			Remove $c_ic_i$ for $i=1,2,3$, so there are $6$ orderings without replacement.
+
+			\item \textbf{Subsets:}
+			$\{c_1,c_2\},\;\{c_1,c_3\},\;\{c_2,c_3\}$ --- there are $3$ subsets of size two.
+		\end{itemize}
+		This simple example introduces three core concepts: permutations with replacement, permutations without replacement, and combinations (subsets).
+	\end{example}
+
+	% ──────────────────────────────────────────────
+	\subsection{Multiplication Principle}
+	% ──────────────────────────────────────────────
+
+	\begin{theorem}{Multiplication Principle}{thm:mult}
+		If an experiment $E$ can be decomposed into two \textbf{sequential} independent experiments $E_1$ and $E_2$, where $E_1$ has $n_1$ outcomes and $E_2$ has $n_2$ outcomes, then $E$ has $n_1 n_2$ outcomes in total.
+	\end{theorem}
+
+	\vspace{0.3em}
+
+	\begin{keyidea}
+		\textbf{Intuition:} For each outcome of $E_1$, there are $n_2$ possibilities for $E_2$, so the total number is
+		\[
+		\underbrace{n_2 + n_2 + \cdots + n_2}_{n_1 \text{ terms}} = n_1 \cdot n_2.
+		\]
+	\end{keyidea}
+
+	\vspace{0.3em}
+
+	\begin{example}
+		Rolling two dice: the first die has $6$ outcomes, the second has $6$ outcomes, so by the multiplication principle there are $6 \times 6 = 36$ outcomes.
+	\end{example}
+
+	% ──────────────────────────────────────────────
+	\subsection{Counting with Replacement}
+	% ──────────────────────────────────────────────
+
+	For a set of size $n$, consider the collection of all possible orderings of length $r$ \textbf{with replacement}, i.e. elements appearing in an ordering \textbf{can} be repeated.
+
+	\vspace{0.3em}
+
+	\begin{proposition}
+		There are $n^r$ orderings if we allow replacements.
+	\end{proposition}
+
+	\begin{proof}
+		We have $n$ choices for every position, giving rise to $n^r$ choices by the multiplication principle.
+	\end{proof}
+
+	\vspace{0.3em}
+
+	\begin{remark}
+		Here $r$ is not restricted to be smaller than $n$.
+	\end{remark}
+
+	% ──────────────────────────────────────────────
+	\subsection{Counting without Replacement}
+	% ──────────────────────────────────────────────
+
+	For a set of size $n$, consider the collection of all possible orderings of length $r$ \textbf{without replacement}, i.e. elements appearing in an ordering \textbf{cannot} be repeated.
+
+	\vspace{0.3em}
+
+	\begin{definition}{Permutation}{def:perm}
+		There are $_nP_r = \frac{n!}{(n-r)!}$ orderings without replacements. The term $_nP_r$ is also known as the number of \textbf{permutations} of $r$ objects out of $n$.
+	\end{definition}
+
+	\begin{proof}
+		There are $n$ choices for the first element, $n-1$ choices for the second element, and $n+1-r$ choices for the $r$-th element, for a total of $n(n-1)\cdots(n+1-r) = \frac{n!}{(n-r)!}$.
+	\end{proof}
+
+	\vspace{0.3em}
+
+	\begin{remark}
+		In particular, there are $n! = n(n-1)\cdots 1$ ways of ordering $n$ elements without replacement. This results from setting $r = n$, and the fact that $0!$ is defined as $1$.
+	\end{remark}
+
+	% ──────────────────────────────────────────────
+	\subsection{Combinations (Subsets)}
+	% ──────────────────────────────────────────────
+
+	Sometimes we are only interested in the number of subsets (or \textbf{combinations}) of size $r$ from a set of size $n \geq r$.
+
+	\vspace{0.3em}
+
+	\begin{definition}{Combination}{def:comb}
+		The number of subsets of size $r$ from a set of size $n$ is
+		\[
+		_nC_r = \frac{_nP_r}{r!} = \frac{n!}{(n-r)!\,r!} = \binom{n}{r}.
+		\]
+	\end{definition}
+
+	\begin{proof}
+		First, choose $r$ elements without replacement. Since $\{s_1, s_2, \ldots, s_r\} = \{s_{i_1}, \ldots, s_{i_r}\}$ for any ordering of $\{s_1, s_2, \ldots, s_r\}$, once you choose $r$ elements, any orderings are equal. Since each such subset can be ordered in $r!$ ways, it follows that there are $\frac{_nP_r}{r!} = \frac{n!}{(n-r)!\,r!} = \binom{n}{r}$ subsets of size $r$ from a set of size $n$.
+	\end{proof}
+
+	\vspace{0.3em}
+
+	\begin{keyidea}
+		\textbf{Permutations vs. Combinations:}
+		\begin{itemize}
+			\item \textbf{Permutation:} order matters, $AB \neq BA$
+			\item \textbf{Combination:} order does not matter, $\{A,B\} = \{B,A\}$
+		\end{itemize}
+	\end{keyidea}
+
+	\vspace{0.3em}
+
+	\begin{example}
+		Choose $3$ people from $5$ to form a committee:
+		\begin{itemize}
+			\item If they hold different positions (chair, secretary, treasurer), it is a permutation: $_5P_3 = \frac{5!}{2!} = 60$.
+			\item If positions are not distinguished, it is a combination: $_5C_3 = \frac{5!}{2!\,3!} = 10$.
+		\end{itemize}
+	\end{example}
+
+	% ──────────────────────────────────────────────
+	\subsection{Multinomial Coefficients}
+	% ──────────────────────────────────────────────
+
+	We can think of $\binom{n}{r}$ as the number of arrangements of $n$ objects into \textbf{two cells}, one containing $r$ elements and the other containing $n - r$ elements. This can be generalized to more cells.
+
+	\vspace{0.3em}
+
+	\begin{example}
+		In how many ways can we arrange $n$ objects into \textbf{three cells} with the first cell having $n_1$ elements, the second cell having $n_2$ elements, and the third $n - n_1 - n_2$ elements?
+	\end{example}
+
+	\begin{proof}[Solution]
+		\begin{enumerate}
+			\item First, arrange $n$ objects into two cells, one with $n_1$ elements and the other with $n - n_1$ elements. The answer is $\displaystyle\binom{n}{n_1}$.
+
+			\item Now, there are $\displaystyle\binom{n - n_1}{n_2}$ ways to arrange the remaining $n - n_1$ objects into two cells, one of size $n_2$ and the other of size $n - n_1 - n_2$.
+
+			\item Thus, altogether there are
+			\[
+			\binom{n}{n_1}\binom{n - n_1}{n_2}
+			= \frac{n!}{n_1!(n - n_1)!} \cdot \frac{(n - n_1)!}{n_2!(n - n_1 - n_2)!}
+			= \frac{n!}{n_1!\, n_2!\, (n - n_1 - n_2)!}
+			\]
+			ways to arrange the objects.
+		\end{enumerate}
+		This easily generalizes to more than three cells.
+	\end{proof}
+
+\end{document}

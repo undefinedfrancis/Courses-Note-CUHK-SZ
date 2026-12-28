@@ -1,0 +1,596 @@
+% PHY1001 第一讲笔记正文（Chapter 01: Units, Physical Quantities, and Vectors）
+% 本文件是 professor_artifact_create 生成的输出副本，在此写入真正的 LaTeX 内容。
+% 共享模板 main.tex 未被修改。
+% 单位约去记号 \cancel（用于链式换算）。本文件在 \begin{document} 之后被 \input，
+% 因此不能在此用 \RequirePackage；改在 main.tex 中载入（见 main.tex 的 professor-note-requires 行）。
+\providecommand{\va}[1]{\mathbf{#1}}
+\providecommand{\vu}[1]{\hat{\mathbf{#1}}}
+
+\section*{概述}
+本讲是整门课的测量与矢量语言基础，对应讲义第 1--61 页（另有第 62--64 页的选读内容）。全讲分为四条线。
+
+第一条线回答“为什么物理必须先有测量标准”，并给出一个好标准应满足的两条性质：可复现与不随时间变化。第二条线逐条给出 SI 基本单位的现行定义与历史标准，重点是时间（铯-133 振荡）、长度（真空光速）、质量（碳-12 原子质量单位 $\mathrm{u}$），三者的共同逻辑是“从实物标准转向自然常数”。第三条线处理量的计算实务：单位换算（换算因子等于 1）与密度这一导出量的应用，以及不确定度与有效数字的规则和数量级估算。第四条线是矢量：矢量与标量的分界、几何法加减、分量与单位矢量、逐轴相加，以及点乘与叉乘的完整分量推导。
+
+本笔记对讲义中的三道例题给出了逐步计算与数值验证，并在末尾单列了未解决的缺口。
+
+\section*{材料范围}
+覆盖 \texttt{PHY1001/01\_Lectures/Chapter 01.pdf} 全部 64 个物理页：第 1--10 页（课程信息、考核与周历）、第 11--13 页（物理与牛顿力学引入）、第 14--61 页（Chapter 1 正文）、第 62--64 页（三重积图与选读内容）。其中第 26、27、28、30、57、62 页没有文字层，已通过渲染页面图像实际查看后记录；第 20 页“七个基本量与 SI 单位”表格、第 31 页“单位词头”表格以图片形式存在且未读到内容，本笔记不补写这两张表。
+
+\section*{一、为什么需要测量与标准}
+
+物理与工程建立在物理量的精确测量之上，因此必须先有测量的标准与单位。讲义给出三条主线。
+
+\textbf{第一条：物理量离开单位就没有意义}（A physical quantity without a unit is meaningless）。写“长度 $=3$”而不写单位，这句话不携带任何可比较的信息。
+
+\textbf{第二条：一个好的标准（Good Standard）要同时满足两条要求。}
+
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{可复现（accessible）}：任何人、任何时候都能重新做出它，并据此做精确测量。
+  \item \textbf{不随时间变化（invariable）}：否则今天的测量与明天的测量无法比较。
+\end{itemize}
+
+这两条不是形式要求，它们解释了后面每一次标准换代的原因：旧标准之所以被替换，都是因为它们在某一条上失守。
+
+\textbf{第三条：科学对精度的需求推动了标准的改变。} 讲义用全球定位系统（GPS）说明：GPS 依赖卫星上的原子钟计时，若时钟精度不足，定位误差会累积到完全不可用。结论是，即使很小的百分比误差也能带来惊人的后果。
+
+\begin{professorkey}[重点]
+单位标准是物理可比较性的\textbf{前提}，不是附带的约定。后面所有运动学与动力学公式，都是在这个单位体系里才成立的定量陈述。
+\end{professorkey}
+
+\section*{二、SI 七个基本量与三个基本单位的定义}
+
+1971 年，第 14 届国际计量大会（General Conference on Weights and Measures）选定\textbf{七个量作为基本量（base quantities）}，构成\textbf{国际单位制}（SI，来自法语 \textit{Système International}，通称 metric system）的基础。其余物理量都由这七个基本量导出。
+
+讲义在第 20 页以速度和功率为例说明“导出”的含义。速度 $V=\text{距离}/\text{时间}$，单位 $\mathrm{m/s}$；功率则逐级代入定义：
+
+\begin{equation*}
+P=\frac{W}{t}=\frac{F\,S}{t}=\frac{m\,a\,S}{t}=\frac{\mathrm{kg\cdot m/s^2\cdot m}}{\mathrm{s}}=\mathrm{kg\cdot m^2/s^3},
+\qquad 1\ \mathrm{W}=1\ \mathrm{kg\cdot m^2/s^3}.
+\end{equation*}
+
+其中 $m$ 为质量（kg）、$a$ 为加速度（$\mathrm{m/s^2}$）、$S$ 为距离（m）、$t$ 为时间（s）。
+
+\begin{professornote}[记号提醒]
+讲义第 20 页把 $S$ 用作“距离”的符号，这与后续章节中物理量的常用记号不同。本笔记沿用讲义该页的写法，但读题时请以当前章节的符号定义为准。
+\end{professornote}
+
+课程重点展开长度、时间、质量三个基本单位的定义演变，三者遵循同一条逻辑：\textbf{旧标准依赖实物或天象，因而不够“不变”；新标准依赖自然常数，因而普适且稳定。}
+
+\subsection*{时间（Time）}
+
+过去的标准包括地球自转与石英振动。1967 年，第 13 届国际计量大会采用基于原子钟的标准秒：
+
+\begin{professorkey}[1 秒的定义]
+1 秒等于铯-133（cesium-133）原子发出的、特定波长的光完成 $9\,192\,631\,770$ 次振荡所经历的时间。
+\end{professorkey}
+
+原子钟通过无线电发播时间信号，供其他时钟校准。讲义还给了一个佐证：由原子钟测得的“一天的长度”存在约 $3\ \mathrm{ms}=0.003\ \mathrm{s}$ 的起伏，受潮汐与风影响。这说明的不是地球不稳定，而是原子钟的精度足以分辨地球自转的相对不精确。
+
+\subsection*{长度（Length）}
+
+历史上 1 米曾依次被这样定义：从北极到赤道距离的一千万分之一；保存在法国的铂铱（platinum-iridium）标准米原器；氪-86（Kr-86）某条发射谱线波长的 $1\,650\,763.73$ 倍。
+
+\begin{professorkey}[1 米的定义]
+1 米等于光在真空中于 $1/299\,792\,458$ 秒的时间间隔内传播的路径长度，因此真空中光速 $c=299\,792\,458\ \mathrm{m/s}$。
+\end{professorkey}
+
+\begin{professornote}[易错点]
+$299\,792\,458$ 是一个被约定的\textbf{精确整数}，不是测得的近似值。正因为光速被用来定义米，光速本身没有不确定度；米的不确定度由时间标准承担。
+\end{professornote}
+
+\subsection*{质量（Mass）}
+
+旧标准是一个保存在法国的铂铱圆柱体，即国际千克原器；精确复制品被分发到世界各地，其他质量通过与这些复制品比较来测量。
+
+现行标准转向原子尺度：按国际约定，碳-12 原子的质量被赋予 $12$ 原子质量单位（atomic mass unit，$\mathrm{u}$），其与千克的关系为
+
+\begin{equation*}
+1\ \mathrm{u}=1.6605402\times 10^{-27}\ \mathrm{kg}.
+\end{equation*}
+
+讲义还给出摩尔关系：$1\ \mathrm{u/atom}$ 对应 $1\ \mathrm{g/mol}$ 除以阿伏伽德罗常数（Avogadro's number）$N_A=6.02\times 10^{23}\ \mathrm{/mol}$。
+
+\subsection*{尺度感}
+
+讲义用三张表和一张太阳耀斑照片建立数量级感觉：长度从 $2\times 10^{26}\ \mathrm{m}$（最早形成的星系距离）到 $1\times 10^{-15}\ \mathrm{m}$（质子半径）；时间从 $3\times 10^{40}\ \mathrm{s}$（质子寿命的预言值）到 $1\times 10^{-43}\ \mathrm{s}$（普朗克时间，即大爆炸之后物理定律可被应用的最早时刻）；质量从 $1\times 10^{53}\ \mathrm{kg}$（已知宇宙）到 $9\times 10^{-31}\ \mathrm{kg}$（电子）。这些数值的用途只有一个：让你在估算时敢于下数量级判断。
+
+\begin{professornote}[未读到的内容]
+讲义第 20 页“七个基本量及其 SI 单位”的表格、第 31 页“单位词头（Unit prefixes）”表格在 PDF 中以图片形式存在，文字层没有内容，本笔记未读到这两张表，因此\textbf{不补写}七个基本量的完整单位名与全部词头。
+\end{professornote}
+
+\section*{三、单位换算与密度：把单位当作代数符号}
+
+讲义第 32 页给出换算的核心思想：\textbf{换算因子（conversion factor）是一个等于 1 的单位之比}，用于在单位之间转换；而\textbf{单位像变量与数字一样服从代数运算}。
+
+这个思想的直接推论是：换算可以写成“乘上一串等于 1 的分数，把不要的单位逐级约掉”。以 $72\ \mathrm{km/h}$ 换算为 $\mathrm{m/s}$ 为例：
+
+\begin{align*}
+72\ \frac{\mathrm{km}}{\mathrm{h}}
+&= 72\ \frac{\cancel{\mathrm{km}}}{\cancel{\mathrm{h}}}
+   \times \frac{1000\ \mathrm{m}}{1\ \cancel{\mathrm{km}}}
+   \times \frac{1\ \cancel{\mathrm{h}}}{3600\ \mathrm{s}}
+= \frac{72\times 1000}{3600}\ \frac{\mathrm{m}}{\mathrm{s}}
+= 20\ \frac{\mathrm{m}}{\mathrm{s}} .
+\end{align*}
+
+这里两处操作的合法性来自同一个理由：$1000\ \mathrm{m}/1\ \mathrm{km}=1$、$1\ \mathrm{h}/3600\ \mathrm{s}=1$，乘上去的是 $1$，所以数值没有被改变，被改变的只是数字与单位的配对方式。讲义第 58 页把这一套做法总结为\textbf{链式换算（chain-link conversion）}。
+
+\subsection*{密度：一个导出量的应用}
+
+密度（density）定义为质量除以体积（mass per unit volume）：
+
+\begin{equation*}
+\rho=\frac{m}{V}.
+\end{equation*}
+
+讲义用人民币纸币给了一个完整算例：一张新版 100 元纸币的质量为 $1.15\ \mathrm{g}$，纸币密度为 $966\ \mathrm{kg/m^3}$；现在有一亿元，即 $1\times 10^8$ 元，也就是 $1\times 10^6$ 张。总质量为
+
+\begin{equation*}
+M=10^{6}\ \text{张}\times 1.15\times 10^{-3}\ \mathrm{kg/张}=1.15\times 10^{3}\ \mathrm{kg},
+\end{equation*}
+
+再由密度的定义反解体积：
+
+\begin{equation*}
+V=\frac{M}{\rho}=\frac{1.15\times 10^{3}\ \mathrm{kg}}{966\ \mathrm{kg/m^3}}=1.19\ \mathrm{m^3}.
+\end{equation*}
+
+结论：\textbf{一亿元纸币的体积约为 $1.19\ \mathrm{m^3}$}。讲义还补了一句，用过的旧钞体积可以接近 $2\ \mathrm{m^3}$，因为旧钞蓬松、实际密度下降。这个例子的方法论在于：只要知道密度，质量与体积就可以互相换算，这也是后面处理质量、浮力与流体问题的常用手段。
+
+\section*{四、不确定度与有效数字}
+
+\textbf{有效数字（significant figures）的物理含义是：它直接表示测量的不确定度大小，也就是你究竟用多精密的仪器去测量。} 讲义在第 35 页用两个读数对照说明。
+
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+读数 & 有效数字 & 不确定度 & 理由 \\
+\midrule
+$135\ \mathrm{mm}$（直尺） & 3 位 & 约 $1\ \mathrm{mm}$ & 直尺只能可靠到 1 mm \\
+$135.00\ \mathrm{mm}$（游标卡尺） & 5 位 & 约 $0.01\ \mathrm{mm}$ & 卡尺多出的两位是真实分辨率 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{professornote}[关键区分]
+有效数字\emph{不是}小数位数。讲义原例是 $0.00356$：它有 5 位小数，但只有 3 位有效数字，因为前面的三个零只起定位小数点位置的作用，不携带精度信息。
+\end{professornote}
+
+第 36 页给出两条规则与两条运算律。
+
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{规则一（尾部零）}：一般地，尾部的零不算有效数字。写成 $3000\ \mathrm{m}$ 时默认只有 1 位有效数字；要表达 4 位必须用科学计数法写 $3.000\times 10^{3}\ \mathrm{m}$，要表达 1 位写 $3\times 10^{3}\ \mathrm{m}$。
+  \item \textbf{规则二（乘除）}：结果的有效数字不能多于有效数字最少的那个因子。
+    \begin{equation*}
+    1.23568\times 4.2=5.1898856 \;\longrightarrow\; \boxed{5.2}
+    \end{equation*}
+    结果为 2 位，因为因子 $4.2$ 只有 2 位有效数字。
+  \item \textbf{规则三（加减）}：结果的有效数字由不确定度最大的那一项决定，也就是末位最高的那一项。
+    \begin{equation*}
+    27.153+138.2-11.74=153.634 \;\longrightarrow\; \boxed{153.6}
+    \end{equation*}
+    因为 $138.2$ 只精确到十分位，所以结果保留到十分位。
+\end{itemize}
+
+\textbf{为什么乘除与加减使用不同规则。} 乘除是相对误差在传递，所以看有效数字位数最少者；加减是绝对误差在传递，所以看绝对位置最靠前者。二者是两种不同的误差传播方式，不是任意规定。
+
+\subsection*{估算与数量级（Estimate and Order of Magnitude）}
+
+讲义第 37 页的例子是：世界上最大的线球半径约为 $R=2\ \mathrm{m}$，绳子直径约为 $d=0.004\ \mathrm{m}$，估算绳子的总长度。
+
+思路是\textbf{体积守恒}：把球看作由细绳缠绕而成，于是球体积等于绳子（近似为细圆柱）的体积。两个体积分别写成
+
+\begin{equation*}
+V_{\text{球}}=\frac{4\pi}{3}R^{3},
+\qquad
+V_{\text{绳}}=\pi\left(\frac{d}{2}\right)^{2}L=\frac{\pi d^{2}}{4}L .
+\end{equation*}
+
+令两者相等并解出 $L$：
+
+\begin{equation*}
+\frac{4\pi}{3}R^{3}=\frac{\pi d^{2}}{4}L
+\quad\Longrightarrow\quad
+L=\frac{16R^{3}}{3d^{2}} .
+\end{equation*}
+
+代入数值（注意分母中是 $d$ 的平方，$0.004^{2}=1.6\times 10^{-5}$）：
+
+\begin{equation*}
+L=\frac{16\times (2\ \mathrm{m})^{3}}{3\times (0.004\ \mathrm{m})^{2}}
+= \frac{16\times 8\ \mathrm{m^3}}{3\times 1.6\times 10^{-5}\ \mathrm{m^2}}
+= \frac{128}{4.8\times 10^{-5}}\ \mathrm{m}
+\approx 2.7\times 10^{5}\ \mathrm{m}\approx 3\times 10^{5}\ \mathrm{m},
+\end{equation*}
+
+按 1 位有效数字报告，约 $260\ \mathrm{km}$。
+
+\begin{professorkey}[可复用的估算方法]
+信息很少时，先建立几何模型，让未知量只出现在一个等式的两侧；代入估算值后只保留一位有效数字。数量级对了，估算就算成功。
+\end{professorkey}
+
+\section*{五、矢量与标量，以及几何法加减}
+
+\textbf{矢量（vector）同时具有大小（magnitude）与方向（direction）}，例如位移、速度、加速度；讲义指出 GPS 描述三维运动就必须使用矢量。\textbf{标量（scalar）只有大小}，例如温度、压强、能量、质量、时间。
+
+\textbf{位移矢量（displacement vector）定义为位置的变化。} 讲义特别强调，它只反映运动的总体效果，不包含实际路径的信息；沿闭合路径回到出发点时位移为零，而路程不为零。另一个常被忽略的性质是：方向与长度（大小）都相同的矢量可以平移，这正是下面所有几何作图可以“把一支箭头的尾接到另一支箭头的头”的依据。
+
+\subsection*{几何法加法与减法}
+
+加法采用\textbf{首尾相接（head-to-tail）}：把 $\va{b}$ 的尾接到 $\va{a}$ 的头，从 $\va{a}$ 的尾指向 $\va{b}$ 的头，得到矢量和 $\va{s}=\va{a}+\va{b}$。
+
+\begin{center}
+\begin{tikzpicture}[scale=1.15,>=Stealth]
+  \coordinate (O) at (0,0);
+  \coordinate (A) at (2.2,0.35);
+  \coordinate (B) at (3.1,1.5);
+  \draw[->,thick,ProfessorAccent] (O) -- (A) node[midway,below]{$\va{a}$};
+  \draw[->,thick,orange!80!black] (A) -- (B) node[midway,right]{$\va{b}$};
+  \draw[->,very thick,green!45!black] (O) -- (B) node[midway,above left]{$\va{s}=\va{a}+\va{b}$};
+  \draw[dashed,gray] (O) -- (B);
+\end{tikzpicture}
+\end{center}
+
+讲义给出的两条性质是交换律（Commutative Law）$\va{a}+\va{b}=\va{b}+\va{a}$，以及结合律（Associative Law）$(\va{a}+\va{b})+\va{c}=\va{a}+(\va{b}+\va{c})$；两个以上矢量可以按任意顺序分组。
+
+\textbf{减法：}减去 $\va{b}$ 与加上 $-\va{b}$ 效果相同，即
+
+\begin{equation*}
+\va{d}=\va{a}-\va{b}=\va{a}+(-\va{b}),
+\end{equation*}
+
+其中 $-\va{b}$ 是与 $\va{b}$ 大小相同、方向相反的矢量；等价地有 $\va{d}+\va{b}=\va{a}$。
+
+\begin{professorkey}[直觉]
+加法对应两段位移的合成；减法对应“从 $\va{b}$ 的终点回看 $\va{a}$ 的终点相差多少”。正因为减法被定义成加上相反矢量，所有矢量方程都可以像代数方程一样移项——这是后面写出运动学方程的基础。
+\end{professorkey}
+
+\section*{六、分量、单位矢量与逐轴相加}
+
+把矢量放入二维直角坐标系（$x$-$y$）后，\textbf{分量（component）就是它在该坐标轴上的投影}。讲义第 44 页给出四个关系：
+
+\begin{equation*}
+a_x=a\cos\theta,\qquad
+a_y=a\sin\theta,\qquad
+a=\sqrt{a_x^{2}+a_y^{2}},\qquad
+\tan\theta=\frac{a_y}{a_x}.
+\end{equation*}
+
+\begin{professornote}[最常见的失分点]
+$\theta$ 是矢量与\textbf{正 $x$ 轴}的夹角，逆时针为正、顺时针为负（讲义明确标出正角与负角两种情形）。用 $\arctan(a_y/a_x)$ 反求方向时，计算器只返回 $-90^\circ$ 到 $90^\circ$ 之间的值，必须根据两个分量的符号判断象限，决定是否需要加 $180^\circ$。
+\end{professornote}
+
+\textbf{单位矢量（unit vector）}是大小为 1、指向特定方向的矢量。沿 $x$、$y$、$z$ 正方向的单位矢量记作 $\vu{i}$、$\vu{j}$、$\vu{k}$，它们构成\textbf{右手坐标系（right-hand coordinate system）}。于是矢量可写作分量形式
+
+\begin{equation*}
+\va{a}=a_x\,\vu{i}+a_y\,\vu{j}+a_z\,\vu{k}.
+\end{equation*}
+
+\textbf{用分量做加减：逐轴分别相加}，减法同理：
+
+\begin{equation*}
+c_x=a_x+b_x,\qquad c_y=a_y+b_y,\qquad c_z=a_z+b_z .
+\end{equation*}
+
+道理在于 $\vu{i}$、$\vu{j}$、$\vu{k}$ 是三个互相独立的方向：$x$ 方向的合成不会影响 $y$ 方向，因此三维矢量问题可以拆成几个一维问题分别处理。
+
+\section*{七、点乘（标量积）}
+
+矢量与矢量相乘有两种，结果类型不同。第一种是\textbf{标量积（scalar product）}，也叫\textbf{点乘（dot product）}，\textbf{结果是一个标量}：
+
+\begin{equation*}
+\va{a}\cdot\va{b}=ab\cos\varphi,
+\end{equation*}
+
+其中 $\varphi$ 是两个矢量之间的夹角。分量形式为
+
+\begin{equation*}
+\va{a}\cdot\va{b}=a_xb_x+a_yb_y+a_zb_z .
+\end{equation*}
+
+这个形式的来源是单位矢量的点乘规则——同向为 $1$、垂直为 $0$：
+
+\begin{equation*}
+\vu{i}\cdot\vu{i}=\vu{j}\cdot\vu{j}=\vu{k}\cdot\vu{k}=1,
+\qquad
+\vu{i}\cdot\vu{j}=\vu{j}\cdot\vu{k}=\vu{k}\cdot\vu{i}=0 .
+\end{equation*}
+
+把 $\va{a}=a_x\vu{i}+a_y\vu{j}+a_z\vu{k}$ 与 $\va{b}=b_x\vu{i}+b_y\vu{j}+b_z\vu{k}$ 展开逐项相乘，一共出现九个乘积项：
+
+\begin{equation*}
+\va{a}\cdot\va{b}
+= a_xb_x(\vu{i}\cdot\vu{i})+a_xb_y(\vu{i}\cdot\vu{j})+a_xb_z(\vu{i}\cdot\vu{k})
++ a_yb_x(\vu{j}\cdot\vu{i})+\cdots
+\end{equation*}
+
+其中六个交叉项的 $\vu{i}\cdot\vu{j}$ 型内积为零，只剩三个同向项 $a_xb_x+a_yb_y+a_zb_z$，正好得到分量形式。\textbf{这就是“九个项剩三项”的全部理由}，不需要额外记忆。
+
+讲义还提示 $\cos\varphi=\cos(360^\circ-\varphi)$：因为点乘取的是两个矢量之间的夹角，而 $360^\circ-\varphi$ 对应同一个几何夹角，余弦相同，所以点乘不必区分“取哪一侧的角”。这一点在叉乘里\textbf{不成立}——讲义第 51 页特别指出 $\sin\varphi\neq\sin(360^\circ-\varphi)$，因此叉乘必须取两个夹角中较小的那一个。
+
+\section*{八、叉乘（矢量积）与三重积}
+
+第二种乘法是\textbf{矢量积（vector product）}，也叫\textbf{叉乘（cross product）}，\textbf{结果是一个矢量}：$\va{c}=\va{a}\times\va{b}$，其大小为
+
+\begin{equation*}
+c=ab\sin\varphi .
+\end{equation*}
+
+当 $\varphi=90^\circ$ 时 $c$ 取最大值；当 $\varphi=0^\circ$ 或 $180^\circ$ 时 $\va{c}=\va{0}$，即两矢量平行或反平行时叉乘为零。方向由\textbf{右手定则（Right-Hand Rule）}确定，并且
+
+\begin{equation*}
+\va{a}\times\va{b}=-(\va{b}\times\va{a}),
+\end{equation*}
+
+即\textbf{叉乘不满足交换律}。
+
+分量展开式为
+
+\begin{equation*}
+\va{a}\times\va{b}
+= (a_yb_z-a_zb_y)\,\vu{i}+(a_zb_x-a_xb_z)\,\vu{j}+(a_xb_y-a_yb_x)\,\vu{k}.
+\end{equation*}
+
+讲义第 53 页用单位矢量的叉乘规则完整展开验证了这个式子，规则是
+
+\begin{equation*}
+\vu{i}\times\vu{i}=\vu{j}\times\vu{j}=\vu{k}\times\vu{k}=0,\qquad
+\begin{aligned}
+\vu{i}\times\vu{j}&=\vu{k}=-\vu{j}\times\vu{i},\\
+\vu{j}\times\vu{k}&=\vu{i}=-\vu{k}\times\vu{j},\\
+\vu{k}\times\vu{i}&=\vu{j}=-\vu{i}\times\vu{k}.
+\end{aligned}
+\end{equation*}
+
+第 54 页给出便于记忆的行列式形式：
+
+\begin{equation*}
+\va{a}\times\va{b}=
+\begin{vmatrix}
+\vu{i} & \vu{j} & \vu{k}\\
+a_x & a_y & a_z\\
+b_x & b_y & b_z
+\end{vmatrix}.
+\end{equation*}
+
+\begin{professornote}[符号存疑]
+讲义第 54 页把该行列式展开的中间项写成 $+\,\vu{j}$，而按标准行列式沿第一行展开应为 $-\,\vu{j}(a_xb_z-a_zb_x)$，两者未必给出同一个矢量。考试时请以第 52--53 页的分量公式为准逐项计算，或用直角坐标自行验证。
+\end{professornote}
+
+\subsection*{叉乘的几何意义}
+
+\begin{itemize}[leftmargin=1.5em]
+  \item $|\va{a}\times\va{b}|=ab\sin\theta$ 等于以 $\va{a}$、$\va{b}$ 为邻边的\textbf{平行四边形面积}。
+  \item 叉乘得到的矢量\textbf{垂直于 $\va{a}$ 与 $\va{b}$ 所张成的平面}，即 $\va{c}\perp\va{a}$ 且 $\va{c}\perp\va{b}$；讲义第 56 页的例题答案里也写了这一点。
+\end{itemize}
+
+这两个性质正是叉乘在力矩、角动量与面积速度中的物理用途所在。
+
+\textbf{作图技巧}（第 55 页）：先把两个矢量安排成\textbf{尾对尾（tail-to-tail）}，也就是平移到同一个原点；然后按右手定则转动手掌，四指从 $\va{a}$ 转向 $\va{b}$，拇指所指即为 $\va{a}\times\va{b}$ 的方向。
+
+\subsection*{三重积（Triple Products）}
+
+以 $\va{A}$、$\va{B}$、$\va{C}$ 为棱的\textbf{平行六面体}的体积由\textbf{三重标量积（triple scalar product）}给出（讲义第 54、62 页，第 62 页配有平行六面体示意图）：
+
+\begin{equation*}
+V=\left|\va{A}\cdot(\va{B}\times\va{C})\right|
+ =\left|\va{B}\cdot(\va{C}\times\va{A})\right|
+ =\left|\va{C}\cdot(\va{A}\times\va{B})\right| .
+\end{equation*}
+
+讲义第 61、63、64 页把梯度（Gradient）、散度（Divergence）、旋度（Curl）标为 \textit{Additional Information}，并写明 “You can study it, if you are interested in it”，属于\textbf{选读内容}。
+
+\section*{九、例题}
+
+\begin{professorexample}[例 1（讲义第 48 页原题）：三矢量求和]
+已知三个矢量
+\begin{equation*}
+\va{a}=(4.2\,\vu{i}-1.5\,\vu{j})\ \mathrm{m},\quad
+\va{b}=(-1.6\,\vu{i}+2.9\,\vu{j})\ \mathrm{m},\quad
+\va{c}=(-3.7\,\vu{j})\ \mathrm{m},
+\end{equation*}
+求矢量和 $\va{r}=\va{a}+\va{b}+\va{c}$ 的大小与方向。
+
+\medskip
+\textbf{第一步，逐轴相加。} 注意 $\va{c}$ 的 $x$ 分量为零：
+\begin{align*}
+r_x&=a_x+b_x+c_x=4.2+(-1.6)+0=2.6\ \mathrm{m},\\
+r_y&=a_y+b_y+c_y=(-1.5)+2.9+(-3.7)=-2.3\ \mathrm{m}.
+\end{align*}
+所以 $\va{r}=(2.6\,\vu{i}-2.3\,\vu{j})\ \mathrm{m}$。
+
+\textbf{第二步，求大小。}
+\begin{equation*}
+r=\sqrt{2.6^{2}+(-2.3)^{2}}=\sqrt{6.76+5.29}=\sqrt{12.05}\approx 3.5\ \mathrm{m}.
+\end{equation*}
+
+\textbf{第三步，求方向。}
+\begin{equation*}
+\tan\theta=\frac{r_y}{r_x}=\frac{-2.3}{2.6}=-0.8846
+\quad\Longrightarrow\quad
+\arctan(-0.8846)\approx -41.5^\circ .
+\end{equation*}
+因为 $r_x>0$ 而 $r_y<0$，矢量落在第四象限，所以 $\theta\approx-41.5^\circ$，即从正 $x$ 轴顺时针 $41.5^\circ$，与讲义给出的 $-41^\circ$ 一致。
+
+\textbf{结论：}$\va{r}$ 的大小约 $3.5\ \mathrm{m}$，方向与正 $x$ 轴成 $-41^\circ$，位于第四象限。
+\end{professorexample}
+
+\begin{professorexample}[例 2（讲义第 56 页原题）：叉乘并验证垂直性]
+设 $\va{a}=3\,\vu{i}-4\,\vu{j}$，$\va{b}=-2\,\vu{i}+3\,\vu{k}$，求 $\va{c}=\va{a}\times\va{b}$。
+
+先把分量写全：$\va{a}=(3,-4,0)$，$\va{b}=(-2,0,3)$，即 $\va{a}$ 的 $z$ 分量为零、$\va{b}$ 的 $y$ 分量为零。逐分量代入：
+\begin{align*}
+c_x&=a_yb_z-a_zb_y=(-4)(3)-(0)(0)=-12,\\
+c_y&=a_zb_x-a_xb_z=(0)(-2)-(3)(3)=-9,\\
+c_z&=a_xb_y-a_yb_x=(3)(0)-(-4)(-2)=-8 .
+\end{align*}
+所以 $\va{c}=-12\,\vu{i}-9\,\vu{j}-8\,\vu{k}$，与讲义结果一致。
+
+\textbf{验证垂直性}（讲义答案写的 “$\va{c}\perp\va{a}$ and $\va{c}\perp\va{b}$”）：
+\begin{align*}
+\va{a}\cdot\va{c}&=(3)(-12)+(-4)(-9)+(0)(-8)=-36+36+0=0,\\
+\va{b}\cdot\va{c}&=(-2)(-12)+(0)(-9)+(3)(-8)=24+0-24=0 .
+\end{align*}
+两个点乘都为零，确认 $\va{c}$ 同时垂直于 $\va{a}$ 与 $\va{b}$。这正是叉乘的几何意义：它给出的矢量垂直于两矢量所张成的平面。
+\end{professorexample}
+
+\begin{professorexample}[例 3（讲义第 57 页原题）：点乘由正变负的夹角问题]
+题目原文：两个矢量尾对尾（tails at the same point）。当它们的夹角\textbf{增加} $20^\circ$ 后，它们的标量积\textbf{大小不变，但由正变负}。原来的夹角是多少？选项 A) $0^\circ$ \ B) $60^\circ$ \ C) $70^\circ$ \ D) $80^\circ$ \ E) $90^\circ$（讲义圈选了 D）。
+
+讲义给出的方程只有一行：$\cos\phi=-\cos(\phi+20^\circ)$，其中 $\phi$ 为原夹角。
+
+\medskip
+\textbf{解法。} 利用和差化积恒等式 $\cos A+\cos B=2\cos\frac{A+B}{2}\cos\frac{A-B}{2}$，取 $A=\phi$、$B=\phi+20^\circ$：
+
+\begin{equation*}
+\cos\phi+\cos(\phi+20^\circ)=2\cos(\phi+10^\circ)\cos 10^\circ .
+\end{equation*}
+
+“大小不变而符号相反”意味着 $\cos\phi=-\cos(\phi+20^\circ)$，即上式左端为零。由于 $\cos 10^\circ\neq 0$，只能是
+
+\begin{equation*}
+\cos(\phi+10^\circ)=0
+\quad\Longrightarrow\quad
+\phi+10^\circ=90^\circ \ (\text{或 }270^\circ)
+\quad\Longrightarrow\quad
+\boxed{\phi=80^\circ}.
+\end{equation*}
+
+\textbf{数值验证。} 原夹角 $\phi=80^\circ$：$\cos 80^\circ=+0.1736$（正）。增加 $20^\circ$ 后夹角为 $100^\circ$：$\cos 100^\circ=-0.1736$（负）。\textbf{大小相同、符号由正变负，完全符合题意}，与讲义圈选的 D) $80^\circ$ 一致。
+\end{professorexample}
+
+\begin{professornote}[一条值得记住的方法论]
+“大小不变而符号相反”不要去解 $\tan$ 型方程（那会给出 $\phi=10^\circ$ 这样的假解，因为它只保证 $|\cos\phi|=|\cos(\phi+20^\circ)|$ 而丢掉了符号条件）。正确做法是把两个余弦\textbf{相加}，用和差化积把条件变成“某个余弦为零”，符号条件就自动被用上了。
+\end{professornote}
+
+\section*{十、本讲总结}
+
+\textbf{矢量运算总表}（讲义第 60 页）：
+
+\begin{center}
+\begin{tabular}{p{0.14\textwidth} p{0.10\textwidth} p{0.64\textwidth}}
+\toprule
+运算 & 结果 & 公式与单位矢量规则 \\
+\midrule
+加 / 减 &
+矢量 &
+$\va{c}=\va{a}+\va{b}$；$\va{d}=\va{a}-\va{b}=\va{a}+(-\va{b})$；逐轴相加 $c_x=a_x+b_x$ 等 \\[2pt]
+点乘 &
+标量 &
+$\va{a}\cdot\va{b}=ab\cos\theta=a_xb_x+a_yb_y+a_zb_z$；$\vu{i}\cdot\vu{i}=\vu{j}\cdot\vu{j}=\vu{k}\cdot\vu{k}=1$，$\vu{i}\cdot\vu{j}=\vu{j}\cdot\vu{k}=\vu{k}\cdot\vu{i}=0$ \\[2pt]
+叉乘 &
+矢量 &
+$c_x=a_yb_z-a_zb_y$，$c_y=a_zb_x-a_xb_z$，$c_z=a_xb_y-a_yb_x$；$c=ab\sin\theta=\sqrt{c_x^2+c_y^2+c_z^2}$；$\vu{i}\times\vu{j}=\vu{k}=-\vu{j}\times\vu{i}$ 等 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+讲义在这一页特意标了 \textbf{Double Check}：叉乘算完后用点乘验证垂直性，这是一个能自己抓住错误的检查动作。
+
+\textbf{课程考核与规则}（来自讲义第 3--10 页的课程信息）：
+
+\begin{center}
+\begin{tabular}{p{0.16\textwidth} p{0.78\textwidth}}
+\toprule
+项目 & 内容 \\
+\midrule
+考核比例 & 随堂小测 10\%、作业 20\%、期中 30\%、期末 40\% \\
+作业 & 每周经 Blackboard 发布，周日晚 23:59 截止，迟交计零分，可去掉最差一次；英文、A4、扫描为 PDF \\
+TUT & 在作业截止前讲解题目，第 2 周开始 \\
+期中考 & Chapter 1--10（讲义标注待确认），10 月底或 11 月初 \\
+期末考 & 全部章节，重点 Chapter 10--16，时间由教务处发布 \\
+考试规定 & 用英文、字迹清晰、不要用铅笔；可带一张 A4 双面参考资料与纸质词典；必须带科学计算器 \\
+教材 & Young \& Freedman, \textit{Sears \& Zemansky's University Physics}（14th ed., Pearson） \\
+推荐读物 & Halliday, Resnick \& Walker, \textit{Fundamentals of Physics}（10th ed., Wiley） \\
+周历 & 第 1 周覆盖 Chapter 1--3，本讲即 Chapter 1 \\
+答疑 & 凌晗老师（Dr. Ling Han），办公室 TC413a，邮箱 linghan@cuhk.edu.cn，Office Hour 周二 10:30--11:30 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section*{重要术语}
+
+\begin{center}
+\begin{tabular}{p{0.30\textwidth} p{0.64\textwidth}}
+\toprule
+术语 & 说明 \\
+\midrule
+基本量（base quantity） & 被选定为独立、不由其他量定义的物理量。1971 年选定七个，构成 SI 的基础。 \\
+国际单位制（SI） & 由七个基本量及其单位构成的体系，通称公制（metric system）。 \\
+可复现标准（accessible standard） & 任何人任何时间都能重做、并据此精确测量的标准。 \\
+不变标准（invariable standard） & 随时间不改变的标准，保证不同时间的测量可比。 \\
+原子质量单位（atomic mass unit, u） & 碳-12 原子质量被赋为 $12\ \mathrm{u}$；$1\ \mathrm{u}=1.6605402\times 10^{-27}\ \mathrm{kg}$。 \\
+阿伏伽德罗常数（$N_A$） & $N_A=6.02\times 10^{23}\ \mathrm{/mol}$；讲义用它给出 $1\ \mathrm{u/atom}$ 与 $1\ \mathrm{g/mol}$ 的关系。 \\
+换算因子（conversion factor） & 等于 1 的单位之比，乘上它不改变物理量，只改变数字与单位的配对。 \\
+链式换算（chain-link conversion） & 若干换算因子连乘，使不需要的单位逐级约去。 \\
+密度（density） & $\rho=m/V$，单位体积的质量。 \\
+有效数字（significant figures） & 反映测量不确定度的位数；不等于小数位数。 \\
+数量级估算（order of magnitude estimate） & 先建模型、再代入估算值并只保留一位有效数字的合理性检查。 \\
+标量（scalar） & 只有大小、没有方向的物理量。 \\
+矢量（vector） & 同时具有大小与方向的物理量。 \\
+位移矢量（displacement vector） & 位置的变化量；只反映总体效果，不含路径信息。 \\
+首尾相接（head-to-tail） & 矢量加法作图法：$\va{a}$ 的尾指向 $\va{b}$ 的头。 \\
+分量（component） & 矢量在坐标轴上的投影；$a_x=a\cos\theta$，$a_y=a\sin\theta$。 \\
+单位矢量（unit vector） & 大小为 1 的方向矢量；$\vu{i}$、$\vu{j}$、$\vu{k}$ 构成右手坐标系。 \\
+点乘（dot product） & 结果为标量：$\va{a}\cdot\va{b}=ab\cos\varphi=a_xb_x+a_yb_y+a_zb_z$。 \\
+叉乘（cross product） & 结果为矢量：$c=ab\sin\varphi$，方向由右手定则确定，$\va{a}\times\va{b}=-(\va{b}\times\va{a})$。 \\
+右手定则（Right-Hand Rule） & 尾对尾摆放后，四指从 $\va{a}$ 转向 $\va{b}$，拇指所指即 $\va{a}\times\va{b}$ 方向。 \\
+三重标量积（triple scalar product） & $|\va{A}\cdot(\va{B}\times\va{C})|$ 等于以三矢量为棱的平行六面体体积。 \\
+梯度 / 散度 / 旋度 & 讲义标为 \textit{Additional Information} 的选读内容。 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section*{易错点}
+
+\begin{itemize}[leftmargin=1.5em]
+  \item 把有效数字当成小数位数。讲义原例 $0.00356$ 有 5 位小数但只有 3 位有效数字。
+  \item 把读数中的尾部零随意省略。写成 $3000\ \mathrm{m}$ 默认只有 1 位有效数字；要表达 4 位必须写 $3.000\times 10^{3}\ \mathrm{m}$。
+  \item 对加减与乘除使用同一条有效数字规则。乘除看有效数字最少的因子，加减看绝对位置最靠前的项。
+  \item 用 $\arctan(a_y/a_x)$ 求方向后不检查象限。计算器只给 $-90^\circ$ 到 $90^\circ$，必须按分量符号决定是否加 $180^\circ$。
+  \item 把叉乘的 $\varphi$ 当成任意角。$\sin\varphi\neq\sin(360^\circ-\varphi)$，叉乘必须取两夹角中较小者；点乘才允许用 $360^\circ-\varphi$。
+  \item 记错叉乘的交换性：$\va{a}\times\va{b}=-(\va{b}\times\va{a})$，当作可交换会得到方向相反的答案。
+  \item 把位移当作路程。闭合路径回到出发点时位移为零而路程不为零。
+  \item 把 $c=299\,792\,458\ \mathrm{m/s}$ 当作测得的近似值。它是被约定用来定义米的精确整数。
+  \item 照抄讲义第 54 页行列式展开的中间项符号。该处符号与标准展开不一致，以分量公式逐项计算更安全。
+  \item 解“点乘大小不变而变号”这类题时只解绝对值条件，丢掉符号条件（见例 3 的方法论提醒）。
+\end{itemize}
+
+\section*{自测问题}
+
+\begin{enumerate}[leftmargin=1.8em]
+  \item 用你自己的话解释：为什么“好标准”必须同时满足可复现与不随时间变化这两条要求？
+  \item 为什么乘除与加减的有效数字规则不同？请从误差是相对误差还是绝对误差的角度说明。
+  \item 光速 $c=299\,792\,458\ \mathrm{m/s}$ 为什么可以写成精确值而没有不确定度？
+  \item 说明为什么 $\va{a}-\va{b}=\va{a}+(-\va{b})$，以及这条性质为什么让矢量方程可以像代数方程一样移项。
+  \item 叉乘为什么要取两个夹角中较小的那一个，而点乘不必？
+  \item 已知 $\va{a}\times\va{b}$ 的结果，你如何在不重新计算的情况下验证它同时垂直于 $\va{a}$ 和 $\va{b}$？
+\end{enumerate}
+
+\section*{练习}
+
+\begin{enumerate}[leftmargin=1.8em]
+  \item 把 $1.0\ \mathrm{g/cm^3}$ 换算为 $\mathrm{kg/m^3}$。（新编练习）
+  \item 某测量结果为 $0.00470\ \mathrm{m}$，它有几位有效数字？有几位小数？（新编练习）
+  \item 用有效数字规则计算 $3.75\times 2.1$ 与 $12.34+0.006$。（新编练习）
+  \item 已知 $\va{a}=2\,\vu{i}+3\,\vu{j}$、$\va{b}=4\,\vu{i}-\vu{j}$，求 $\va{a}\cdot\va{b}$ 与 $\va{a}+\va{b}$ 的大小。（新编练习）
+  \item 已知 $\va{a}=\vu{i}+2\,\vu{j}$、$\va{b}=3\,\vu{i}-\vu{j}$，求 $\va{a}\times\va{b}$ 并验证它垂直于 $\va{a}$。（新编练习）
+  \item 一物体位移为 $3\,\vu{i}+4\,\vu{j}$（单位 m），另一物体位移为 $-3\,\vu{i}-4\,\vu{j}$。两者的位移矢量是什么关系？各自走过的路程能否由位移推出？（新编练习）
+\end{enumerate}
+
+\section*{补充说明（本笔记作者补充，非讲义内容）}
+
+\textbf{量纲分析（dimensional analysis）。} 把每个物理量表示为基本量幂次的乘积，等式两边的量纲必须一致。讲义第 20 页已经用它推出 $1\ \mathrm{W}=1\ \mathrm{kg\cdot m^2/s^3}$；把这一步一般化，就能在计算前检查公式是否写错（例如把 $\mathrm{m/s^2}$ 误写成 $\mathrm{m^2/s}$），也可以在推导中暂时不管单位、最后再补回。
+
+\textbf{有效数字规则的适用边界。} 这套规则是粗略的误差传播约定，假定各量相互独立、不确定度只看末位。当结果涉及两个接近的数相减（相消）或多次连续运算时，绝对误差会明显放大，此时需要正式的误差传播公式（用偏导数合成不确定度）。讲义第 35--37 页只讲了有效数字与数量级估算，未展开误差传播公式。
+
+\textbf{本文档的一处方法修正记录。} 最初我曾用解 $\tan\phi=\sin 20^\circ/(1+\cos 20^\circ)$ 的办法处理例 3，得到 $\phi=10^\circ$ 的假解；那个解法只保证 $|\cos\phi|=|\cos(\phi+20^\circ)|$，丢掉了“由正变负”的符号条件。改用余弦和差化积后得到唯一正确解 $\phi=80^\circ$，与讲义的圈选一致。这条记录保留下来，是因为它恰好示范了这类题最容易踩的坑。
+
+\section*{资料依据}
+
+\begin{itemize}[leftmargin=1.5em]
+  \item 主要来源：\texttt{PHY1001/01\_Lectures/Chapter 01.pdf}（64 页，教授讲义）。逐页范围见“材料范围”一节。
+  \item 结构性来源：题号、页码、定义、数据与课程考核信息均来自上述讲义；命名法（基础量、国际单位制、换算因子、链式换算、有效数字、数量级估算、矢量与标量、点乘、叉乘、右手定则、三重积）为讲义用语的翻译。
+  \item 本笔记未使用任何外部网络资料；凡标“补充说明”或“非讲义内容”的部分为本笔记作者的补充解释。
+  \item 未解决项：（1）讲义第 20、31 页两张表格图片未读到内容，七个基本量的完整单位名与单位词头未收录；（2）讲义第 54 页行列式展开的中间项符号与标准展开不一致，已在正文标注。
+\end{itemize}

@@ -1,0 +1,370 @@
+[
+  {
+    "url": "https://sra-research.github.io/CSC4801/",
+    "file": "04_课程网站/index.html",
+    "bytes": 18211,
+    "status": "已下载"
+  },
+  {
+    "url": "https://sra-research.github.io/CSC4801/project.html",
+    "file": "04_课程网站/project.html",
+    "bytes": 4296,
+    "status": "已下载"
+  },
+  {
+    "url": "https://sra-research.github.io/CSC4801/index.html",
+    "file": "04_课程网站/index.html",
+    "bytes": 18211,
+    "status": "已下载"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=7xTGNNLPyMI",
+    "title": "Deep Dive into LLMs like ChatGPT",
+    "status": "视频链接已保存（未下载视频）"
+  },
+  {
+    "url": "https://www.youtube.com/playlist?list=PLJV_el3uVTsMMGi5kbnKP5DrDHZpTX0jT",
+    "title": "Hung-yi Lee AI Course",
+    "status": "视频链接已保存（未下载视频）"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=T9aRN5JkmL8",
+    "title": "AI Prompt Engineering: A Deep Dive",
+    "status": "视频链接已保存（未下载视频）"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=kCc8FmEb1nY",
+    "title": "Let's Build GPT From Scratch",
+    "status": "视频链接已保存（未下载视频）"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=IddXPepIAS4",
+    "title": "Spec-Driven Development for Production Workflow",
+    "status": "视频链接已保存（未下载视频）"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=TswQeKftnaw",
+    "title": "Lessons From Millions of AI Code Reviews",
+    "status": "视频链接已保存（未下载视频）"
+  },
+  {
+    "url": "https://huggingface.co/",
+    "file": "03_参考资料/网页存档/06_Hugging Face.html",
+    "bytes": 177672,
+    "status": "已下载",
+    "title": "Hugging Face"
+  },
+  {
+    "url": "https://ollama.com/",
+    "file": "03_参考资料/网页存档/05_Ollama.html",
+    "bytes": 16246,
+    "status": "已下载",
+    "title": "Ollama"
+  },
+  {
+    "url": "https://www.anthropic.com/engineering/writing-tools-for-agents",
+    "file": "03_参考资料/网页存档/11_Writing Tools for Agents.html",
+    "bytes": 197049,
+    "status": "已下载",
+    "title": "Writing Tools for Agents"
+  },
+  {
+    "url": "https://sra-research.github.io/CSC4801/slides/01_LLMs.pdf",
+    "file": "01_课件/01_LLMs.pdf",
+    "bytes": 2752406,
+    "status": "已下载",
+    "title": "Slides"
+  },
+  {
+    "url": "https://sra-research.github.io/CSC4801/slides/00_Introduction.pdf",
+    "file": "01_课件/00_Introduction.pdf",
+    "bytes": 1751110,
+    "status": "已下载",
+    "title": "Slides"
+  },
+  {
+    "url": "https://sra-research.github.io/CSC4801/slides/02_Principles_of_Agents.pdf",
+    "file": "01_课件/02_Principles_of_Agents.pdf",
+    "bytes": 1542749,
+    "status": "已下载",
+    "title": "Slides"
+  },
+  {
+    "url": "https://arxiv.org/pdf/1706.03762",
+    "file": "03_参考资料/论文与报告/03_Attention Is All You Need.pdf",
+    "bytes": 2215244,
+    "status": "已下载",
+    "title": "Attention Is All You Need"
+  },
+  {
+    "url": "https://radar.cloudflare.com/traffic#bot-vs-human",
+    "file": "03_参考资料/网页存档/15_Traffic Radar.html",
+    "status": "未下载",
+    "error": "curl: (56) The requested URL returned error: 403\n",
+    "title": "Traffic Radar"
+  },
+  {
+    "url": "https://www.meibel.ai/post/understanding-the-impact-of-increasing-llm-context-windows",
+    "file": "03_参考资料/网页存档/12_LLM Context Window.html",
+    "bytes": 72189,
+    "status": "已下载",
+    "title": "LLM Context Window"
+  },
+  {
+    "url": "https://mcpmarket.com/",
+    "file": "03_参考资料/网页存档/16_MCP Market.html",
+    "bytes": 451456,
+    "status": "已下载",
+    "title": "MCP Market"
+  },
+  {
+    "url": "https://react-lm.github.io/",
+    "file": "03_参考资料/网页存档/18_ReAct.html",
+    "bytes": 8037,
+    "status": "已下载",
+    "title": "ReAct"
+  },
+  {
+    "url": "https://sra-research.github.io/CSC4801/slides/03_Advanced_Agents.pdf",
+    "file": "01_课件/03_Advanced_Agents.pdf",
+    "bytes": 2120426,
+    "status": "已下载",
+    "title": "Slides"
+  },
+  {
+    "url": "https://stytch.com/blog/model-context-protocol-introduction/",
+    "file": "03_参考资料/网页存档/09_MCP Introduction.html",
+    "bytes": 376516,
+    "status": "已下载",
+    "title": "MCP Introduction"
+  },
+  {
+    "url": "https://sra-research.github.io/CSC4801/slides/04_MCP_Skills.pdf",
+    "file": "01_课件/04_MCP_Skills.pdf",
+    "bytes": 2386192,
+    "status": "已下载",
+    "title": "Slides"
+  },
+  {
+    "url": "https://sra-research.github.io/CSC4801/slides/05_Prompts.pdf",
+    "file": "01_课件/05_Prompts.pdf",
+    "bytes": 483119,
+    "status": "已下载",
+    "title": "Slides"
+  },
+  {
+    "url": "https://agentskills.io/home",
+    "file": "03_参考资料/网页存档/10_Agent Skills.html",
+    "bytes": 292336,
+    "status": "已下载",
+    "title": "Agent Skills"
+  },
+  {
+    "url": "https://www-cdn.anthropic.com/58284b19e702b49db9302d5b6f135ad8871e7658.pdf",
+    "file": "03_参考资料/论文与报告/22_How Anthropic Teams Use Claude Code.pdf",
+    "bytes": 6218838,
+    "status": "已下载",
+    "title": "How Anthropic Teams Use Claude Code"
+  },
+  {
+    "url": "https://sra-research.github.io/CSC4801/slides/06_Requirements.pdf",
+    "file": "01_课件/06_Requirements.pdf",
+    "bytes": 1646385,
+    "status": "已下载",
+    "title": "Slides"
+  },
+  {
+    "url": "https://github.github.com/spec-kit/",
+    "file": "03_参考资料/网页存档/29_Spec Kit.html",
+    "bytes": 12774,
+    "status": "已下载",
+    "title": "Spec Kit"
+  },
+  {
+    "url": "https://www.promptingguide.ai",
+    "file": "03_参考资料/网页存档/21_Prompt Engineering Guide.html",
+    "bytes": 133747,
+    "status": "已下载",
+    "title": "Prompt Engineering Guide"
+  },
+  {
+    "url": "https://sra-research.github.io/CSC4801/slides/07_Requirements_Exercise.pdf",
+    "file": "01_课件/07_Requirements_Exercise.pdf",
+    "bytes": 796539,
+    "status": "已下载",
+    "title": "Slides"
+  },
+  {
+    "url": "https://cdn.openai.com/pdf/6a2631dc-783e-479b-b1a4-af0cfbd38630/how-openai-uses-codex.pdf",
+    "file": "03_参考资料/论文与报告/24_How OpenAI Uses Codex.pdf",
+    "bytes": 8040907,
+    "status": "已下载",
+    "title": "How OpenAI Uses Codex"
+  },
+  {
+    "url": "https://github.blog/ai-and-ml/generative-ai/spec-driven-development-with-ai-get-started-with-a-new-open-source-toolkit/",
+    "file": "03_参考资料/网页存档/31_Spec-Driven Development With AI.html",
+    "bytes": 189788,
+    "status": "已下载",
+    "title": "Spec-Driven Development With AI"
+  },
+  {
+    "url": "https://modelcontextprotocol.io",
+    "file": "03_参考资料/网页存档/14_MCP.html",
+    "bytes": 317595,
+    "status": "已下载",
+    "title": "MCP"
+  },
+  {
+    "url": "https://sra-research.github.io/CSC4801/slides/08_Coding_I.pdf",
+    "file": "01_课件/08_Coding_I.pdf",
+    "bytes": 2144487,
+    "status": "已下载",
+    "title": "Slides"
+  },
+  {
+    "url": "https://evalplus.github.io/leaderboard.html",
+    "file": "03_参考资料/网页存档/36_EvalPlus Leaderboard.html",
+    "bytes": 19721,
+    "status": "已下载",
+    "title": "EvalPlus Leaderboard"
+  },
+  {
+    "url": "https://livecodebench.github.io/",
+    "file": "03_参考资料/网页存档/35_LiveCodeBench.html",
+    "bytes": 22770,
+    "status": "已下载",
+    "title": "LiveCodeBench"
+  },
+  {
+    "url": "https://martinfowler.com/articles/exploring-gen-ai/sdd-3-tools.html",
+    "file": "03_参考资料/网页存档/30_Understanding Spec-Driven Development.html",
+    "bytes": 39774,
+    "status": "已下载",
+    "title": "Understanding Spec-Driven Development"
+  },
+  {
+    "url": "https://debugml.github.io/cheating-agents/",
+    "file": "03_参考资料/网页存档/38_Cheating Agents.html",
+    "bytes": 43695,
+    "status": "已下载",
+    "title": "Cheating Agents"
+  },
+  {
+    "url": "https://huggingface.co/blog/daya-shankar/open-source-llm-models-to-run-locally",
+    "file": "03_参考资料/网页存档/39_The Best Open Source and Open-Weight LLM Models to Run Locally in 2026.html",
+    "bytes": 167552,
+    "status": "已下载",
+    "title": "The Best Open Source and Open-Weight LLM Models to Run Locally in 2026"
+  },
+  {
+    "url": "https://frontier-cs.org/",
+    "file": "03_参考资料/网页存档/37_Frontier-CS Benchmark.html",
+    "bytes": 25107,
+    "status": "已下载",
+    "title": "Frontier-CS Benchmark"
+  },
+  {
+    "url": "https://gofastmcp.com/",
+    "file": "03_参考资料/网页存档/13_FastMCP.html",
+    "bytes": 561791,
+    "status": "已下载",
+    "title": "FastMCP"
+  },
+  {
+    "url": "https://sra-research.github.io/CSC4801/slides/09_Coding_II.pdf",
+    "file": "01_课件/09_Coding_II.pdf",
+    "bytes": 2710141,
+    "status": "已下载",
+    "title": "Slides"
+  },
+  {
+    "url": "https://www.anthropic.com/engineering/building-c-compiler",
+    "file": "03_参考资料/网页存档/40_Building a C Compiler with a Team of Parallel Claudes.html",
+    "bytes": 150440,
+    "status": "已下载",
+    "title": "Building a C Compiler with a Team of Parallel Claudes"
+  },
+  {
+    "url": "https://fuzzingbrain.github.io/",
+    "file": "03_参考资料/网页存档/46_Fuzzing Brain.html",
+    "bytes": 31563,
+    "status": "已下载",
+    "title": "Fuzzing Brain"
+  },
+  {
+    "url": "https://github.com/nashsu/llm_wiki",
+    "file": "03_参考资料/网页存档/45_LLM Wiki.html",
+    "bytes": 468464,
+    "status": "已下载",
+    "title": "LLM Wiki"
+  },
+  {
+    "url": "https://code.claude.com/docs/en/worktrees",
+    "file": "03_参考资料/网页存档/42_Claude Worktree.html",
+    "bytes": 658927,
+    "status": "已下载",
+    "title": "Claude Worktree"
+  },
+  {
+    "url": "https://developers.openai.com/codex/app/worktrees",
+    "file": "03_参考资料/网页存档/43_Codex Worktree.html",
+    "bytes": 405220,
+    "status": "已下载",
+    "title": "Codex Worktree"
+  },
+  {
+    "url": "https://semgrep.dev/blog/2025/finding-vulnerabilities-in-modern-web-apps-using-claude-code-and-openai-codex/",
+    "file": "03_参考资料/网页存档/48_Finding Vulnerabilities.html",
+    "bytes": 110510,
+    "status": "已下载",
+    "title": "Finding Vulnerabilities"
+  },
+  {
+    "url": "https://blog.ravi-mehta.com/p/specs-are-the-new-source-code",
+    "file": "03_参考资料/网页存档/28_Long-lived Spec.html",
+    "bytes": 129154,
+    "status": "已下载",
+    "title": "Long-lived Spec"
+  },
+  {
+    "url": "https://github.com/resources/articles/what-is-aiops",
+    "file": "03_参考资料/网页存档/50_What Is AIOps.html",
+    "bytes": 341625,
+    "status": "已下载",
+    "title": "What Is AIOps"
+  },
+  {
+    "url": "https://genai.owasp.org/llm-top-10/",
+    "file": "03_参考资料/网页存档/47_Top LLM Security Risks.html",
+    "bytes": 924208,
+    "status": "已下载",
+    "title": "Top LLM Security Risks"
+  },
+  {
+    "url": "https://www.skillhub.club",
+    "file": "03_参考资料/网页存档/17_SkillHub.html",
+    "status": "未下载",
+    "error": "curl: (28) Operation timed out after 60015 milliseconds with 215900 bytes received\n",
+    "title": "SkillHub"
+  },
+  {
+    "url": "https://www.swebench.com/",
+    "file": "03_参考资料/网页存档/49_SWE-Bench.html",
+    "status": "未下载",
+    "error": "curl: (28) Operation timed out after 60005 milliseconds with 72749 bytes received\n",
+    "title": "SWE-Bench"
+  },
+  {
+    "url": "https://api.github.com/repos/sra-research/CSC4801",
+    "file": "05_网站源码/repository.json",
+    "bytes": 6797,
+    "status": "已下载"
+  },
+  {
+    "url": "https://codeload.github.com/sra-research/CSC4801/zip/refs/heads/main",
+    "file": "05_网站源码/CSC4801_完整网站源码.zip",
+    "bytes": 21924825,
+    "status": "已下载"
+  }
+]

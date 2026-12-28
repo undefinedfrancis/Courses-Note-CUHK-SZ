@@ -1,0 +1,615 @@
+% ============================================================
+% LN4 --- Mathematical Induction
+% Merged notes covering LN4.1 and LN4.2.
+% Detailed English study notes based on the professor's slides.
+% ============================================================
+
+% ============================================================
+\section{Why Induction?}
+% ============================================================
+
+We often need to prove statements of the form ``$\forall n \in \mathbb{N},\; P(n)$.''
+Direct universal generalification (prove $P(c)$ for an arbitrary $c$) is often
+difficult because $c$ carries no specific information to compute with.
+
+\begin{example}[Motivating Example]
+Let $m$ be an odd integer.  We know (from LN3) that the product of two odd
+integers is odd.  Let $P(i)$ be ``$m^i$ is odd.''
+
+\begin{itemize}[leftmargin=1.5em]
+\item $P(1)$: $m^1 = m$ is odd by definition.
+\item $P(2)$: $m^2 = m \cdot m^1$.  By $P(1)$ and the fact, odd $\times$ odd $=$ odd.
+\item $P(3)$: $m^3 = m \cdot m^2$.  By $P(2)$ and the fact.
+\item $\vdots$
+\item $P(i+1)$: $m^{i+1} = m \cdot m^i$.  By $P(i)$ and the fact.
+\end{itemize}
+
+So $P(i)$ holds for all $i$ --- we proved it \emph{step by step}.
+\end{example}
+
+This is the essence of mathematical induction: prove a base case, then show
+each case implies the next.
+
+% ============================================================
+\section{The Induction Rule (Axiom)}
+% ============================================================
+
+\begin{axiom}[Mathematical Induction]
+If $P(0)$ is true, and $\forall n \in \mathbb{N},\; P(n) \Rightarrow P(n+1)$,
+then $\forall m \in \mathbb{N},\; P(m)$.
+\end{axiom}
+
+Two premises (both are \textbf{required}):
+
+\begin{enumerate}[leftmargin=1.5em]
+\item \textbf{Base case}: $P(0)$ holds. \; (Push the first domino.)
+\item \textbf{Inductive step}: $\forall n \ge 0,\; P(n) \Rightarrow P(n+1)$.
+  \; (Each domino pushes the next.)
+\end{enumerate}
+
+Conclusion: $P(m)$ holds for \emph{all} $m \in \mathbb{N}$.
+
+\begin{remark}
+The induction axiom is an \textbf{axiom}, not a theorem --- it cannot be
+proved from more basic rules; it is one of the foundations we accept.
+The key insight is to use knowledge of smaller problems to solve bigger ones.
+\end{remark}
+
+% ============================================================
+\section{The Three Important Steps}
+% ============================================================
+
+Every induction proof follows this template:
+
+\begin{enumerate}[leftmargin=1.5em]
+\item \textbf{Write down the induction hypothesis $P(n)$ clearly.}
+  (``This is sometimes \emph{super} important!'')
+\item \textbf{Prove the base case(s).}
+  (Sometimes you need more than one base case.)
+\item \textbf{Prove the inductive step}: show $P(n) \Rightarrow P(n+1)$.
+  \begin{itemize}[leftmargin=1.5em]
+  \item You \emph{must} use the assumption $P(n)$.
+  \item The conclusion you reach \emph{must} be $P(n+1)$.
+  \end{itemize}
+\end{enumerate}
+
+% ============================================================
+\section{Basic Induction Proofs}
+% ============================================================
+
+\subsection{Proving an Equality}
+
+\begin{theorem}\label{thm:sum}
+For all $n \ge 1$: \; $\displaystyle\sum_{i=1}^{n} i = \frac{n(n+1)}{2}$.
+\end{theorem}
+
+\begin{proof}[Proof (by induction on $n$)]
+Let $P(n) :\; \sum_{i=1}^{n} i = \frac{n(n+1)}{2}$.
+
+\textbf{Base case} ($n=1$): \; $1 = \frac{1 \cdot 2}{2} = 1$. \;\checkmark
+
+\textbf{Inductive step}.  Assume $P(n)$.  Then:
+\[
+  \sum_{i=1}^{n+1} i
+  = \sum_{i=1}^{n} i + (n+1)
+  = \frac{n(n+1)}{2} + (n+1)
+  = \frac{n(n+1)+2(n+1)}{2}
+  = \frac{(n+1)(n+2)}{2}.
+\]
+The first equality uses $P(n)$.
+This is $\frac{(n+1)((n+1)+1)}{2}$, which is exactly $P(n+1)$.
+\end{proof}
+
+\begin{remark}[Pattern]
+The standard move is to separate $P(n+1)$ into ``the $P(n)$ part $+$ one extra
+term,'' then apply the induction hypothesis.
+\end{remark}
+
+\subsection{Proving a Property (Divisibility)}
+
+\begin{theorem}\label{thm:div3}
+For all $n \ge 1$: \; $3 \mid (n^3 - n)$.
+\end{theorem}
+
+\begin{proof}[Proof (by induction)]
+$P(n) :\; 3 \mid (n^3 - n)$.
+
+\textbf{Base case} ($n=1$): \; $1^3 - 1 = 0$, and $3 \mid 0$. \;\checkmark
+
+\textbf{Inductive step}.  Assume $3 \mid (n^3 - n)$.  Then:
+\[
+  (n+1)^3 - (n+1)
+  = n^3 + 3n^2 + 3n + 1 - n - 1
+  = \underbrace{(n^3 - n)}_{3 \mid \text{ by hypothesis}} + 3n^2 + 3n.
+\]
+Both summands are divisible by $3$, so $3 \mid ((n+1)^3 - (n+1))$.
+\end{proof}
+
+\subsection{Proving an Inequality}
+
+\begin{theorem}\label{thm:exp}
+For all integers $n \ge 5$: \; $2^n > n^2$.
+\end{theorem}
+
+\begin{proof}[Proof (by induction on $n \ge 5$)]
+$P(n) :\; 2^n > n^2$.
+
+\textbf{Base case} ($n=5$): \; $2^5 = 32 > 25 = 5^2$. \;\checkmark
+
+\textbf{Inductive step}.  Assume $2^n > n^2$ for some $n \ge 5$.
+Then:
+\[
+  2^{n+1} = 2 \cdot 2^n > 2 \cdot n^2 \quad \text{(by hypothesis)}.
+\]
+It suffices to show $2n^2 > (n+1)^2 = n^2 + 2n + 1$, i.e., $n^2 > 2n+1$, i.e.,
+$n^2 - 2n - 1 > 0$.
+For $n \ge 5$: \; $n^2 - 2n - 1 = n(n-2)-1 \ge 5 \cdot 3 - 1 = 14 > 0$. \;\checkmark
+\end{proof}
+
+\begin{remark}
+The base case starts at $n=5$, not $n=1$, because $2^1 < 1^2$.
+Induction does \emph{not} require starting from $0$ or $1$; start wherever
+$P$ first holds.
+\end{remark}
+
+\subsection{Cauchy--Schwarz Inequality (Multiple Base Cases)}
+
+\begin{theorem}[Cauchy--Schwarz]\label{thm:cs}
+For any reals $a_1,\dots,a_n$ and $b_1,\dots,b_n$:
+\[
+  \left(\sum_{i=1}^{n} a_i b_i\right)^{\!2}
+  \;\le\;
+  \left(\sum_{i=1}^{n} a_i^2\right)
+  \left(\sum_{i=1}^{n} b_i^2\right).
+\]
+\end{theorem}
+
+\begin{proof}[Proof (sketch, by induction on $n$)]
+
+\textbf{Base cases}: $n=1$ is $(a_1 b_1)^2 \le a_1^2 b_1^2$ (trivially true).
+$n=2$ requires showing $(a_1 b_1 + a_2 b_2)^2 \le (a_1^2+a_2^2)(b_1^2+b_2^2)$,
+which expands to $(a_1 b_2 - a_2 b_1)^2 \ge 0$. \;\checkmark
+
+\textbf{Inductive step}.  Assume the result for $\le n$, prove it for $n+1$.
+Write
+$\displaystyle\sum_{i=1}^{n+1} a_i b_i
+  = \sum_{i=1}^{n} a_i b_i + a_{n+1} b_{n+1}.$
+Apply the Cauchy--Schwarz inequality for \emph{two} terms (the $n=2$ base case)
+to the pair
+$(\sum_{i=1}^n a_i b_i,\; a_{n+1}b_{n+1})$, then use the induction hypothesis
+to bound the resulting sums. \;\qedhere
+\end{proof}
+
+\begin{remark}
+Sometimes you need \textbf{more than one base case}.  Here $P(2)$ serves as
+both a base case \emph{and} a tool used inside the inductive step.
+\end{remark}
+
+% ============================================================
+\section{A Pitfall: The Horse Color Paradox}
+% ============================================================
+
+\begin{remark}[``Theorem'' --- All horses have the same color]
+\textbf{``Proof''} by induction on the number of horses $n$.
+
+$P(n)$: ``any set of $n$ horses has the same color.''
+
+\textbf{Base case} ($n=0$): vacuously true (no horses). \;\checkmark
+
+\textbf{Inductive step}.  Assume $P(n)$.  Given $n+1$ horses
+labelled $1, 2, \dots, n+1$:
+
+\begin{itemize}[leftmargin=1.5em]
+\item Horses $\{1,\dots,n\}$ have the same color (by $P(n)$).
+\item Horses $\{2,\dots,n+1\}$ have the same color (by $P(n)$).
+\item Horse $2$ belongs to both sets, linking the two colors.
+\end{itemize}
+
+Therefore all $n+1$ horses have the same color. \;\checkmark \quad ``QED.''
+\end{remark}
+
+\textbf{What went wrong?}
+
+The inductive step fails at $n = 1 \to n = 2$:
+the two sets $\{1\}$ and $\{2\}$ have \emph{empty} intersection --- there is
+no ``horse 2'' in common to link them.
+The proof works for all $n \ge 2$ but \textbf{not} for $n = 1$,
+and the base case was only $n = 0$, not $n = 1$.
+
+\begin{lesson}
+Always check that the inductive step holds for \textbf{every} $n$ from the
+base case onward.  One gap breaks the entire chain.
+\end{lesson}
+
+% ============================================================
+\section{Strong Induction}
+% ============================================================
+
+Ordinary induction assumes only $P(n)$ to prove $P(n+1)$.
+Sometimes you need to assume \emph{all} of $P(0), P(1), \dots, P(n)$.
+
+\subsection{The Principle}
+
+\begin{axiom}[Strong Induction]
+If $P(0)$ holds, and for every $n \ge 0$,
+$P(0) \wedge P(1) \wedge \cdots \wedge P(n)$ implies $P(n+1)$,
+then $\forall m \in \mathbb{N},\; P(m)$.
+\end{axiom}
+
+\begin{remark}
+Strong induction is \emph{logically equivalent} to ordinary induction.
+In ordinary induction, by the time you reach $n+1$, the chain
+$P(0) \Rightarrow P(1) \Rightarrow \cdots \Rightarrow P(n)$ has already
+established all of $P(0), \dots, P(n)$ --- so assuming all of them is
+just being \emph{explicit} about what you already know.
+
+The point is: having more assumptions often makes $P(n+1)$ \emph{easier} to prove.
+\end{remark}
+
+\subsection{Motivation: The Unstacking Game}
+
+\begin{remark}[Game Rules]
+Start with a stack of $n$ boxes.  A \textbf{move}: split a stack into two
+stacks of sizes $a, b > 0$ ($a + b = n$), earning $ab$ points.  Repeat until
+only stacks of size 1 remain.
+\end{remark}
+
+\begin{exercise}[Claim]
+Every way of unstacking $n$ boxes gives the same score.
+Starting with $n$ boxes, the score is $\dfrac{n(n-1)}{2}$.
+\end{exercise}
+
+\begin{proof}[Proof (by strong induction on $n$)]
+$C(n) :\; $ score $= \frac{n(n-1)}{2}$.
+
+\textbf{Base case} ($n=1$): \; $\frac{1 \cdot 0}{2} = 0$. \;\checkmark
+
+\textbf{Inductive step}.  Assume $C(m)$ holds for all $m \le n$.
+Split $(n+1)$ into $a + b = n+1$ with $1 \le a, b \le n$.
+\[
+  \text{score}(n{+}1) = ab + \frac{a(a{-}1)}{2} + \frac{b(b{-}1)}{2}
+    = \frac{2ab + a^2 - a + b^2 - b}{2}
+    = \frac{(a{+}b)^2 - (a{+}b)}{2}
+    = \frac{(n{+}1)n}{2}.
+\]
+\end{proof}
+
+\begin{remark}
+We used $C(a)$ and $C(b)$ where $1 \le a, b \le n$ --- not just $C(n)$.
+Ordinary induction would not give us this.
+The fix is to rephrase the hypothesis as
+$Q(n) :\; \forall m \le n,\; C(m)$, which ordinary induction handles,
+but strong induction makes the logic transparent.
+\end{remark}
+
+\subsection{Example: Every Integer $> 1$ Has a Prime Factor}
+
+\begin{theorem}\label{thm:primeproduct}
+Every integer $n > 1$ is a product of primes.
+\end{theorem}
+
+\begin{proof}[Proof (by strong induction on $n$)]
+\textbf{Base case} ($n=2$): $2$ is prime. \;\checkmark
+
+\textbf{Inductive step}.  Assume every integer $2 \le i < n$ is a product of
+primes.  Consider $n$.
+
+If $n$ is prime, we are done.  Otherwise $n = k \cdot m$ where $2 \le k, m < n$.
+By the induction hypothesis, both $k$ and $m$ are products of primes:
+$k = p_1 \cdots p_u$ and $m = q_1 \cdots q_v$.
+So $n = k \cdot m = p_1 \cdots p_u \cdot q_1 \cdots q_v$, a product of primes.
+\end{proof}
+
+\begin{remark}
+This is exactly the ``descent'' argument from LN3 (Euclid's proof that
+every integer $> 1$ has a prime factor), but now justified cleanly by
+strong induction rather than an informal infinite descent.
+\end{remark}
+
+\subsection{Example: Postage Stamps}
+
+\begin{theorem}\label{thm:postage}
+With unlimited 3-cent and 5-cent stamps, every postage amount $n \ge 8$ cents
+can be formed.
+\end{theorem}
+
+\begin{proof}[Proof (by strong induction on $n$)]
+$P(n)$: ``$n$ cents can be formed.''
+
+\textbf{Base cases}:
+$8 = 3+5$, \; $9 = 3+3+3$, \; $10 = 5+5$. \;\checkmark
+
+\textbf{Inductive step}.  Assume $P(m)$ for all $8 \le m < n$, with $n \ge 11$.
+Let $m = n - 3$.  Then $n > m \ge 8$, so by the induction hypothesis, $m$
+cents can be formed.  Add one 3-cent stamp to get $n$ cents.
+\end{proof}
+
+\begin{remark}
+We assumed $P(m)$ for all $m$ in a \emph{range} (not just $m = n-1$),
+which is natural for strong induction.
+\end{remark}
+
+\begin{exercise}[From Lecture]
+With unlimited 5-cent and 7-cent stamps, prove that every postage $n \ge 24$
+cents can be formed.
+\end{exercise}
+
+\begin{proof}[Solution (sketch)]
+Base cases: $24 = 5 \times 2 + 7 \times 2$, \;
+$25 = 5 \times 5$, \;
+$26 = 5 + 7 \times 3$, \;
+$27 = 5 \times 4 + 7$, \;
+$28 = 7 \times 4$. \;\checkmark
+
+Inductive step ($n \ge 29$): $n - 5 \ge 24$, so by hypothesis, $n-5$ cents
+can be formed; add one 5-cent stamp.
+\end{proof}
+
+% ============================================================
+\section{Well-Ordering Principle}
+% ============================================================
+
+\begin{axiom}[Well-Ordering Principle (WOP)]
+Every nonempty set of natural numbers has a \emph{least} element.
+\end{axiom}
+
+\begin{remark}
+This is a \emph{consequence} of the axiom of induction.
+Note: similar-looking statements for \emph{reals} or \emph{nonnegative
+integers} (including $0$) are \textbf{false} in general.
+For example, $\{x \in \mathbb{R} : x > 0\}$ has no least element.
+\end{remark}
+
+\subsection{Using WOP: $\sqrt{2}$ Is Irrational (Revisited)}
+
+In LN3 we proved this by contradiction with ``lowest terms.''  Here is a
+cleaner version using WOP.
+
+\begin{proof}[Proof (by contradiction, using WOP)]
+Suppose $\sqrt{2}$ is rational.  Then there exist $m, n \in \mathbb{Z}$,
+$n \ne 0$, with $\sqrt{2} = m/n$.
+Let $S = \{k \in \mathbb{Z}^+ : \sqrt{2} = k/j \text{ for some } j \in \mathbb{Z}^+\}$.
+By assumption $S$ is nonempty.  By WOP, $S$ has a least element $m_0$, with
+$\sqrt{2} = m_0 / n_0$.
+
+If $m_0, n_0$ share a common factor $c > 1$, then $m_0/c < m_0$ and
+$\sqrt{2} = (m_0/c)/(n_0/c)$, contradicting minimality of $m_0$.
+So $m_0, n_0$ are coprime.  Squaring: $2 n_0^2 = m_0^2$, forcing $m_0$
+even; write $m_0 = 2\ell$, then $n_0^2 = 2\ell^2$, forcing $n_0$ even ---
+contradiction with coprimality.
+\end{proof}
+
+\subsection{The WOP Proof Recipe}
+
+To prove $\forall n \in \mathbb{N},\; P(n)$ using WOP:
+
+\begin{enumerate}[leftmargin=1.5em]
+\item Construct the set $S = \{n \in \mathbb{N} : \neg P(n)\}$.
+\item Assume $S \ne \emptyset$ (i.e., suppose the claim is false).
+\item By WOP, $S$ has a \emph{least} element $n_0$.
+\item Reach a contradiction (usually by finding $n' \in S$ with $n' < n_0$).
+\item Conclude $S = \emptyset$, so $P(n)$ holds for all $n$.
+\end{enumerate}
+
+\subsection{Example: Non-Fermat Theorem}
+
+\begin{theorem}
+There are no positive integers $a, b, c$ satisfying $4a^3 + 2b^3 = c^3$.
+\end{theorem}
+
+\begin{proof}[Proof (by contradiction, using WOP)]
+Suppose solutions exist.  Let
+$S = \{a \in \mathbb{Z}^+ : \exists\, b, c \in \mathbb{Z}^+,\; 4a^3+2b^3=c^3\}$.
+By WOP, $S$ has a least element $a_0$, with $4a_0^3 + 2b_0^3 = c_0^3$.
+
+Since $c_0^3 = 4a_0^3 + 2b_0^3$ is even, $c_0$ is even.  Write $c_0 = 2c_1$:
+$4a_0^3 + 2b_0^3 = 8c_1^3$, so $2a_0^3 + b_0^3 = 4c_1^3$.
+Since $b_0^3 = 4c_1^3 - 2a_0^3$ is even, $b_0$ is even.  Write $b_0 = 2b_1$:
+$2a_0^3 + 8b_1^3 = 4c_1^3$, so $a_0^3 + 4b_1^3 = 2c_1^3$.
+Since $a_0^3 = 2c_1^3 - 4b_1^3$ is even, $a_0$ is even.  Write $a_0 = 2a_1$:
+$8a_1^3 + 4b_1^3 = 2c_1^3$, so $4a_1^3 + 2b_1^3 = c_1^3$.
+
+But then $a_1 < a_0$ and $a_1 \in S$ --- contradicting minimality of $a_0$.
+\end{proof}
+
+% ============================================================
+\section{Invariant Method}
+% ============================================================
+
+The invariant method is a proof technique closely related to induction.
+It is especially useful for showing that a certain configuration or goal is
+\emph{unreachable}.
+
+\textbf{Recipe}:
+\begin{enumerate}[leftmargin=1.5em]
+\item Identify a property (\textbf{invariant}) that holds at the start and is
+  preserved by every step of the process (this preservation is typically proved
+  by induction).
+\item Show the target state does \emph{not} satisfy the invariant.
+\item Conclude the target is unreachable.
+\end{enumerate}
+
+\subsection{Example: The Bishop Problem}
+
+A bishop moves only along diagonals.  On a standard chessboard, a bishop
+on a red square can \emph{only} visit red squares (diagonal moves preserve
+color).  If the target square is white, the bishop can never reach it.
+
+\textbf{Invariant}: the color of the bishop's square.
+
+\subsection{Example: The Domino Puzzle}
+
+An $8 \times 8$ board has two holes (both white squares after removing them).
+Can 31 dominos (each covering 2 squares) tile the remaining 62 squares?
+
+\textbf{Invariant}: each domino covers exactly one red and one white square.
+So 31 dominos must cover 31 red and 31 white squares.  But the board has
+32 red squares and only 30 white squares.  Contradiction!
+
+\textbf{Invariant}: the number of red squares covered always equals the number
+of white squares covered.
+
+\begin{remark}
+The invariant method is extremely useful in \textbf{algorithm analysis} ---
+proving that certain states can never be reached during a computation.
+\end{remark}
+
+% ============================================================
+\section{Inductive Constructions}
+% ============================================================
+
+Induction is not only for proving statements; it also provides a powerful
+framework for \textbf{constructing} objects.
+
+\subsection{Gray Code}
+
+\begin{definition}
+A \textbf{Gray code} for $n$-bit strings is an ordering of all $2^n$ binary
+strings such that consecutive strings differ in exactly one bit.
+\end{definition}
+
+\textbf{Inductive construction}: given a Gray code for $n$ bits, build one
+for $n+1$ bits:
+
+\begin{enumerate}[leftmargin=1.5em]
+\item Write the $n$-bit Gray code in \textbf{forward} order; prefix each with
+  $0$.
+\item Write the $n$-bit Gray code in \textbf{reverse} order; prefix each with
+  $1$.
+\item Concatenate the two lists.
+\end{enumerate}
+
+The junction between the two halves differs only in the leading bit (all other
+bits are the same, being the first and last elements of the $n$-bit code, which
+differ in one bit by the induction hypothesis).
+
+Every $(n+1)$-bit string appears exactly once (forward half covers $0\ast\cdots\ast$;
+reverse half covers $1\ast\cdots\ast$; together they cover all possibilities).
+
+\begin{example}
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+$n=2$ & $n=3$ (constructed) \\
+\midrule
+00 & 000 \\
+01 & 001 \\
+11 & 011 \\
+10 & 010 \\
+  & \textbf{110} (reverse of 10, prefix 1) \\
+  & 111 \\
+  & 101 \\
+  & 100 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{example}
+
+\subsection{Tiling Puzzle (Bill on the Board)}
+
+\begin{remark}[Problem]
+A $2^n \times 2^n$ chessboard has one square removed (``Bill's seat'').
+Can the remaining squares be tiled with L-shaped trominoes (each covering
+3 squares)?
+\end{remark}
+
+The natural induction fails: ``Bill in the middle'' gives no way to split the
+board.
+
+\textbf{Key idea (Note 1 from LN4.1)}: prove a \emph{stronger} statement.
+
+\begin{theorem}[Theorem B]
+For any $2^n \times 2^n$ board with \emph{any} single square removed,
+the remaining squares can be tiled with trominoes.
+\end{theorem}
+
+\begin{proof}[Proof (by induction on $n$)]
+\textbf{Base case} ($n=0$): $1 \times 1$ board, Bill occupies the only square,
+no tiling needed. \;\checkmark
+
+\textbf{Inductive step}.  Assume Theorem B holds for $2^n \times 2^n$.
+Consider a $2^{n+1} \times 2^{n+1}$ board with one square removed.
+Split into four $2^n \times 2^n$ quadrants.  Bill is in one quadrant
+(tiled by hypothesis).
+
+Place one tromino at the center, covering one square from each of the
+\emph{other three} quadrants.  Now each of those three quadrants has one
+square ``removed'' --- tiled by hypothesis.
+
+All squares are covered. \;\qedhere
+\end{proof}
+
+\begin{lesson}[Stronger Statements Can Be Easier]
+We proved ``Bill anywhere'' instead of ``Bill in the middle.''
+The stronger statement gave us \emph{more flexibility} in the inductive step
+(we could place Bill wherever we needed), making the proof go through.
+This trick appears frequently in induction proofs.
+\end{lesson}
+
+\begin{remark}
+The proof of Theorem B implicitly defines a \textbf{recursive algorithm}
+for finding the tiling --- another example of induction yielding construction.
+\end{remark}
+
+\subsection{Hadamard Matrix}
+
+\begin{definition}
+An $n \times n$ \textbf{Hadamard matrix} $H$ has entries $\pm 1$ and
+pairwise orthogonal rows: for any two distinct rows $\mathbf{a}, \mathbf{b}$,
+$\mathbf{a} \cdot \mathbf{b} = \sum_i a_i b_i = 0$.
+\end{definition}
+
+\textbf{Inductive construction}: from an $n \times n$ Hadamard matrix $H_n$,
+build:
+\[
+  H_{2n} = \begin{pmatrix} H_n & H_n \\ H_n & -H_n \end{pmatrix}.
+\]
+
+\textbf{Verification}: take rows $R_1 = (a, b)$ and $R_2 = (c, d)$ from
+$H_{2n}$ (where $a,b,c,d$ are rows of $H_n$).
+\begin{itemize}[leftmargin=1.5em]
+\item If both from top half or both from bottom half:
+  $R_1 \cdot R_2 = a \cdot c + b \cdot d = 0$ (by $H_n$ orthogonality).
+\item If one from top, one from bottom:
+  $R_1 \cdot R_2 = a \cdot c + b \cdot (-d) = 0$ (by $H_n$ orthogonality).
+\end{itemize}
+
+$H_1 = (1)$ is the base case, giving $2^k \times 2^k$ Hadamard matrices for
+all $k$.  Whether Hadamard matrices exist for all $n$ divisible by $4$
+(\textbf{Hadamard Conjecture}) remains open.
+
+% ============================================================
+\section{Summary}
+% ============================================================
+
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{p{4.2cm}p{8.5cm}}
+\toprule
+\textbf{Topic} & \textbf{Key Takeaway} \\
+\midrule
+Induction axiom & $P(0) \;\wedge\; \forall n\,(P(n){\Rightarrow}P(n{+}1))
+  \;\Longrightarrow\; \forall m\, P(m)$ \\
+Three steps & Write $P(n)$ clearly; prove base case(s); prove inductive step
+  (must use $P(n)$!) \\
+Equality proofs & Separate $P(n{+}1)$ into $P(n)$ part $+$ extra term \\
+Divisibility proofs & Factor out the divisor using the hypothesis \\
+Inequality proofs & Induction gives a bound; verify the remaining inequality
+  separately \\
+Cauchy--Schwarz & Multiple base cases ($P(1)$ and $P(2)$); $P(2)$ used inside
+  the inductive step \\
+Horse paradox & Always check the inductive step for \emph{every} $n$ from the
+  base case onward \\
+Strong induction & Assume all of $P(0), \dots, P(n)$ to prove $P(n+1)$
+  (equivalent but often easier) \\
+WOP & Every nonempty $\mathbb{N}$-subset has a least element; useful for
+  contradiction proofs \\
+Invariant method & Find a property preserved by every step; show the target
+  violates it \\
+Inductive constructions & Gray code, tiling, Hadamard matrix:
+  build $(n{+}1)$-object from $n$-object \\
+Stronger hypothesis & ``Bill anywhere'' --- a stronger $P(n)$ can make the
+  inductive step easier \\
+\bottomrule
+\end{tabular}
+\end{center}

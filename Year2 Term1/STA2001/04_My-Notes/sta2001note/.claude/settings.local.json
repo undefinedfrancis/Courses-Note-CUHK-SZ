@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(latexmk --version)",
+      "Bash(mkdir -p \"/Users/francis/Documents/courses/大二上/sta2001/sta2001note/.vscode\")"
+    ],
+    "additionalDirectories": [
+      "/Users/francis/Documents/courses/大二上/sta2001/sta2001note"
+    ]
+  }
+}

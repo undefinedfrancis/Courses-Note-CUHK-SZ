@@ -1,0 +1,679 @@
+% ============================================================
+% Course Note Content
+% Generated and maintained by Notes Manager.
+% ============================================================
+
+% ============================================================
+% LN3 --- Methods of Proofs
+% Detailed English study notes based on the professor's slides.
+% Every proof step is spelled out; slide exercises are solved in
+% Section 8.
+% ============================================================
+
+\section{Overview: The Proof Toolbox}
+
+In LN1 and LN2.2 we learned the \emph{rules} of logic. This lecture puts
+those rules to work: given a mathematical statement, how do we actually
+\emph{prove} it? There are four standard methods.
+
+\begin{center}
+\begin{tabular}{@{}lp{3.4cm}p{6.0cm}@{}}
+\toprule
+\textbf{Method} & \textbf{Logical basis} & \textbf{When to use it} \\
+\midrule
+Direct proof & $P \Rightarrow Q$ &
+  The hypothesis $P$ unpacks into something computable. \\
+Contrapositive & $\neg Q \Rightarrow \neg P$ &
+  $Q$ is a negative property (irrational, no solution, \dots), or the
+  direct direction gets stuck. \\
+Contradiction & $(\neg P \Rightarrow F) \Rightarrow P$ &
+  The statement itself is negative (``irrational'', ``infinitely many''). \\
+Cases & $(P_1 \vee \cdots \vee P_t) \Rightarrow Q$ &
+  The hypothesis splits naturally into a few exhaustive situations. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+A recurring theme of the lecture: \textbf{before proving, try to disprove.}
+Looking for a counterexample first either saves you from proving a false
+statement or builds intuition for why it is true.
+
+% ============================================================
+\section{Preliminaries: Definitions We Will Unpack}
+
+Almost every proof in this lecture begins the same way:
+\emph{unpack a definition}. The definitions below are the vocabulary of the
+whole lecture --- memorize them word by word.
+
+\begin{definition}[Even and odd integers]\label{def:evenodd}
+An integer $n$ is \textbf{even} if there exists an integer $k$ such that
+$n = 2k$. An integer $n$ is \textbf{odd} if there exists an integer $k$
+such that $n = 2k + 1$.
+\end{definition}
+
+\begin{remark}[Definitions are existential statements]
+``$n$ is even'' really means $\exists k \in \mathbb{Z}:\; n = 2k$
+(LN2.2). So when a proof assumes ``$n$ is even'', you immediately get to
+\emph{introduce} a concrete integer $k$ and compute with it. Conversely, to
+\emph{conclude} ``$x$ is even'', you must exhibit the integer $k$ with
+$x = 2k$. Every proof below is just: unpack $\to$ algebra $\to$ repack.
+\end{remark}
+
+\begin{definition}[Rational number]\label{def:rational}
+A real number $r$ is \textbf{rational} if there exist integers $a$ and $b$
+with $b \neq 0$ such that
+\[
+r = \frac{a}{b}.
+\]
+Here $a$ is called the \textbf{numerator} and $b$ the \textbf{denominator}.
+A real number that is not rational is called \textbf{irrational}.
+\end{definition}
+
+Note that ``irrational'' is a \emph{negative} property: it says that
+\emph{no} such $a, b$ exist. Negative properties are hard to compute with
+directly --- this is exactly why contrapositive and contradiction proofs
+appear below.
+
+% ============================================================
+\section{Direct Proof}
+
+\subsection{The Method}
+
+\textbf{Goal:} prove ``If $P$, then $Q$'' ($P \Rightarrow Q$).
+
+\textbf{How:} write down ``Assume $P$.'' Then derive $Q$ by a chain of
+logical steps, using definitions, algebra, and previously proved results.
+The truth table of implication tells us $P \Rightarrow Q$ is automatically
+true when $P$ is false, so the only case that needs work is when $P$ holds.
+
+\subsection{Example: The Sum of Two Even Numbers Is Even}
+
+\begin{example}\label{ex:evensum}
+\textbf{Claim.} If $x$ and $y$ are even integers, then $x + y$ is even.
+\end{example}
+
+\begin{proof}
+Assume $x$ and $y$ are even. Unpacking Definition~\ref{def:evenodd} twice,
+there exist integers $m$ and $n$ such that
+\[
+x = 2m \qquad \text{and} \qquad y = 2n.
+\]
+Then
+\[
+x + y = 2m + 2n = 2(m + n).
+\]
+Since $m + n$ is an integer, $x + y$ has the form $2k$ with
+$k = m + n$. By Definition~\ref{def:evenodd}, $x + y$ is even.
+\end{proof}
+
+Notice the shape: assume the hypothesis, unpack it into equations, do one
+line of algebra, and repack into the conclusion's definition. The only
+``work'' is factoring out the $2$.
+
+\subsection{Example: The Product of Two Odd Numbers Is Odd}
+
+\begin{example}\label{ex:oddprod}
+\textbf{Claim.} If $x$ and $y$ are odd integers, then $xy$ is odd.
+\end{example}
+
+\begin{proof}
+Assume $x$ and $y$ are odd, so $x = 2m + 1$ and $y = 2n + 1$ for some
+integers $m, n$. Expand the product:
+\begin{align*}
+xy &= (2m + 1)(2n + 1) \\
+   &= 4mn + 2m + 2n + 1 \\
+   &= 2(2mn + m + n) + 1.
+\end{align*}
+Let $k = 2mn + m + n$, which is an integer. Then $xy = 2k + 1$, so $xy$ is
+odd by Definition~\ref{def:evenodd}.
+\end{proof}
+
+The key step is the last one: \emph{group everything divisible by $2$} and
+isolate the $+1$. Recognizing the target shape $2(\cdots) + 1$ is the whole
+game.
+
+\subsection{Example: A Perfect Square Identity}
+
+\begin{example}\label{ex:perfectsquare}
+\textbf{Claim.} If $m$ and $n$ are both perfect squares, then
+$m + n + 2\sqrt{mn}$ is also a perfect square.
+\end{example}
+
+\begin{proof}
+Since $m$ and $n$ are perfect squares, there exist integers $a, b$ with
+$m = a^2$ and $n = b^2$. Substitute:
+\[
+m + n + 2\sqrt{mn}
+  = a^2 + b^2 + 2\sqrt{a^2 b^2}
+  = a^2 + b^2 + 2ab
+  = (a + b)^2.
+\]
+Since $a + b$ is an integer, $m + n + 2\sqrt{mn}$ is a perfect square.
+\end{proof}
+
+\begin{remark}
+Why is $\sqrt{a^2b^2} = ab$ legal? Because $a^2 b^2 = (ab)^2$ and the
+square root of a square of an integer is its absolute value; for the
+purposes of ``being a perfect square'', the sign of $a + b$ is irrelevant
+since $(a+b)^2 = (|a|+|b|)^2$ whenever $a, b$ have the same sign choice
+hidden in $\sqrt{a^2b^2} = |ab|$. The slide takes $a, b \geq 0$, which
+makes $\sqrt{a^2b^2} = ab$ literally true.
+\end{remark}
+
+% ============================================================
+\section{Proof by Contrapositive}
+
+\subsection{The Logical Basis}
+
+From LN1, an implication is logically equivalent to its contrapositive:
+\[
+(P \Rightarrow Q) \;\equiv\; (\neg Q \Rightarrow \neg P).
+\]
+So proving the contrapositive \emph{is} proving the original statement ---
+nothing is lost. We choose this route when $\neg Q$ is easier to work with
+than $P$.
+
+\begin{remark}[When is the contrapositive easier?]
+Signal words: the conclusion is a \emph{negative} property --- irrational,
+not divisible, has no solution, disjoint. Negating it ($\neg Q$) turns it
+into a \emph{positive} property (``can be written as $a/b$''), which we can
+compute with.
+\end{remark}
+
+\subsection{Warm-up: Which Numbers Are Rational? (Slide Exercise)}
+
+Before the main theorem, the slides ask which of the following are
+rational. We analyze each one using Definition~\ref{def:rational}.
+
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{$0.281$ --- rational.} Every terminating decimal is rational:
+  $0.281 = \dfrac{281}{1000}$. Integers $281, 1000$, denominator nonzero.
+\item \textbf{$0$ --- rational.} $0 = \dfrac{0}{1}$. (Common trap: students
+  worry the numerator $0$ is forbidden --- only the \emph{denominator} must
+  be nonzero.)
+\item \textbf{$\dfrac{m + n}{mn}$ where $m, n$ are nonzero integers ---
+  rational.} $m + n$ is an integer and $mn$ is a \emph{nonzero} integer
+  (product of nonzero integers is nonzero). So this is an integer divided
+  by a nonzero integer.
+\item \textbf{The sum of two rational numbers --- rational.} Write
+  $r_1 = \dfrac{a}{b}$, $r_2 = \dfrac{c}{d}$ with $b, d \neq 0$. Then
+  \[
+  r_1 + r_2 = \frac{ad + bc}{bd}.
+  \]
+  The numerator $ad + bc$ is an integer; the denominator $bd \neq 0$ since
+  $b \neq 0$ and $d \neq 0$. Hence $r_1 + r_2$ is rational. (In words:
+  \emph{the rationals are closed under addition}.)
+\item \textbf{$x = 0.121212\ldots$ --- rational.} The standard trick for
+  repeating decimals. The repeating block has length $2$, so multiply by
+  $10^2 = 100$:
+  \[
+  100x = 12.121212\ldots
+  \]
+  Subtract the original:
+  \[
+  100x - x = 12.121212\ldots - 0.121212\ldots = 12
+  \quad\Longrightarrow\quad 99x = 12
+  \quad\Longrightarrow\quad x = \frac{12}{99}.
+  \]
+  The infinite tails cancel exactly because they are identical. The same
+  argument shows \emph{every} repeating decimal is rational.
+\end{enumerate}
+
+\subsection{The Main Theorem}
+
+\begin{theorem}\label{thm:sqrtrrational}
+If $r$ is irrational, then $\sqrt{r}$ is irrational.
+\end{theorem}
+
+\textbf{Why not a direct proof?} The hypothesis ``$r$ is irrational'' is
+negative (``no $a, b$ exist with $r = a/b$''). There is nothing to unpack,
+nothing to compute with. So we flip to the contrapositive, where both sides
+become positive statements about rationality.
+
+\begin{proof}
+We prove the contrapositive: \emph{if $\sqrt{r}$ is rational, then $r$ is
+rational.}
+
+Assume $\sqrt{r}$ is rational. By Definition~\ref{def:rational}, there
+exist integers $a, b$ with $b \neq 0$ such that
+\[
+\sqrt{r} = \frac{a}{b}.
+\]
+Squaring both sides (valid: both sides are equal real numbers, so their
+squares are equal),
+\[
+r = \frac{a^2}{b^2}.
+\]
+Now $a^2$ is an integer, $b^2$ is an integer, and $b^2 \neq 0$ because
+$b \neq 0$. Hence $r$ is a ratio of integers with nonzero denominator,
+i.e., $r$ is rational. The contrapositive is proved, so the original
+statement holds.
+\end{proof}
+
+\begin{remark}[Q.E.D.]
+The slides end proofs with \emph{Q.E.D.} (Latin \emph{quod erat
+demonstrandum}, ``thus it has been demonstrated''); the professor jokes it
+means ``quite easily done''. The symbol $\square$ serves the same purpose.
+\end{remark}
+
+% ============================================================
+\section{Proving ``If and Only If''}
+
+\subsection{Three Methods}
+
+\textbf{Goal:} prove $P \Leftrightarrow Q$, i.e., $P$ and $Q$ are
+equivalent.
+
+\begin{itemize}
+\item \textbf{Method 1a:} prove $P \Rightarrow Q$ \emph{and} separately
+  $Q \Rightarrow P$.
+\item \textbf{Method 1b:} prove $P \Rightarrow Q$ \emph{and}
+  $\neg P \Rightarrow \neg Q$. (The second implication is the
+  contrapositive of $Q \Rightarrow P$, so this is the same work in
+  disguise --- sometimes it is the more convenient disguise.)
+\item \textbf{Method 2:} build a chain of equivalences
+  \[
+  P \;\Leftrightarrow\; P_1 \;\Leftrightarrow\; P_2 \;\Leftrightarrow\;
+  \cdots \;\Leftrightarrow\; Q,
+  \]
+  where every single step is an ``iff''.
+\end{itemize}
+
+\subsection{The Key Lemma: \texorpdfstring{$n$}{n} Even \texorpdfstring{$\Leftrightarrow$}{iff} \texorpdfstring{$n^2$}{n squared} Even}
+
+\begin{lemma}\label{lem:evennsquared}
+An integer $n$ is even if and only if $n^2$ is even.
+\end{lemma}
+
+This innocent fact is the \emph{engine} of the $\sqrt{2}$ proof in
+Section~6, which is why the professor isolates it here.
+
+\textbf{Direction 1} ($n$ even $\Rightarrow$ $n^2$ even), \emph{direct proof}:
+\begin{proof}
+Assume $n$ is even, so $n = 2k$ for some integer $k$. Then
+\[
+n^2 = (2k)^2 = 4k^2 = 2(2k^2).
+\]
+Since $2k^2$ is an integer, $n^2$ is even.
+\end{proof}
+
+\textbf{Direction 2} ($n^2$ even $\Rightarrow$ $n$ even). First
+\emph{try} a direct proof to see why it fails: $n^2$ even means
+$n^2 = 2k$, so $n = \sqrt{2k}$ --- but $\sqrt{2k}$ has no reason to be an
+integer, let alone an even one. The direct route is dead.
+
+Use \textbf{Method 1b} instead: prove $\neg P \Rightarrow \neg Q$, i.e.,
+\emph{if $n$ is odd, then $n^2$ is odd}.
+\begin{proof}
+Assume $n$ is odd, so $n = 2k + 1$ for some integer $k$. Then
+\[
+n^2 = (2k + 1)^2 = 4k^2 + 4k + 1 = 2(2k^2 + 2k) + 1.
+\]
+Since $2k^2 + 2k$ is an integer, $n^2$ is odd.
+\end{proof}
+
+\begin{remark}[Choosing between 1a and 1b]
+Both directions of an ``iff'' must be justified, but \emph{how} you justify
+each direction is your choice. A very common exam pattern is exactly this
+one: one direction by a direct proof, the other by a contrapositive.
+\end{remark}
+
+% ============================================================
+\section{Proof by Contradiction}
+
+\subsection{The Method}
+
+To prove $P$, assume $\neg P$ and derive a \emph{contradiction}
+(something false, usually contradicting the assumption itself or a known
+fact). The logical scheme is
+\[
+(\neg P \Rightarrow F) \Rightarrow P,
+\]
+which is a tautology: if $\neg P$ were true, $F$ would have to be true,
+but $F$ is false; hence $\neg P$ is false, i.e., $P$ is true.
+
+\textbf{Why it works so well for negative statements:} assuming
+$\neg P$ gives you a \emph{positive} object to compute with (e.g., a
+fraction $m/n$), and the contradiction usually comes from over-using it.
+
+\subsection{Theorem: \texorpdfstring{$\sqrt{2}$}{sqrt(2)} Is Irrational}
+
+\begin{theorem}\label{thm:sqrt2}
+$\sqrt{2}$ is irrational.
+\end{theorem}
+
+\begin{proof}
+Assume, for contradiction, that $\sqrt{2}$ is rational. Then we can write
+\[
+\sqrt{2} = \frac{m}{n}
+\]
+for some integers $m, n$ with $n \neq 0$, and --- this is the crucial extra
+weapon --- we may assume $m$ and $n$ have \textbf{no common prime factor},
+because any common factor could be cancelled first (reduce the fraction to
+lowest terms).
+
+Squaring both sides and clearing denominators:
+\[
+2n^2 = m^2. \tag{$\ast$}
+\]
+
+\textbf{Step 1: $m$ is even.} Equation ($\ast$) says $m^2 = 2n^2$, so
+$m^2$ is even. By Lemma~\ref{lem:evennsquared}, $m$ is even. Write
+$m = 2l$ for some integer $l$.
+
+\textbf{Step 2: $n$ is even.} Substitute $m = 2l$ into ($\ast$):
+\[
+2n^2 = (2l)^2 = 4l^2
+\quad\Longrightarrow\quad
+n^2 = 2l^2.
+\]
+So $n^2$ is even, and by Lemma~\ref{lem:evennsquared} again, $n$ is even.
+
+\textbf{Contradiction.} Steps 1 and 2 say $2$ divides both $m$ and $n$,
+contradicting the assumption that $m$ and $n$ have no common prime factor.
+Hence the assumption was false, and $\sqrt{2}$ is irrational.
+\end{proof}
+
+\begin{remark}[Where is the contradiction really coming from?]
+The ``no common prime factor'' assumption is what makes the argument bite:
+Step 2 manufactures a common factor out of thin air. Also note how the
+proof \emph{uses the lemma} twice --- the lecture deliberately proves
+Lemma~\ref{lem:evennsquared} first as a reusable component.
+\end{remark}
+
+\subsection{Theorem: There Are Infinitely Many Primes (Euclid)}
+
+\begin{theorem}[Euclid, $\sim$300 BC]\label{thm:primes}
+There are infinitely many prime numbers.
+\end{theorem}
+
+Two preparatory claims do the heavy lifting.
+
+\begin{claim}\label{clm:plusone}
+If a prime $p$ divides an integer $a$, then $p$ does not divide $a + 1$.
+\end{claim}
+
+\begin{proof}
+Suppose for contradiction that $p \mid a$ and $p \mid (a + 1)$. Then
+$a = cp$ and $a + 1 = dp$ for some integers $c, d$. Subtracting,
+\[
+1 = (d - c)p,
+\]
+so $p$ divides $1$. But $p \geq 2$ (primes are at least $2$), and no
+integer $\geq 2$ divides $1$. Contradiction.
+\end{proof}
+
+\begin{claim}\label{clm:primefactor}
+Every integer $n > 1$ is divisible by some prime.
+\end{claim}
+
+\begin{proof}
+If $n$ itself is prime, we are done ($n$ divides $n$). Otherwise $n$ is
+composite, so $n = ab$ with $1 < a, b < n$. Apply the same reasoning to
+$a$: either $a$ is prime (done), or $a$ factors further. Each step produces
+a strictly smaller positive integer factor, and positive integers cannot
+decrease forever, so the process must terminate at a prime divisor.
+(A cleaner version of this argument will appear with mathematical induction
+in LN4.)
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:primes}]
+Assume, for contradiction, that there are only finitely many primes; list
+them all: $p_1, p_2, \ldots, p_k$. Form the number
+\[
+N = p_1 p_2 \cdots p_k + 1.
+\]
+Each $p_i$ divides the product $p_1 p_2 \cdots p_k$, so by
+Claim~\ref{clm:plusone}, \emph{no} $p_i$ divides $N$.
+
+On the other hand $N > 1$, so by Claim~\ref{clm:primefactor}, $N$ is
+divisible by \emph{some} prime $p$. Since $p_1, \ldots, p_k$ were supposed
+to be \emph{all} the primes, $p$ must be one of them --- but none of them
+divides $N$. Contradiction. Hence the list of primes can never be complete:
+there are infinitely many primes.
+\end{proof}
+
+\begin{remark}[Connection to LN2.2]
+This is the proof behind the LN2.2 exercise
+$\forall p:\; \neg\text{prime}(p) \vee \exists q:\; \text{prime}(q) \wedge
+q > p$ (``beyond every prime there is another one''). Logic gives us the
+precise statement; proof methods give us the theorem.
+\end{remark}
+
+% ============================================================
+\section{Proof by Cases}
+
+\subsection{The Method}
+
+If every possibility for the hypothesis falls into one of finitely many
+cases $P_1, P_2, \ldots, P_t$ (the cases must be \emph{exhaustive}), then
+proving $Q$ under each case separately proves $Q$ overall. Formally:
+\[
+(P_1 \vee P_2 \vee \cdots \vee P_t) \Rightarrow Q
+\quad\text{is proved by}\quad
+P_i \Rightarrow Q \ \text{for each } i.
+\]
+
+\subsection{Example: Squares of Nonzero Reals Are Positive}
+
+\begin{example}
+\textbf{Claim.} If $x$ is a real number and $x \neq 0$, then $x^2 > 0$.
+\end{example}
+
+\begin{proof}
+Since $x \neq 0$, exactly one of two cases holds.
+
+\textbf{Case 1: $x > 0$.} A product of two positive numbers is positive, so
+$x^2 = x \cdot x > 0$.
+
+\textbf{Case 2: $x < 0$.} Then $-x > 0$, and
+$x^2 = (-x)(-x)$ is a product of two positive numbers, hence positive.
+
+The cases are exhaustive (a nonzero real is either positive or negative),
+so $x^2 > 0$ in all cases.
+\end{proof}
+
+\subsection{Theorem: The Square of an Odd Integer Is \texorpdfstring{$1 \bmod 8$}{1 mod 8}}
+
+\begin{theorem}\label{thm:oddsquare8}
+If $n$ is an odd integer, then $n^2 \equiv 1 \pmod 8$; equivalently, $8$
+divides $n^2 - 1$.
+\end{theorem}
+
+\textbf{Idea 0 --- try to disprove it first.} Compute small cases:
+\[
+3^2 = 9 = 8 + 1, \qquad
+5^2 = 25 = 3 \times 8 + 1, \qquad
+131^2 = 17161 = 2145 \times 8 + 1.
+\]
+No counterexample appears; the pattern is suspiciously stable, so a proof
+is worth attempting. (This is the professor's ``think twice'' habit in
+action.)
+
+\textbf{Idea 1 --- factor.} We want $8 \mid n^2 - 1 = (n - 1)(n + 1)$.
+For odd $n$, both factors are even, which gives $4$ but not obviously $8$.
+Promising, but let us unpack the definition instead.
+
+\textbf{Idea 2 --- unpack ``odd'' and split into cases.}
+\begin{proof}
+Since $n$ is odd, $n = 2k + 1$ for some integer $k$. Then
+\[
+n^2 = (2k + 1)^2 = 4k^2 + 4k + 1 = 4(k^2 + k) + 1.
+\]
+It remains to show $k^2 + k$ is even (then $4 \times \text{even}$ is a
+multiple of $8$). Split on the parity of $k$:
+
+\textbf{Case 1: $k$ is even.} Then $k^2$ is even
+(Lemma~\ref{lem:evennsquared}) and $k$ is even, so
+$k^2 + k = \text{even} + \text{even}$ is even.
+
+\textbf{Case 2: $k$ is odd.} Then $k^2$ is odd (product of odds,
+Example~\ref{ex:oddprod}) and $k$ is odd, so
+$k^2 + k = \text{odd} + \text{odd}$ is even.
+
+In both cases $k^2 + k$ is even, say $k^2 + k = 2m$. Then
+\[
+n^2 = 4(2m) + 1 = 8m + 1,
+\]
+so $n^2 \equiv 1 \pmod 8$.
+\end{proof}
+
+\begin{remark}
+The slicker version of the same observation: $k^2 + k = k(k + 1)$ is a
+product of two \emph{consecutive} integers, one of which must be even ---
+no case split needed. Knowing both versions is good exam preparation.
+\end{remark}
+
+\subsection{A Nonconstructive Existence Proof}
+
+\begin{example}[Irrational$^{\text{irrational}}$ can be rational]
+\textbf{Question.} Do there exist irrational numbers $a$ and $b$ such that
+$a^b$ is rational?
+\end{example}
+
+At this point the only irrational number we \emph{know} is $\sqrt{2}$
+(Theorem~\ref{thm:sqrt2}). Consider
+\[
+x = \sqrt{2}^{\sqrt{2}}.
+\]
+We do not know whether $x$ is rational or irrational --- but we do not need
+to. Exactly one of the two cases holds:
+
+\textbf{Case 1: $x$ is rational.} Take $a = b = \sqrt{2}$. Both are
+irrational and $a^b = x$ is rational. Done.
+
+\textbf{Case 2: $x$ is irrational.} Take $a = x = \sqrt{2}^{\sqrt{2}}$ and
+$b = \sqrt{2}$, both irrational. Then
+\[
+a^b = \left(\sqrt{2}^{\sqrt{2}}\right)^{\sqrt{2}}
+     = \sqrt{2}^{\,\sqrt{2}\,\cdot\,\sqrt{2}}
+     = \sqrt{2}^{\,2}
+     = 2,
+\]
+which is rational. Done.
+
+\begin{remark}[Nonconstructive proofs]
+The argument proves the answer is \emph{yes} without ever telling us
+\emph{which} pair $(a, b)$ works! Such \emph{nonconstructive} existence
+proofs are perfectly valid mathematics (and historically controversial).
+Exam tip: when asked to show something exists and a direct construction is
+hard, try a case split in which each case yields a witness.
+\end{remark}
+
+% ============================================================
+\section{Lecture Exercises with Full Solutions}
+
+\begin{exercise}[From the slides: rationality checks]
+Which of the following are rational? (i) $0.281$; (ii) $0$;
+(iii) $\frac{m + n}{mn}$ for nonzero integers $m, n$; (iv) the sum of two
+rational numbers; (v) $0.121212\ldots$.
+\end{exercise}
+
+\textbf{Solution.} Fully analyzed in Section~4.2: all five are rational.
+The two reusable techniques are (a) exhibit an explicit ratio of integers,
+and (b) for repeating decimals, multiply by $10^{\text{(block length)}}$
+and subtract to eliminate the tail.
+
+\begin{exercise}[Adapted from the slides: parity practice]
+Prove directly: the sum of two odd integers is even.
+\end{exercise}
+
+\textbf{Solution.} Let $x = 2m + 1$ and $y = 2n + 1$. Then
+$x + y = 2m + 2n + 2 = 2(m + n + 1)$, which is $2k$ with
+$k = m + n + 1 \in \mathbb{Z}$. Hence $x + y$ is even.
+
+\begin{exercise}[Adapted: picking the contrapositive]
+Prove: if $n^2$ is odd, then $n$ is odd.
+\end{exercise}
+
+\textbf{Solution.} Direct attempt: $n^2 = 2k + 1$ gives
+$n = \sqrt{2k + 1}$ --- useless. Prove the contrapositive instead: if $n$
+is even, then $n^2$ is even. That is exactly Direction~1 of
+Lemma~\ref{lem:evennsquared}: $n = 2k \Rightarrow n^2 = 2(2k^2)$. Hence
+the original statement holds.
+
+\begin{exercise}[Adapted: proof by cases]
+Prove that for every integer $n$, $n^2 + n$ is even.
+\end{exercise}
+
+\textbf{Solution.} Factor: $n^2 + n = n(n + 1)$, a product of two
+consecutive integers. Case 1: $n$ even $\Rightarrow$ the product has an
+even factor, hence is even. Case 2: $n$ odd $\Rightarrow$ $n + 1$ even,
+again giving an even product. Exhaustive, so $n^2 + n$ is always even.
+(This is precisely the sub-lemma inside Theorem~\ref{thm:oddsquare8}.)
+
+\begin{exercise}[New practice: contradiction in the style of $\sqrt{2}$]
+Prove that $\sqrt{3}$ is irrational.
+\end{exercise}
+
+\textbf{Solution.} Mimic Theorem~\ref{thm:sqrt2}, but the parity lemma is
+replaced by a divisibility-by-$3$ lemma: \emph{$3 \mid n^2 \Rightarrow
+3 \mid n$} (true because $3$ is prime; if $n = 3k + 1$ then
+$n^2 = 9k^2 + 6k + 1 = 3(3k^2 + 2k) + 1$, and if $n = 3k + 2$ then
+$n^2 = 3(3k^2 + 4k + 1) + 1$ --- neither divisible by $3$). Assume
+$\sqrt{3} = m/n$ in lowest terms. Then $3n^2 = m^2$, so $3 \mid m^2$,
+hence $3 \mid m$; write $m = 3l$, giving $n^2 = 3l^2$, so $3 \mid n^2$
+and $3 \mid n$. Both $m, n$ divisible by $3$ contradicts lowest terms.
+
+\begin{exercise}[New practice: nonconstructive existence]
+Show there exist irrational $a, b$ such that $a^b$ is rational, and explain
+why the proof is called nonconstructive.
+\end{exercise}
+
+\textbf{Solution.} This is the case analysis on
+$x = \sqrt{2}^{\sqrt{2}}$ from Section~7.4: if $x$ is rational use
+$a = b = \sqrt{2}$; if $x$ is irrational use $a = x$, $b = \sqrt{2}$ and
+compute $a^b = 2$. The proof is nonconstructive because it establishes
+existence without deciding which of the two pairs is an actual witness.
+
+% ============================================================
+\section{Summary and Common Pitfalls}
+
+\subsection{Choosing a Method}
+
+\begin{center}
+\begin{tabular}{@{}p{5.6cm}p{7.6cm}@{}}
+\toprule
+\textbf{Situation} & \textbf{Recommended method} \\
+\midrule
+Hypothesis unpacks into equations & Direct proof \\
+Conclusion is negative (irrational, no solution) & Contrapositive or
+contradiction \\
+Statement is an iff & Two directions; often direct $+$ contrapositive \\
+Hypothesis splits into finitely many situations & Cases (check the cases
+are exhaustive!) \\
+``Infinitely many'', ``no largest\dots'' & Contradiction (Euclid-style) \\
+Existence, but hard to exhibit an example & Cases yielding a witness in
+each case (nonconstructive) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Pitfalls to Avoid}
+
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{Assuming the conclusion.} A proof of $P \Rightarrow Q$ must
+  start from $P$ and \emph{arrive} at $Q$ --- never the reverse. (This is
+  the professor's ``think twice for every step'' from LN0.)
+\item \textbf{Wrong contrapositive direction.} The contrapositive of
+  $P \Rightarrow Q$ is $\neg Q \Rightarrow \neg P$, \emph{not}
+  $\neg P \Rightarrow \neg Q$ (that is the inverse, which is not
+  equivalent). For an iff, Method 1b works because we \emph{also} proved
+  $P \Rightarrow Q$.
+\item \textbf{Non-exhaustive cases.} Every possibility must be covered;
+  check the boundary (e.g., $x > 0$ vs $x < 0$ leaves out $x = 0$, which
+  must be excluded by the hypothesis).
+\item \textbf{Forgetting ``lowest terms''.} The $\sqrt{2}$ argument only
+  bites because we may assume $m, n$ share no common factor --- always
+  state this assumption explicitly.
+\item \textbf{Unpacking incorrectly.} ``$n$ odd'' is $2k + 1$, not $2k - 1$
+  in the middle of a computation (both describe odd numbers, but mixing
+  forms inside one proof invites algebra errors). Keep one convention per
+  proof.
+\end{enumerate}
+
+\subsection{Looking Ahead}
+
+Next lecture: \textbf{mathematical induction} (LN4.1/LN4.2) --- the
+systematic tool for proving statements of the form ``for all $n \geq 1$,
+$P(n)$'', including a cleaner proof of Claim~\ref{clm:primefactor}.

@@ -1,0 +1,1686 @@
+% !TeX program = pdflatex
+% !TeX encoding = UTF-8
+\documentclass{article}
+
+\usepackage{graphicx}
+\usepackage{subcaption}
+
+\newcommand{\di}{{d}}
+\newcommand{\nexp}{{n}}
+\newcommand{\nf}{{p}}
+\newcommand{\vcd}{{\textbf{D}}}
+
+\usepackage{nccmath}
+\usepackage{mathtools}
+\usepackage{graphicx,caption}
+\usepackage{enumitem}
+\usepackage{epstopdf,subcaption}
+\usepackage{psfrag}
+\usepackage{amsmath,amssymb,epsf}
+\usepackage{verbatim}
+\usepackage{url}
+\usepackage[hang,flushmargin]{footmisc} 
+\usepackage{hyperref}
+\newcommand{\hurl}[1]{\href{#1}{#1}}
+\renewcommand{\url}{\nolinkurl}
+\AtBeginDocument{
+	\label{CorrectFirstPageLabel}
+	\def\fpage{\pageref{CorrectFirstPageLabel}}
+}
+\usepackage{color}
+\usepackage{bbm}
+\usepackage{listings}
+\usepackage{setspace}
+\usepackage{float}
+\usepackage{natbib}
+\definecolor{Code}{rgb}{0,0,0}
+\definecolor{Decorators}{rgb}{0.5,0.5,0.5}
+\definecolor{Numbers}{rgb}{0.5,0,0}
+\definecolor{MatchingBrackets}{rgb}{0.25,0.5,0.5}
+\definecolor{Keywords}{rgb}{0,0,1}
+\definecolor{self}{rgb}{0,0,0}
+\definecolor{Strings}{rgb}{0,0.63,0}
+\definecolor{Comments}{rgb}{0,0.63,1}
+\definecolor{Backquotes}{rgb}{0,0,0}
+\definecolor{Classname}{rgb}{0,0,0}
+\definecolor{FunctionName}{rgb}{0,0,0}
+\definecolor{Operators}{rgb}{0,0,0}
+\definecolor{Background}{rgb}{0.98,0.98,0.98}
+\lstdefinelanguage{Python}{
+numbers=left,
+numberstyle=\footnotesize,
+numbersep=1em,
+xleftmargin=1em,
+framextopmargin=2em,
+framexbottommargin=2em,
+showspaces=false,
+showtabs=false,
+showstringspaces=false,
+frame=l,
+tabsize=4,
+% Basic
+basicstyle=\ttfamily\footnotesize\setstretch{1},
+backgroundcolor=\color{Background},
+% Comments
+commentstyle=\color{Comments}\slshape,
+% Strings
+stringstyle=\color{Strings},
+morecomment=[s][\color{Strings}]{"""}{"""},
+morecomment=[s][\color{Strings}]{'''}{'''},
+% keywords
+morekeywords={import,from,class,def,for,while,if,is,in,elif,else,not,and,or
+,print,break,continue,return,True,False,None,access,as,,del,except,exec
+,finally,global,import,lambda,pass,print,raise,try,assert},
+keywordstyle={\color{Keywords}\bfseries},
+% additional keywords
+morekeywords={[2]@invariant},
+keywordstyle={[2]\color{Decorators}\slshape},
+emph={self},
+emphstyle={\color{self}\slshape},
+%
+}
+
+
+\pagestyle{empty} \addtolength{\textwidth}{1.0in}
+\addtolength{\textheight}{0.5in}
+\addtolength{\oddsidemargin}{-0.5in}
+\addtolength{\evensidemargin}{-0.5in}
+\newcommand{\ruleskip}{\bigskip\hrule\bigskip}
+\newcommand{\nodify}[1]{{\sc #1}}
+\newcommand{\points}[1]{{\textbf{[#1 points]}}}
+\newcommand{\subquestionpoints}[1]{{[#1 points]}}
+\newenvironment{answer}{{\bf Answer:} \sf \begingroup\color{red}}{\endgroup}%
+
+\newcommand{\bitem}{\begin{list}{$\bullet$}%
+{\setlength{\itemsep}{0pt}\setlength{\topsep}{0pt}%
+\setlength{\rightmargin}{0pt}}}
+\newcommand{\eitem}{\end{list}}
+
+\setlength{\parindent}{0pt} \setlength{\parskip}{0.5ex}
+\setlength{\unitlength}{1cm}
+
+\renewcommand{\Re}{{\mathbb R}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\what}[1]{\widehat{#1}}
+
+\renewcommand{\comment}[1]{}
+\newcommand{\mc}[1]{\mathcal{#1}}
+\newcommand{\half}{\frac{1}{2}}
+
+\def\KL{D_{KL}}
+\def\xsi{x^{(i)}}
+\def\ysi{y^{(i)}}
+\def\zsi{z^{(i)}}
+\def\E{\mathbb{E}}
+\def\calN{\mathcal{N}}
+\def\calD{\mathcal{D}}
+
+\newcommand{\diag}{\mathop{\rm diag}}
+\newcommand{\logisticloss}{\ell_{\textup{logistic}}}
+\newcommand{\softmax}{\textup{softmax}}
+\usepackage{tikz}
+\usepackage{bbding}
+\usepackage{pifont}
+\usepackage{wasysym}
+\usepackage{amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{verbatim}
+\usepackage{tcolorbox}
+\tcbuselibrary{breakable}
+
+\usepackage{algorithmicx}
+\usepackage{algpseudocode}
+\usepackage{tikz}
+\usetikzlibrary{trees}
+\usetikzlibrary{arrows.meta, positioning, calc}
+
+
+\newtheorem{lemma}{Lemma}
+
+% ---------- Document information ----------
+\newcommand{\coursetitle}{CSC3001 Review Notes}
+\newcommand{\notestitle}{Lecture 1}
+\newcommand{\authorname}{Francis Lu}
+\newcommand{\headertext}{}
+
+\begin{document}
+
+\pagestyle{myheadings}
+\markboth{}{\headertext}
+
+{\huge\noindent \coursetitle\par}
+{\huge\noindent \notestitle\par}
+\medskip
+\authorname
+
+\ruleskip
+\section{Introduction to Discrete Mathematics}
+\section{Propositional Logic}
+\subsection{Statement}
+A statement is a sentence that is either true or false, but not both. 
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{@{} l c l @{}}
+\toprule
+\textbf{Statement}
+& \textbf{Proposition?}
+& \textbf{Reason} \\
+\midrule
+$2 + 2 = 4$
+& Yes
+& A true proposition. \\
+
+$3 \times 3 = 8$
+& Yes
+& A false proposition. \\
+
+$x + y > 0$
+& No
+& Depends on the values of $x$ and $y$. \\
+
+$x^2 + y^2 = z^2$
+& No
+& Depends on the values of $x$, $y$, and $z$. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\medskip
+\textbf{Key takeaway.}
+A false statement can still be a proposition.
+Expressions with free variables are open sentences;
+their truth depends on the values assigned to those variables.
+
+\subsection{Logic Operators}
+
+Logical operations construct new propositions from existing
+ones. The three basic operations are negation, conjunction,
+and disjunction.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\setlength{\tabcolsep}{9pt}
+
+% ---------- NOT ----------
+\begin{minipage}[t]{0.29\textwidth}
+    \vspace{0pt}
+    \centering
+    \textbf{NOT: Negation}\par
+    \smallskip
+    $\neg p$\par
+    \medskip
+
+    \begin{tabular}{@{}cc@{}}
+        \toprule
+        $p$ & $\neg p$ \\
+        \midrule
+        T & F \\
+        F & T \\
+        \bottomrule
+    \end{tabular}
+
+    \medskip
+    \small
+    Reverses the truth value of $p$.
+\end{minipage}
+\hfill
+% ---------- AND ----------
+\begin{minipage}[t]{0.32\textwidth}
+    \vspace{0pt}
+    \centering
+    \textbf{AND: Conjunction}\par
+    \smallskip
+    $p \land q$\par
+    \medskip
+
+    \begin{tabular}{@{}ccc@{}}
+        \toprule
+        $p$ & $q$ & $p \land q$ \\
+        \midrule
+        T & T & T \\
+        T & F & F \\
+        F & T & F \\
+        F & F & F \\
+        \bottomrule
+    \end{tabular}
+
+    \medskip
+    \small
+    True only when both $p$ and $q$ are true.
+\end{minipage}
+\hfill
+% ---------- OR ----------
+\begin{minipage}[t]{0.32\textwidth}
+    \vspace{0pt}
+    \centering
+    \textbf{OR: Disjunction}\par
+    \smallskip
+    $p \lor q$\par
+    \medskip
+
+    \begin{tabular}{@{}ccc@{}}
+        \toprule
+        $p$ & $q$ & $p \lor q$ \\
+        \midrule
+        T & T & T \\
+        T & F & T \\
+        F & T & T \\
+        F & F & F \\
+        \bottomrule
+    \end{tabular}
+
+    \medskip
+    \small
+    True when at least one of $p$ and $q$ is true.
+\end{minipage}
+\end{center}
+
+\medskip
+\textbf{Notation.}
+T denotes true, and F denotes false.
+
+\smallskip
+\textbf{Important.}
+Logical OR is inclusive: $p \lor q$ is also true
+when both $p$ and $q$ are true.
+
+\subsection{Constructing Logical Formulas from Truth Tables}
+
+A truth table specifies the output of a logical formula for
+every possible input. Our goal is to construct a formula
+using only NOT ($\neg$), AND ($\land$), and OR ($\lor$)
+that produces exactly these outputs.
+
+% =========================================================
+\subsubsection*{1. Exclusive OR: Meaning and Truth Table}
+
+The \textbf{exclusive OR} (XOR), written $p \oplus q$,
+is true when \textbf{exactly one} of $p$ and $q$ is true.
+Unlike inclusive OR, it is false when both inputs are true.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\setlength{\tabcolsep}{16pt}
+\begin{tabular}{@{}ccc@{}}
+    \toprule
+    $p$ & $q$ & $p \oplus q$ \\
+    \midrule
+    T & T & F \\
+    T & F & T \\
+    F & T & T \\
+    F & F & F \\
+    \bottomrule
+\end{tabular}
+\end{center}
+
+\begin{tcolorbox}[
+    colback=gray!5,
+    colframe=gray!50,
+    boxrule=0.5pt,
+    arc=2pt,
+    title={Logical Equivalence},
+    fonttitle=\bfseries,
+    coltitle=black,
+    colbacktitle=gray!15,
+    breakable
+]
+Two formulas are \textbf{logically equivalent} if they have
+the same truth value for every assignment of their variables.
+We write $A \equiv B$.
+
+To verify equivalence, compare their output columns in
+a truth table: the columns must agree in every row.
+\end{tcolorbox}
+
+% =========================================================
+\subsubsection*{2. Method 0: Guess and Check}
+
+XOR requires two conditions:
+\begin{itemize}
+    \item \textbf{At least one input is true:} $p \lor q$.
+    \item \textbf{The inputs are not both true:}
+          $\neg(p \land q)$.
+\end{itemize}
+
+Combining these conditions gives
+\[
+    \boxed{
+        p \oplus q
+        \equiv (p \lor q) \land \neg(p \land q)
+    }.
+\]
+
+We can verify the formula row by row:
+
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\setlength{\tabcolsep}{9pt}
+\begin{tabular}{@{}cccccc@{}}
+    \toprule
+    $p$ & $q$
+    & $p \lor q$
+    & $\neg(p \land q)$
+    & $(p \lor q)\land\neg(p \land q)$
+    & $p \oplus q$ \\
+    \midrule
+    T & T & T & F & F & F \\
+    T & F & T & T & T & T \\
+    F & T & T & T & T & T \\
+    F & F & F & T & F & F \\
+    \bottomrule
+\end{tabular}
+\end{center}
+
+The last two columns match, so the formulas are
+logically equivalent.
+
+% =========================================================
+\subsubsection*{3. Method 1: Select the True Rows}
+
+Instead of guessing, construct a formula that identifies
+each row where the desired output is true.
+
+\textbf{Step 1: Describe each true row using AND.}
+Use a variable when its value is T, and its negation
+when its value is F.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\setlength{\tabcolsep}{12pt}
+\begin{tabular}{@{}ccl@{}}
+    \toprule
+    $p$ & $q$ & Formula true only on this row \\
+    \midrule
+    T & F & $p \land \neg q$ \\
+    F & T & $\neg p \land q$ \\
+    \bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Step 2: Join these formulas using OR.}
+The result is true whenever either selected row occurs:
+\[
+    \boxed{
+        p \oplus q
+        \equiv (p \land \neg q) \lor (\neg p \land q)
+    }.
+\]
+
+This is a \textbf{disjunctive normal form (DNF)}:
+an OR of AND terms. Each term above identifies
+one complete input assignment and is called a
+\textbf{minterm}.
+
+% =========================================================
+\subsubsection*{4. Method 2: Exclude the False Rows}
+
+Alternatively, identify the rows where the desired output
+is false, then rule out each of them.
+
+\textbf{Step 1: Describe each false row using AND.}
+
+\textbf{Step 2: Negate each description.}
+The negated formula is false only on that unwanted row.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\setlength{\tabcolsep}{10pt}
+\begin{tabular}{@{}ccll@{}}
+    \toprule
+    $p$ & $q$ & Row description & Formula excluding this row \\
+    \midrule
+    T & T & $p \land q$
+          & $\neg(p \land q)$ \\
+    F & F & $\neg p \land \neg q$
+          & $\neg(\neg p \land \neg q)$ \\
+    \bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Step 3: Join the exclusions using AND.}
+Both unwanted rows must be excluded:
+\[
+    \boxed{
+        p \oplus q
+        \equiv
+        \neg(p \land q)
+        \land
+        \neg(\neg p \land \neg q)
+    }.
+\]
+
+Using De Morgan's laws, this becomes
+\[
+    p \oplus q
+    \equiv
+    (\neg p \lor \neg q) \land (p \lor q).
+\]
+
+This is a \textbf{conjunctive normal form (CNF)}:
+an AND of OR clauses.
+
+% =========================================================
+\subsubsection*{5. Worked Example: A Three-Variable Function}
+
+Consider the following specification for $f(p,q,r)$.
+The same two construction methods apply.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\setlength{\tabcolsep}{12pt}
+\begin{tabular}{@{}ccccc@{}}
+    \toprule
+    Row & $p$ & $q$ & $r$ & $f(p,q,r)$ \\
+    \midrule
+    1 & T & T & T & F \\
+    2 & T & T & F & T \\
+    3 & T & F & T & T \\
+    4 & T & F & F & F \\
+    5 & F & T & T & T \\
+    6 & F & T & F & T \\
+    7 & F & F & T & T \\
+    8 & F & F & F & F \\
+    \bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Method 1: Include the five true rows.}
+
+Rows 2, 3, 5, 6, and 7 give five minterms.
+Joining them with OR gives
+\[
+\begin{aligned}
+    f(p,q,r) \equiv {}&
+        (p \land q \land \neg r) \\
+    &\lor (p \land \neg q \land r) \\
+    &\lor (\neg p \land q \land r) \\
+    &\lor (\neg p \land q \land \neg r) \\
+    &\lor (\neg p \land \neg q \land r).
+\end{aligned}
+\]
+
+Each term is true on exactly one selected row.
+Their disjunction is therefore true on exactly
+the five required rows.
+
+\medskip
+\textbf{Method 2: Exclude the three false rows.}
+
+Rows 1, 4, and 8 describe the unwanted inputs.
+Negating their descriptions and joining with AND gives
+\[
+\begin{aligned}
+    f(p,q,r) \equiv {}&
+        \neg(p \land q \land r) \\
+    &\land \neg(p \land \neg q \land \neg r) \\
+    &\land \neg(\neg p \land \neg q \land \neg r).
+\end{aligned}
+\]
+
+Applying De Morgan's laws gives the CNF:
+\[
+\begin{aligned}
+    f(p,q,r) \equiv {}&
+        (\neg p \lor \neg q \lor \neg r) \\
+    &\land (\neg p \lor q \lor r) \\
+    &\land (p \lor q \lor r).
+\end{aligned}
+\]
+
+Both constructions represent the same function.
+Here, using the false rows requires only three clauses,
+whereas using the true rows requires five terms.
+Neither construction is guaranteed to be minimal.
+
+% =========================================================
+\subsubsection*{6. Application: From Formulas to Digital Circuits}
+
+Logical operations correspond directly to digital gates:
+$\neg$ to NOT, $\land$ to AND, and $\lor$ to OR.
+Thus, a formula constructed from a truth table also
+provides a way to implement the function as a circuit.
+
+A \textbf{half adder} adds two input bits $p$ and $q$.
+It produces a sum bit $s$ and a carry bit $c$:
+\[
+    \boxed{
+        s = p \oplus q,
+        \qquad
+        c = p \land q
+    }.
+\]
+
+Here, 1 represents true and 0 represents false.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\setlength{\tabcolsep}{14pt}
+\begin{tabular}{@{}cccc@{}}
+    \toprule
+    $p$ & $q$ & Sum $s$ & Carry $c$ \\
+    \midrule
+    1 & 1 & 0 & 1 \\
+    1 & 0 & 1 & 0 \\
+    0 & 1 & 1 & 0 \\
+    0 & 0 & 0 & 0 \\
+    \bottomrule
+\end{tabular}
+\end{center}
+
+To implement the sum using only AND, OR, and NOT:
+\[
+\begin{aligned}
+    a &= p \lor q,       && \text{OR gate}, \\
+    c &= p \land q,      && \text{AND gate; also the carry}, \\
+    b &= \neg c,         && \text{NOT gate}, \\
+    s &= a \land b,      && \text{final AND gate}.
+\end{aligned}
+\]
+
+For example, $1+1=10$ in binary, so the sum bit is 0
+and the carry bit is 1. In ordinary arithmetic,
+the outputs satisfy $p+q=s+2c$.
+
+% =========================================================
+\begin{tcolorbox}[
+    colback=gray!5,
+    colframe=gray!50,
+    boxrule=0.5pt,
+    arc=2pt,
+    title={Summary: Two Systematic Construction Methods},
+    fonttitle=\bfseries,
+    coltitle=black,
+    colbacktitle=gray!15,
+    breakable
+]
+\begin{itemize}
+    \item \textbf{True rows:}
+    Describe each true row using AND, then join the
+    descriptions using OR.
+
+    \item \textbf{False rows:}
+    Describe each false row using AND, negate each
+    description, then join the exclusions using AND.
+
+    \item \textbf{Verification:}
+    The constructed formula must match the required
+    output on every row of the truth table.
+\end{itemize}
+
+Choose the method with fewer selected rows for a
+shorter initial expression, then simplify if needed.
+\end{tcolorbox}
+
+\clearpage
+\subsection{Logic Equivalences}
+Two statements are \textbf{logically equivalent} if they have the same
+truth value for every possible assignment of their variables.
+We write $A \equiv B$: their truth-table output columns agree in every row.
+
+\begin{tcolorbox}[
+    colback=gray!5,
+    colframe=gray!50,
+    boxrule=0.5pt,
+    arc=2pt,
+    title={De Morgan's Laws},
+    fonttitle=\bfseries,
+    coltitle=black,
+    colbacktitle=gray!15
+]
+\[
+\begin{aligned}
+    \neg(p \land q) &\equiv \neg p \lor \neg q,
+        &&\text{negating AND},\\[6pt]
+    \neg(p \lor q) &\equiv \neg p \land \neg q,
+        &&\text{negating OR}.
+\end{aligned}
+\]
+\textbf{Memory rule:} Negate each part and swap AND with OR.
+\end{tcolorbox}
+
+\textbf{Why they make sense.}
+``Not both'' means at least one statement is false;
+``neither'' means both statements are false.
+Here OR is inclusive, so $\neg p \lor \neg q$ also allows both to be false.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\setlength{\tabcolsep}{10pt}
+\begin{tabular}{@{}cccccc@{}}
+    \toprule
+    & & \multicolumn{2}{c}{\textbf{Negating AND}}
+      & \multicolumn{2}{c}{\textbf{Negating OR}} \\
+    \cmidrule(lr){3-4}\cmidrule(l){5-6}
+    $p$ & $q$ & $\neg(p\land q)$ & $\neg p\lor\neg q$
+              & $\neg(p\lor q)$ & $\neg p\land\neg q$ \\
+    \midrule
+    T & T & F & F & F & F \\
+    T & F & T & T & F & F \\
+    F & T & T & T & F & F \\
+    F & F & T & T & T & T \\
+    \bottomrule
+\end{tabular}
+\end{center}
+
+Each pair of output columns matches in every row, proving both laws.
+
+\medskip
+\textbf{Example.}
+Let $p$ mean ``I passed mathematics'' and $q$ mean ``I passed computing.''
+Then $\neg(p\land q)$ means I did not pass both subjects: I failed
+at least one. In contrast, $\neg(p\lor q)$ means I passed neither
+subject: I failed both.
+
+\medskip
+\textbf{Connection to the previous subsection.}
+De Morgan's law and double negation explain the earlier CNF step:
+\[
+    \neg(\neg p\land\neg q)
+    \equiv \neg\neg p\lor\neg\neg q
+    \equiv p\lor q.
+\]
+
+
+\clearpage
+\subsection{Logical Rules}
+
+The following equivalences can be used in either direction to simplify
+logical formulas without changing their truth values.
+
+\begin{tcolorbox}[
+    colback=gray!5, colframe=gray!50,
+    boxrule=0.5pt, arc=2pt,
+    title={Notation}, fonttitle=\bfseries,
+    coltitle=black, colbacktitle=gray!15
+]
+\begin{tabular}{@{}ll@{}}
+    $\sim p$ means $\neg p$ & Negation: ``not $p$.'' \\[3pt]
+    $\mathbf{t}$ means \textbf{tautology}
+        & Always true, for every truth assignment. \\[3pt]
+    $\mathbf{c}$ means \textbf{contradiction}
+        & Always false, for every truth assignment.
+\end{tabular}
+\smallskip
+
+We use $\neg$ below; $\equiv$ denotes logical equivalence.
+\end{tcolorbox}
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.18}
+\setlength{\tabcolsep}{7pt}
+\begin{tabular}{@{}rll@{}}
+\toprule
+\textbf{No.} & \textbf{Law} & \textbf{Equivalent forms} \\
+\midrule
+1 & \textbf{Commutative}
+  & $p\land q \equiv q\land p$ \\
+  & Order does not matter.
+  & $p\lor q \equiv q\lor p$ \\[5pt]
+2 & \textbf{Associative}
+  & $(p\land q)\land r \equiv p\land(q\land r)$ \\
+  & Regroup the same operator.
+  & $(p\lor q)\lor r \equiv p\lor(q\lor r)$ \\[5pt]
+3 & \textbf{Distributive}
+  & $p\land(q\lor r) \equiv (p\land q)\lor(p\land r)$ \\
+  & Expand or factor.
+  & $p\lor(q\land r) \equiv (p\lor q)\land(p\lor r)$ \\[5pt]
+4 & \textbf{Identity}
+  & $p\land\mathbf{t} \equiv p$ \\
+  & The constant leaves $p$ unchanged.
+  & $p\lor\mathbf{c} \equiv p$ \\[5pt]
+5 & \textbf{Negation}
+  & $p\lor\neg p \equiv \mathbf{t}$ \\
+  & A statement and its opposite.
+  & $p\land\neg p \equiv \mathbf{c}$ \\[5pt]
+6 & \textbf{Double negation}
+  & $\neg(\neg p) \equiv p$ \\
+  & Two negations cancel.
+  & \\[5pt]
+7 & \textbf{Idempotent}
+  & $p\land p \equiv p$ \\
+  & Repetition changes nothing.
+  & $p\lor p \equiv p$ \\[5pt]
+8 & \textbf{Universal bound}
+  & $p\lor\mathbf{t} \equiv \mathbf{t}$ \\
+  & Also called domination laws.
+  & $p\land\mathbf{c} \equiv \mathbf{c}$ \\[5pt]
+9 & \textbf{De Morgan's}
+  & $\neg(p\land q) \equiv \neg p\lor\neg q$ \\
+  & Negate each part; swap AND/OR.
+  & $\neg(p\lor q) \equiv \neg p\land\neg q$ \\[5pt]
+10 & \textbf{Absorption}
+   & $p\lor(p\land q) \equiv p$ \\
+   & The extra term is absorbed.
+   & $p\land(p\lor q) \equiv p$ \\[5pt]
+11 & \textbf{Negations of $\mathbf{t}$ and $\mathbf{c}$}
+   & $\neg\mathbf{t} \equiv \mathbf{c}$ \\
+   & Negation swaps the constants.
+   & $\neg\mathbf{c} \equiv \mathbf{t}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Study tip.}
+Identity laws preserve $p$; universal bound laws force a constant result.
+These rules also apply when $p$, $q$, or $r$ is itself a compound formula.
+
+\clearpage
+
+\begin{tcolorbox}[
+    colback=blue!3,
+    colframe=blue!40,
+    boxrule=0.6pt,
+    arc=3pt,
+    title={Example: Simplifying a Logical Formula},
+    fonttitle=\bfseries,
+    coltitle=black,
+    colbacktitle=blue!8,
+    breakable
+]
+We use the logical rules to simplify
+\[
+    \neg(\neg p \land q) \land (p \lor q).
+\]
+
+\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{@{}r@{\;}l@{\qquad\qquad}l@{}}
+    $\equiv$ & $(\neg\neg p \lor \neg q) \land (p \lor q)$
+        & De Morgan's law \\[4pt]
+    $\equiv$ & $(p \lor \neg q) \land (p \lor q)$
+        & Double negation \\[4pt]
+    $\equiv$ & $p \lor (\neg q \land q)$
+        & Distributive law \\[4pt]
+    $\equiv$ & $p \lor \mathbf{c}$
+        & Negation \\[4pt]
+    $\equiv$ & $p$
+        & Identity \\
+\end{tabular}
+
+\medskip
+The expression initially involves three operators and two variables,
+yet reduces to just $p$.
+De Morgan's law ``moves the NOT inside'';
+the double negation cancels;
+the distributive law factors out $p$;
+and the remaining sub-expression $\neg q \land q$
+collapses to a contradiction.
+\end{tcolorbox}
+
+\clearpage
+\subsection{Conditional Statement}
+
+A \textbf{conditional statement} (or \textbf{implication})
+has the form ``if $p$ then $q$,'' written
+\[
+    \boxed{p \to q}
+\]
+where $p$ is called the \textbf{hypothesis} (or \textbf{antecedent})
+and $q$ is called the \textbf{conclusion} (or \textbf{consequent}).
+
+\medskip
+There are three equivalent ways to read $p \to q$:
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\setlength{\tabcolsep}{14pt}
+\begin{tabular}{@{}l@{}}
+    If $p$ then $q$. \\
+    $p$ implies $q$. \\
+    $p$ only if $q$. \\
+\end{tabular}
+\end{center}
+
+\begin{tcolorbox}[
+    colback=gray!5,
+    colframe=gray!50,
+    boxrule=0.5pt,
+    arc=2pt,
+    title={Truth Table for $p \to q$},
+    fonttitle=\bfseries,
+    coltitle=black,
+    colbacktitle=gray!15
+]
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\setlength{\tabcolsep}{16pt}
+\begin{tabular}{@{}ccc@{}}
+    \toprule
+    $p$ & $q$ & $p \to q$ \\
+    \midrule
+    T & T & T \\
+    T & F & F \\
+    F & T & T \\
+    F & F & T \\
+    \bottomrule
+\end{tabular}
+\end{center}
+
+The only case where $p \to q$ is \textbf{false}
+is when $p$ is true and $q$ is false:
+a true hypothesis leading to a false conclusion.
+In all other cases the implication holds.
+\end{tcolorbox}
+
+\textbf{Why $p \to q$ is true when $p$ is false.}
+A conditional makes a promise: ``\emph{if} $p$ happens,
+\emph{then} $q$ will follow.''
+When $p$ does not happen, the promise is not broken,
+so the statement is vacuously true.
+
+\medskip
+\textbf{Example.}
+Let $p$ mean ``it rains'' and $q$ mean ``the ground is wet.''
+Then $p \to q$ reads ``if it rains, then the ground is wet.''
+\begin{itemize}
+    \item When it rains and the ground is wet, the statement is \textbf{true}.
+    \item When it rains but the ground is dry, the statement is \textbf{false}
+          (the promise is broken).
+    \item When it does not rain, the statement is \textbf{true}
+          regardless of whether the ground is wet or dry
+          (the promise is never tested).
+\end{itemize}
+
+\begin{tcolorbox}[
+    colback=yellow!5,
+    colframe=yellow!60!black,
+    boxrule=0.5pt,
+    arc=2pt,
+    title={Convention},
+    fonttitle=\bfseries,
+    coltitle=black,
+    colbacktitle=yellow!15
+]
+If we don't say anything wrong, then it is not false,
+and thus true.
+\end{tcolorbox}
+
+% ===========================================================
+\subsubsection*{1. If-Then as Or}
+
+We can express $p \to q$ using only $\neg$ and $\lor$.
+The idea is to identify the \emph{false rows} of the truth table,
+negate each, and join them with AND (the ``exclude false rows'' method
+from Section~2.3).
+
+There is only one false row: $p = \text{T},\; q = \text{F}$,
+described by $p \land \neg q$.
+Negating it gives $\neg(p \land \neg q)$, and by De Morgan's law:
+
+\[
+    \boxed{p \to q \;\equiv\; \neg p \lor q}
+\]
+
+This equivalence lets us rewrite any implication as a disjunction,
+which is often easier to manipulate.
+
+% ===========================================================
+\subsubsection*{2. Negation of If-Then}
+
+What does $\neg(p \to q)$ mean?
+Substituting the equivalence above:
+
+\[
+\begin{aligned}
+    \neg(p \to q)
+    &\equiv \neg(\neg p \lor q)
+        &&\text{(If-Then as Or)} \\[4pt]
+    &\equiv \neg\neg p \land \neg q
+        &&\text{(De Morgan's law)} \\[4pt]
+    &\equiv p \land \neg q
+        &&\text{(Double negation)}
+\end{aligned}
+\]
+
+\[
+    \boxed{\neg(p \to q) \;\equiv\; p \land \neg q}
+\]
+
+To \textbf{disprove} an implication, it suffices to find one case
+where the hypothesis is true but the conclusion is false.
+
+\medskip
+\textbf{Example.}
+``If you eat an apple every day, then you have no toothache.''
+Its negation is: ``You eat an apple every day \textbf{but} you have toothache.''
+
+% ===========================================================
+\subsubsection*{3. Contrapositive}
+
+\begin{tcolorbox}[
+    colback=yellow!5,
+    colframe=yellow!60!black,
+    boxrule=0.5pt,
+    arc=2pt,
+    title={Definition},
+    fonttitle=\bfseries,
+    coltitle=black,
+    colbacktitle=yellow!15
+]
+The \textbf{contrapositive} of ``if $p$ then $q$'' is
+``if $\neg q$ then $\neg p$.''
+\end{tcolorbox}
+
+\textbf{Example.}
+\begin{itemize}
+    \item \textbf{Statement:} If you are a CS year 2 student,
+          then you are taking CSC 3001.
+    \item \textbf{Contrapositive:} If you are not taking CSC 3001,
+          then you are not a CS year 2 student.
+\end{itemize}
+
+\textbf{Example.}
+\begin{itemize}
+    \item \textbf{Statement:} If you drive, then you don't drink.
+    \item \textbf{Contrapositive:} If you drink, then you don't drive.
+\end{itemize}
+
+\medskip
+\textbf{A conditional is logically equivalent to its contrapositive.}
+This can be seen in two ways.
+
+\medskip
+\noindent\textit{Proof by truth table.}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\setlength{\tabcolsep}{10pt}
+\begin{tabular}{@{}cc|cc|cc@{}}
+    \toprule
+    $p$ & $q$ & $p \to q$
+        & $\neg q$ & $\neg p$ & $\neg q \to \neg p$ \\
+    \midrule
+    T & T & T & F & F & T \\
+    T & F & F & T & F & F \\
+    F & T & T & F & T & T \\
+    F & F & T & T & T & T \\
+    \bottomrule
+\end{tabular}
+\end{center}
+
+The columns for $p \to q$ and $\neg q \to \neg p$ agree in every row.
+
+\medskip
+\noindent\textit{Proof by logical rules.}
+
+\[
+    p \to q
+    \;\equiv\; \neg p \lor q
+    \;\equiv\; q \lor \neg p
+    \;\equiv\; \neg q \to \neg p.
+\]
+
+The chain uses If-Then as Or, commutativity, and the definition
+of implication in reverse.
+
+\[
+    \boxed{p \to q \;\equiv\; \neg q \to \neg p}
+\]
+
+% ===========================================================
+\subsubsection*{4. If and Only If}
+
+The phrase ``if and only if'' (abbreviated \textbf{iff})
+combines two directions of implication.
+
+\begin{tcolorbox}[
+    colback=gray!5,
+    colframe=gray!50,
+    boxrule=0.5pt,
+    arc=2pt,
+    title={Sufficient and Necessary Conditions},
+    fonttitle=\bfseries,
+    coltitle=black,
+    colbacktitle=gray!15
+]
+\begin{tabular}{@{}ll@{}}
+    $R$ \textbf{if} $S$
+        & means ``if $S$ then $R$,'' i.e.\ $S \to R$. \\
+        & We say $S$ is a \textcolor{blue}{\textbf{sufficient condition}} for $R$. \\[6pt]
+    $R$ \textbf{only if} $S$
+        & means ``if $R$ then $S$,'' i.e.\ $R \to S$. \\
+        & We say $S$ is a \textcolor{blue}{\textbf{necessary condition}} for $R$. \\
+\end{tabular}
+\end{tcolorbox}
+
+\textbf{Example.}
+``You succeed \textbf{if} you work hard'' means
+hard work is \emph{sufficient} for success ($\text{hard} \to \text{success}$).
+``You succeed \textbf{only if} you work hard'' means
+hard work is \emph{necessary} for success ($\text{success} \to \text{hard}$).
+
+\medskip
+Putting both directions together gives the biconditional:
+\[
+    \boxed{p \leftrightarrow q \;\equiv\; (p \to q) \land (q \to p)}
+\]
+read as ``$p$ \textbf{if and only if} $q$.''
+
+\begin{tcolorbox}[
+    colback=gray!5,
+    colframe=gray!50,
+    boxrule=0.5pt,
+    arc=2pt,
+    title={Truth Table for $p \leftrightarrow q$},
+    fonttitle=\bfseries,
+    coltitle=black,
+    colbacktitle=gray!15
+]
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\setlength{\tabcolsep}{16pt}
+\begin{tabular}{@{}ccc@{}}
+    \toprule
+    $p$ & $q$ & $p \leftrightarrow q$ \\
+    \midrule
+    T & T & T \\
+    T & F & F \\
+    F & T & F \\
+    F & F & T \\
+    \bottomrule
+\end{tabular}
+\end{center}
+
+The biconditional is true exactly when $p$ and $q$
+\textbf{have the same truth value}.
+\end{tcolorbox}
+
+Since $p \leftrightarrow q$ means both $p \to q$ and $q \to p$ hold,
+we can also write it using contrapositives:
+\[
+    p \leftrightarrow q \;\equiv\; (p \to q) \land (\neg p \to \neg q).
+\]
+
+\clearpage
+\subsection{Argument}
+
+\begin{tcolorbox}[
+    colback=gray!5,
+    colframe=gray!50,
+    boxrule=0.5pt,
+    arc=2pt,
+    title={Definitions},
+    fonttitle=\bfseries,
+    coltitle=black,
+    colbacktitle=gray!15
+]
+An \textbf{argument} is a sequence of statements.
+\begin{itemize}[leftmargin=1.5em]
+    \item All statements but the final one are called
+          \textbf{assumptions} (or \textbf{hypotheses}).
+    \item The final statement is called the \textbf{conclusion}.
+\end{itemize}
+An argument is \textbf{valid} if:
+\[
+\boxed{\text{whenever all the assumptions are true, the conclusion is also true.}}
+\]
+\end{tcolorbox}
+
+% ===========================================================
+\subsubsection*{1. Modus Ponens}
+
+\begin{tcolorbox}[
+    colback=gray!5,
+    colframe=gray!50,
+    boxrule=0.5pt,
+    arc=2pt,
+    title={Rule of Modus Ponens},
+    fonttitle=\bfseries,
+    coltitle=black,
+    colbacktitle=gray!15
+]
+\[
+\begin{array}{l}
+    p \to q \\
+    p \\
+    \hline
+    \therefore\; q
+\end{array}
+\]
+\end{tcolorbox}
+
+\textbf{Example.}
+If typhoon, then class cancelled.
+Typhoon.
+$\therefore$ Class cancelled.
+
+\textbf{Etymology.}
+\textit{Modus ponens} is Latin meaning ``method of affirming.''
+
+% ===========================================================
+\subsubsection*{2. Modus Tollens}
+
+\begin{tcolorbox}[
+    colback=gray!5,
+    colframe=gray!50,
+    boxrule=0.5pt,
+    arc=2pt,
+    title={Rule of Modus Tollens},
+    fonttitle=\bfseries,
+    coltitle=black,
+    colbacktitle=gray!15
+]
+\[
+\begin{array}{l}
+    p \to q \\
+    \neg q \\
+    \hline
+    \therefore\; \neg p
+\end{array}
+\]
+\end{tcolorbox}
+
+\textbf{Example.}
+If typhoon, then class cancelled.
+Class not cancelled.
+$\therefore$ No typhoon.
+
+\textbf{Connection.}
+This is the \textbf{contrapositive} in action:
+$(p \to q) \equiv (\neg q \to \neg p)$.
+
+\medskip
+\textbf{Etymology.}
+\textit{Modus tollens} is Latin meaning ``method of denying.''
+
+% ===========================================================
+\subsubsection*{3. Generalization}
+
+\begin{tcolorbox}[
+    colback=gray!5,
+    colframe=gray!50,
+    boxrule=0.5pt,
+    arc=2pt,
+    title={Rule of Generalization},
+    fonttitle=\bfseries,
+    coltitle=black,
+    colbacktitle=gray!15
+]
+\[
+\textbf{a.}\quad
+\begin{array}{l}
+    p \\
+    \hline
+    \therefore\; p \lor q
+\end{array}
+\qquad\qquad
+\textbf{b.}\quad
+\begin{array}{l}
+    q \\
+    \hline
+    \therefore\; p \lor q
+\end{array}
+\]
+\end{tcolorbox}
+
+If a statement is true, then any disjunction containing it
+is also true. Knowing $p$ alone is enough to conclude $p \lor q$,
+regardless of $q$.
+
+\medskip
+\textbf{Example.}
+It is raining. \;($p$)
+$\therefore$ It is raining or snowing. \;($p \lor q$)
+
+% ===========================================================
+\subsubsection*{4. Specialization}
+
+\begin{tcolorbox}[
+    colback=gray!5,
+    colframe=gray!50,
+    boxrule=0.5pt,
+    arc=2pt,
+    title={Rule of Specialization},
+    fonttitle=\bfseries,
+    coltitle=black,
+    colbacktitle=gray!15
+]
+\[
+\textbf{a.}\quad
+\begin{array}{l}
+    p \land q \\
+    \hline
+    \therefore\; p
+\end{array}
+\qquad\qquad
+\textbf{b.}\quad
+\begin{array}{l}
+    p \land q \\
+    \hline
+    \therefore\; q
+\end{array}
+\]
+\end{tcolorbox}
+
+If a conjunction is true, both parts are true.
+From $p \land q$ we can extract either $p$ or $q$ individually.
+
+\medskip
+\textbf{Example.}
+It is raining and cold. \;($p \land q$)
+$\therefore$ It is raining. \;($p$)
+
+% ===========================================================
+\subsubsection*{5. Conjunction}
+
+\begin{tcolorbox}[
+    colback=gray!5,
+    colframe=gray!50,
+    boxrule=0.5pt,
+    arc=2pt,
+    title={Rule of Conjunction},
+    fonttitle=\bfseries,
+    coltitle=black,
+    colbacktitle=gray!15
+]
+\[
+\begin{array}{l}
+    p \\
+    q \\
+    \hline
+    \therefore\; p \land q
+\end{array}
+\]
+\end{tcolorbox}
+
+If both $p$ and $q$ have been established independently,
+we may combine them into a single conjunction.
+
+\medskip
+\textbf{Example.}
+It is raining. \;($p$)
+It is cold. \;($q$)
+$\therefore$ It is raining and cold. \;($p \land q$)
+
+% ===========================================================
+\subsubsection*{6. Elimination}
+
+\begin{tcolorbox}[
+    colback=gray!5,
+    colframe=gray!50,
+    boxrule=0.5pt,
+    arc=2pt,
+    title={Rule of Elimination},
+    fonttitle=\bfseries,
+    coltitle=black,
+    colbacktitle=gray!15
+]
+\[
+\textbf{a.}\quad
+\begin{array}{l}
+    p \lor q \\
+    \neg q \\
+    \hline
+    \therefore\; p
+\end{array}
+\qquad\qquad
+\textbf{b.}\quad
+\begin{array}{l}
+    p \lor q \\
+    \neg p \\
+    \hline
+    \therefore\; q
+\end{array}
+\]
+\end{tcolorbox}
+
+A disjunction says at least one is true.
+Eliminating one forces the other.
+
+\medskip
+\textbf{Example.}
+It is raining or snowing. \;($p \lor q$)
+It is not raining. \;($\neg p$)
+$\therefore$ It is snowing. \;($q$)
+
+% ===========================================================
+\subsubsection*{7. Transitivity}
+
+\begin{tcolorbox}[
+    colback=gray!5,
+    colframe=gray!50,
+    boxrule=0.5pt,
+    arc=2pt,
+    title={Rule of Transitivity (Hypothetical Syllogism)},
+    fonttitle=\bfseries,
+    coltitle=black,
+    colbacktitle=gray!15
+]
+\[
+\begin{array}{l}
+    p \to q \\
+    q \to r \\
+    \hline
+    \therefore\; p \to r
+\end{array}
+\]
+\end{tcolorbox}
+
+\textbf{Proof.}
+We show $(p \to q) \land (q \to r) \;\Rightarrow\; (p \to r)$
+by verifying that whenever both assumptions are true,
+the conclusion is also true.
+
+\medskip
+\noindent By the equivalence $p \to q \;\equiv\; \neg p \lor q$,
+rewrite the assumptions:
+\[
+    (p \to q) \land (q \to r)
+    \;\equiv\;
+    (\neg p \lor q) \land (\neg q \lor r).
+\]
+Now suppose this conjunction is true.
+We want to show $p \to r \;\equiv\; \neg p \lor r$ is true.
+
+\medskip
+\noindent\textit{Case 1:} $p = \text{F}$.
+Then $\neg p = \text{T}$, so $\neg p \lor r = \text{T}$.
+Hence $p \to r$ holds.
+
+\medskip
+\noindent\textit{Case 2:} $p = \text{T}$.
+Since $\neg p \lor q$ is true and $\neg p = \text{F}$,
+we must have $q = \text{T}$.
+Since $\neg q \lor r$ is true and $\neg q = \text{F}$,
+we must have $r = \text{T}$.
+So $p \to r$ holds.
+
+\medskip
+\noindent In both cases $p \to r$ is true. $\blacksquare$
+
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\setlength{\tabcolsep}{9pt}
+\begin{tabular}{@{}ccc|cc|cc@{}}
+    \toprule
+    $p$ & $q$ & $r$
+    & $p \to q$ & $q \to r$
+    & $p \to r$ & $(p \to q)\land(q \to r)$ \\
+    \midrule
+    T & T & T & T & T & T & T \\
+    T & T & F & T & F & F & T \\
+    T & F & T & F & T & T & T \\
+    T & F & F & F & T & F & T \\
+    F & T & T & T & T & T & T \\
+    F & T & F & T & F & T & T \\
+    F & F & T & T & T & T & T \\
+    F & F & F & T & T & T & T \\
+    \bottomrule
+\end{tabular}
+\end{center}
+
+In every row where $(p \to q) \land (q \to r)$ is T
+(rows 1, 5, 7, 8), the conclusion $p \to r$ is also T.
+
+\medskip
+\textbf{Intuition.}
+Implication chains: if $p$ leads to $q$, and $q$ leads to $r$,
+then $p$ leads to $r$.
+
+% ===========================================================
+\subsubsection*{8. Proof by Division into Cases}
+
+\begin{tcolorbox}[
+    colback=gray!5,
+    colframe=gray!50,
+    boxrule=0.5pt,
+    arc=2pt,
+    title={Rule of Division into Cases},
+    fonttitle=\bfseries,
+    coltitle=black,
+    colbacktitle=gray!15
+]
+\[
+\begin{array}{l}
+    p \lor q \\
+    p \to r \\
+    q \to r \\
+    \hline
+    \therefore\; r
+\end{array}
+\]
+\end{tcolorbox}
+
+If at least one of $p$ or $q$ is true, and each one
+separately implies $r$, then $r$ must be true.
+We simply check both cases; $r$ follows either way.
+
+\medskip
+\textbf{Example.}
+It is a weekday or the weekend. \;($p \lor q$)
+If it is a weekday, I attend class. \;($p \to r$)
+If it is the weekend, I attend class. \;($q \to r$)
+$\therefore$ I attend class. \;($r$)
+
+% ===========================================================
+\subsubsection*{9. Contradiction Rule}
+
+\begin{tcolorbox}[
+    colback=gray!5,
+    colframe=gray!50,
+    boxrule=0.5pt,
+    arc=2pt,
+    title={Contradiction Rule (Proof by Contradiction)},
+    fonttitle=\bfseries,
+    coltitle=black,
+    colbacktitle=gray!15
+]
+\[
+\begin{array}{l}
+    \neg p \to c \\
+    \hline
+    \therefore\; p
+\end{array}
+\]
+where $c$ denotes a \textbf{contradiction} (always false).
+\end{tcolorbox}
+
+If assuming $\neg p$ leads to a contradiction,
+then $\neg p$ must be false, so $p$ is true.
+
+\medskip
+\textbf{Proof sketch.}
+$\neg p \to c \;\equiv\; \neg(\neg p) \lor c \;\equiv\; p \lor c$.
+Since $c$ is always false, $p \lor c \;\equiv\; p$.
+Hence $p$ must be true. $\blacksquare$
+
+% ===========================================================
+\subsubsection*{10. Checking Validity: Worked Example}
+
+\begin{tcolorbox}[
+    colback=blue!3,
+    colframe=blue!40,
+    boxrule=0.6pt,
+    arc=3pt,
+    title={Example: Is This Argument Valid?},
+    fonttitle=\bfseries,
+    coltitle=black,
+    colbacktitle=blue!8,
+    breakable
+]
+A student tries to prove that $P$, $Q$, and $R$ are all true.
+They prove three facts:
+\begin{itemize}
+    \item $P$ implies $Q$
+    \item $Q$ implies $R$
+    \item $R$ implies $P$
+\end{itemize}
+Then they conclude: ``Thus $P$, $Q$, and $R$ are all true.''
+
+\medskip
+\noindent\textbf{Proposed argument:}
+\[
+\frac{(P \to Q),\quad (Q \to R),\quad (R \to P)}
+     {P \land Q \land R}
+\]
+Is this valid?
+\end{tcolorbox}
+
+\noindent\textbf{Analysis.}
+By \textbf{Transitivity}, the three assumptions give us:
+\[
+    P \to Q, \quad Q \to R \quad\Longrightarrow\quad P \to R.
+\]
+Together with the third assumption $R \to P$, we get
+$P \leftrightarrow R$ (and similarly $P \leftrightarrow Q$).
+This means $P$, $Q$, $R$ all share the same truth value,
+but it does \emph{not} fix that value to true.
+
+\medskip
+\noindent\textbf{Counterexample.}
+Let $P = Q = R = \text{F}$:
+\begin{itemize}
+    \item $P \to Q = Q \to R = R \to P = \text{T}$
+    \item But $P \land Q \land R = \text{F}$
+\end{itemize}
+
+\medskip
+\[
+\boxed{\text{The argument is \textbf{not valid}.}}
+\]
+
+\medskip
+\textbf{Key lesson.}
+Showing $P \to Q$, $Q \to R$, and $R \to P$ only proves
+the three propositions are \emph{equally true or equally false}.
+To conclude they are all true, at least one must be
+independently established as true.
+
+% ===========================================================
+\subsubsection*{11. Exercise: Multi-Step Proof}
+
+\begin{tcolorbox}[
+    colback=blue!3,
+    colframe=blue!40,
+    boxrule=0.6pt,
+    arc=3pt,
+    title={Exercise: Derive $p$ from the three premises},
+    fonttitle=\bfseries,
+    coltitle=black,
+    colbacktitle=blue!8,
+    breakable
+]
+Use the following three premises to conclude $p$:
+\begin{enumerate}[label=\arabic*., leftmargin=2em]
+    \item $(\neg p \lor \neg q) \to (s \land r)$
+    \item $s \to w$
+    \item $\neg w$
+\end{enumerate}
+\end{tcolorbox}
+
+\noindent\textbf{Strategy.}
+We work backwards from the goal.
+Premise~1 links $(\neg p \lor \neg q)$ to $(s \land r)$;
+its \textbf{contrapositive} links $\neg(s \land r)$ to $p \land q$.
+Premises~2 and~3 let us establish $\neg(s \land r)$
+via \textbf{Modus Tollens}.
+
+\medskip
+\noindent\textbf{Step-by-step proof.}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\setlength{\tabcolsep}{10pt}
+\begin{tabular}{@{}r@{\;}l@{\qquad}l@{}}
+    \toprule
+    \textbf{Step} & \textbf{Statement} & \textbf{Justification} \\
+    \midrule
+    1. & $\neg s$
+        & Premises 2, 3: \textbf{Modus Tollens} \\
+       & & $s \to w,\;\neg w \;\therefore\; \neg s$ \\[6pt]
+    2. & $\neg(s \land r) \to \neg(\neg p \lor \neg q)$
+        & Premise 1: \textbf{Contrapositive} \\
+       & & $(\neg p \lor \neg q) \to (s \land r)$ \\
+       & & becomes $\neg(s \land r) \to \neg(\neg p \lor \neg q)$ \\[6pt]
+    3. & $\neg(s \land r) \to (p \land q)$
+        & Step 2: \textbf{De Morgan's Law} \\
+       & & $\neg(\neg p \lor \neg q) \;\equiv\; p \land q$ \\[6pt]
+    4. & $\neg s \to \neg(s \land r)$
+        & \textbf{Generalization + De Morgan's} \\
+       & & $\neg s \;\therefore\; \neg s \lor \neg r$ \\
+       & & $\neg s \lor \neg r \;\equiv\; \neg(s \land r)$ \\[6pt]
+    5. & $\neg(s \land r)$
+        & Steps 1, 4: \textbf{Modus Ponens} \\
+       & & $\neg s \to \neg(s \land r),\;\neg s \;\therefore\; \neg(s \land r)$ \\[6pt]
+    6. & $p \land q$
+        & Steps 3, 5: \textbf{Modus Ponens} \\
+       & & $\neg(s \land r) \to (p \land q),\;\neg(s \land r) \;\therefore\; p \land q$ \\[6pt]
+    7. & $p$
+        & Step 6: \textbf{Specialization} \\
+       & & $p \land q \;\therefore\; p$ \\
+    \bottomrule
+\end{tabular}
+\end{center}
+
+\medskip
+\begin{tcolorbox}[
+    colback=yellow!5,
+    colframe=yellow!60!black,
+    boxrule=0.5pt,
+    arc=2pt,
+    title={Rules Used in This Proof},
+    fonttitle=\bfseries,
+    coltitle=black,
+    colbacktitle=yellow!15
+]
+\begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=2em]
+    \item \textbf{Modus Tollens} --- derive $\neg s$ from $s \to w$ and $\neg w$.
+    \item \textbf{Contrapositive} --- flip premise~1 into a useful direction.
+    \item \textbf{De Morgan's Law} --- simplify the negated disjunction.
+    \item \textbf{Generalization} --- from $\neg s$, build the disjunction $\neg s \lor \neg r$.
+    \item \textbf{Modus Ponens} --- applied twice to chain the implications.
+    \item \textbf{Specialization} --- extract $p$ from the conjunction $p \land q$.
+\end{enumerate}
+\end{tcolorbox}
+
+\medskip
+\textbf{Key insight.}
+Premise~1 links $(\neg p \lor \neg q)$ with $(s \land r)$.
+By taking its \textbf{contrapositive}, we reverse the arrow
+so that proving $\neg(s \land r)$ yields $p \land q$.
+Premises 2--3 chain into $\neg s$ via \textbf{Modus Tollens},
+and $\neg s$ is enough to establish $\neg(s \land r)$
+(since $\neg s \;\therefore\; \neg s \lor \neg r \;\equiv\; \neg(s \land r)$).
+Finally, \textbf{Modus Ponens} delivers $p \land q$,
+and \textbf{Specialization} extracts $p$.
+
+% ===========================================================
+\medskip
+\begin{tcolorbox}[
+    colback=blue!3,
+    colframe=blue!40,
+    boxrule=0.6pt,
+    arc=3pt,
+    title={Summary: Nine Valid Argument Forms},
+    fonttitle=\bfseries,
+    coltitle=black,
+    colbacktitle=blue!8,
+    breakable
+]
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Form} & \textbf{Structure} \\
+\midrule
+Modus Ponens
+    & $p \to q,\; p \;\therefore\; q$ \\
+Modus Tollens
+    & $p \to q,\; \neg q \;\therefore\; \neg p$ \\
+Generalization
+    & $p \;\therefore\; p \lor q$ \\
+Specialization
+    & $p \land q \;\therefore\; p$ \\
+Conjunction
+    & $p,\; q \;\therefore\; p \land q$ \\
+Elimination
+    & $p \lor q,\; \neg q \;\therefore\; p$ \\
+Transitivity
+    & $p \to q,\; q \to r \;\therefore\; p \to r$ \\
+Division into Cases
+    & $p \lor q,\; p \to r,\; q \to r \;\therefore\; r$ \\
+Contradiction Rule
+    & $\neg p \to c \;\therefore\; p$ \\
+\bottomrule
+\end{tabular}
+\end{tcolorbox}
+
+\end{document}

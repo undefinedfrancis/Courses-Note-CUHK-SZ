@@ -1,0 +1,627 @@
+% ============================================================
+% LN2 --- Sets and First-Order Logic
+% Merged notes covering LN2.1 (Sets) and LN2.2 (First-order Logic).
+% Concise, logically layered, English.
+% ============================================================
+
+% ----------------------------------------------------------------
+\section{Overview}
+% ----------------------------------------------------------------
+
+This note merges two deeply connected lectures.  First-order logic
+(FOL) gives us a precise language; sets give us the objects that
+language talks about.  The key bridges are:
+
+\begin{center}
+\begin{tikzpicture}[>=stealth, node distance=3.2cm]
+  \node[draw, rounded corners, minimum width=2.8cm, minimum height=0.9cm]
+    (fol) {First-order Logic};
+  \node[draw, rounded corners, minimum width=2.8cm, minimum height=0.9cm,
+        below left of=fol, xshift=-0.4cm]
+    (sets) {Sets};
+  \node[draw, rounded corners, minimum width=3.4cm, minimum height=0.9cm,
+        below right of=fol, xshift=0.4cm]
+    (id) {Set Identities};
+  \draw[->, thick] (fol) -- node[left, font=\small]
+    {predicates define sets} (sets);
+  \draw[->, thick] (fol) -- node[right, font=\small]
+    {logic laws $\leftrightarrow$ set laws} (id);
+\end{tikzpicture}
+\end{center}
+
+\medskip
+\noindent We begin with predicates (the tool), then sets (the objects),
+then return to FOL quantifiers and arguments (the reasoning).
+
+% ----------------------------------------------------------------
+\section{Predicates and Domains}
+% ----------------------------------------------------------------
+
+\begin{definition}[Predicate]\label{def:predicate}
+A \textbf{predicate} $P(x_1,\dots,x_n)$ is a statement involving
+variables that becomes a proposition (true or false) once the
+variables are assigned values from a specified \textbf{domain}.
+\end{definition}
+
+\begin{example}\label{ex:predicate}
+$P(x,y): x+2=y$. \;
+$P(1,3)$ is \textbf{true}; \;
+$P(1,4)$ is \textbf{false}; \;
+$\lnot P(1,4)$ is \textbf{true}.
+\end{example}
+
+\begin{remark}
+The truth of a quantified predicate \emph{depends on the domain}.
+This single observation underlies almost every subtlety in this note.
+\end{remark}
+
+% ----------------------------------------------------------------
+\section{Sets --- LN2.1}
+% ----------------------------------------------------------------
+
+% ---------- 3.1 ----------
+\subsection{Basic Definitions}
+
+\begin{definition}[Set]
+A \textbf{set} is an \emph{unordered} collection of \emph{distinct}
+objects (its \textbf{elements} or \textbf{members}).
+\end{definition}
+
+\begin{itemize}[leftmargin=1.5em]
+  \item $\{2,3,5,7\}=\{7,5,3,2\}$ \; (order irrelevant).
+  \item $\{2,3,5,3,7\}$ is \textbf{not} a set \; (duplicates violate distinctness).
+  \item $\{\{a\},\,a\}$ \textbf{is} a set \; (elements may themselves be sets).
+\end{itemize}
+
+\begin{definition}[Power Set]
+$\operatorname{pow}(A)$ is the set of \emph{all} subsets of $A$.
+For $|A|=n$, $\;|\operatorname{pow}(A)|=2^n$.
+\end{definition}
+
+\begin{example}
+$\operatorname{pow}(\{a,b\})
+ = \{\emptyset,\;\{a\},\;\{b\},\;\{a,b\}\}$,
+\; $|\operatorname{pow}(\{a,b\})|=4$.
+\end{example}
+
+\begin{definition}[Membership]
+$x\in A$ means ``$x$ is an element of $A$''.
+The fundamental question of set theory is whether $x\in A$.
+\end{definition}
+
+\begin{remark}[Element vs.\ Subset]
+$\in$ relates an \emph{element} to a \emph{set};
+$\subseteq$ relates a \emph{set} to a \emph{set}.
+$\emptyset\in\mathbb{R}$ is \textbf{false};
+$\emptyset\subseteq\mathbb{R}$ is \textbf{true}.
+\end{remark}
+
+% ---------- 3.2 ----------
+\subsection{Classical Sets}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{ll}
+\toprule
+\textbf{Symbol} & \textbf{Meaning} \\
+\midrule
+$\mathbb{Z}$  & integers \\
+$\mathbb{Z}^+,\;\mathbb{Z}^-$ & positive / negative integers \\
+$\mathbb{N}$   & non-negative integers (includes 0) \\
+$\mathbb{Q}$   & rationals \\
+$\mathbb{R}$   & reals \\
+$\mathbb{C}$   & complex numbers \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% ---------- 3.3 ----------
+\subsection{Set-Builder Notation}
+
+Enumerating every element is often impractical.  We write
+\[
+  S \;=\; \{\,x\in\mathbb{Z} \mid P(x)\,\},
+\]
+where $P$ is a predicate: $S$ consists of all $x$ in the given
+domain that satisfy $P$.
+\emph{This is where logic and sets meet: the vertical bar is a predicate.}
+
+\begin{definition}[Size]
+$|S|$ = number of elements in $S$.
+\end{definition}
+
+% ---------- 3.4 ----------
+\subsection{Set Operations}
+
+Given $A,B\subseteq U$ (universal set):
+
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{llll}
+\toprule
+\textbf{Operation} & \textbf{Notation} & \textbf{Meaning} & \textbf{Logic} \\
+\midrule
+Intersection & $A\cap B$ & $\{x\mid x\in A\;\wedge\; x\in B\}$ & $\wedge$ \\
+Union        & $A\cup B$ & $\{x\mid x\in A\;\vee\;  x\in B\}$ & $\vee$ \\
+Complement  & $\bar{A}$ & $\{x\in U\mid x\notin A\}$ & $\lnot$ \\
+Difference   & $A-B$    & $A\cap\bar{A^c}$\; ($x\in A\;\wedge\; x\notin B$) & $\wedge\;\lnot$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{definition}[Disjoint]
+$A$ and $B$ are \textbf{disjoint} if $A\cap B=\emptyset$.
+\end{definition}
+
+\begin{example}
+$A=\{1,3,6,8,10\}$, \; $B=\{2,4,6,7,10\}$:\\[0.4em]
+$A\cap B=\{6,10\}$, \;
+$A\cup B=\{1,2,3,4,6,7,8,10\}$,\\[0.4em]
+$A-B=\{1,3,8\}$.
+\end{example}
+
+% ---------- 3.5 ----------
+\subsection{Partition}
+
+\begin{definition}[Partition]
+$\{A_1,\dots,A_k\}$ is a \textbf{partition} of $A$ if
+$A_i\cap A_j=\emptyset$ for $i\neq j$ (pairwise disjoint),
+and $A_1\cup\cdots\cup A_k=A$ (covering).
+\end{definition}
+
+\noindent
+Canonical example: the three residue classes modulo~3 partition~$\mathbb{Z}$.
+
+% ---------- 3.6 ----------
+\subsection{Cartesian Product}
+
+\begin{definition}[Cartesian Product]
+$A\times B = \{(a,b)\mid a\in A,\;b\in B\}$.
+Elements are \emph{ordered pairs}: $(a,b)\neq(b,a)$ in general.
+\end{definition}
+
+\begin{theorem}[Counting Products]
+$|A\times B|=|A|\cdot|B|$. \;
+More generally, $|A_1\times\cdots\times A_k|=\prod_i|A_i|$.
+\end{theorem}
+
+% ----------------------------------------------------------------
+\section{Set Identities}
+% ----------------------------------------------------------------
+
+The identities below mirror the logical equivalences of LN1
+(union $\leftrightarrow$ $\vee$,
+intersection $\leftrightarrow$ $\wedge$,
+complement $\leftrightarrow$ $\lnot$).
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{ll}
+\toprule
+\textbf{Law} & \textbf{Identity} \\
+\midrule
+Commutative  & $A\cup B = B\cup A$,\quad $A\cap B = B\cap A$ \\
+Associative & $(A\cup B)\cup C = A\cup(B\cup C)$ \\
+Distributive & $A\cup(B\cap C) = (A\cup B)\cap(A\cup C)$ \\
+Identity     & $A\cup\emptyset = A$,\quad $A\cap U = A$ \\
+Complement   & $A\cup\bar{A}=U$,\quad $A\cap\bar{A}=\emptyset$ \\
+\textbf{De Morgan} & $\overline{A\cup B}=\bar{A}\cap\bar{B}$,\;
+                       $\overline{A\cap B}=\bar{A}\cup\bar{B}$ \\
+Set Difference & $A-B = A\cap\bar{B}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Four Verification Methods}
+
+\begin{enumerate}[leftmargin=1.5em]
+\item \textbf{Venn Diagram} --- visual check; quick but informal.
+\item \textbf{Counterexample} --- assign numbers to the 7 Venn regions to
+  disprove an identity.  (One counterexample disproves a universal
+  claim: $\lnot\forall\equiv\exists\lnot$, connecting to FOL.)
+\item \textbf{Algebraic proof} --- chain of established identities.
+\item \textbf{Element proof} (most rigorous) --- show
+  $x\in\text{LHS}\;\Leftrightarrow\;x\in\text{RHS}$
+  using logical equivalences.
+\end{enumerate}
+
+\begin{example}[Disproof by Counterexample]
+Disprove $A-(B\cup C) = (A-B)\cap(A-C)$?  In fact this \emph{is}
+true (it equals $A\cap\bar{B}\cap\bar{C}$ by De Morgan).
+To \emph{disprove}, use the sets
+$A=\{1,2,4,5\}$,\; $B=\{2,3,5,6\}$,\; $C=\{4,5,6,7\}$ on a
+suitable false identity.
+\end{example}
+
+% ----------------------------------------------------------------
+\section{First-Order Logic --- LN2.2}
+% ----------------------------------------------------------------
+
+% ---------- 5.1 ----------
+\subsection{Motivation}
+Propositional logic cannot express statements involving variables or
+``for all / there exists.''  First-order logic adds \emph{predicates}
+and \emph{quantifiers}.
+
+% ---------- 5.2 ----------
+\subsection{Universal Quantifier $\forall$}
+
+\begin{definition}
+$\forall x\in D.\;P(x)$ means ``for every element $x$ in domain $D$,
+$P(x)$ holds.''
+It generalizes \emph{conjunction} over the domain:
+$\forall x\in\{1,2,3\}\;P(x)\;\equiv\;P(1)\wedge P(2)\wedge P(3)$.
+\end{definition}
+
+\begin{example}[Pythagorean Theorem]
+$\forall\text{ right triangles},\;a^2+b^2=c^2$.
+\end{example}
+
+% ---------- 5.3 ----------
+\subsection{Existential Quantifier $\exists$}
+
+\begin{definition}
+$\exists x\in D.\;P(x)$ means ``there is at least one $x$ in $D$
+satisfying $P(x)$.''
+It generalizes \emph{disjunction}:
+$\exists x\in\{1,2,3\}\;P(x)\;\equiv\;P(1)\vee P(2)\vee P(3)$.
+\end{definition}
+
+\begin{example}
+$\exists y\in\mathbb{Z}.\;y^2=y$\; (take $y=1$).
+\end{example}
+
+% ---------- 5.4 ----------
+\subsection{Truth Depends on Domain}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{lcc}
+\toprule
+\textbf{Domain} (same for $x,y$) & $\forall x\;\exists y.\;x<y$ & \textbf{Why} \\
+\midrule
+$\mathbb{Z}$   & T & every integer has a successor \\
+$\mathbb{Z}^+$ & T & same \\
+$\mathbb{Z}^-$ & F & no element exceeds $-1$ \\
+$\mathbb{R}^-$ & T & take $y=x/2$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{remark}
+Changing the domain changes the truth value.
+The statement is \emph{not} meaningful until the domain is fixed.
+\end{remark}
+
+% ----------------------------------------------------------------
+\section{Translating Mathematical Theorems}
+% ----------------------------------------------------------------
+
+The professor provides a four-step recipe:
+\begin{enumerate}[leftmargin=1.5em]
+\item \textbf{Conditions} --- implicit hypotheses.
+\item \textbf{Variables} --- which quantities appear.
+\item \textbf{Domains} --- what values each variable ranges over.
+\item \textbf{Quantifiers} --- place $\forall$ and $\exists$ in the
+  correct order.
+\end{enumerate}
+
+\begin{theorem}[Fermat's Last Theorem]
+For all positive integers $a,b,c$ and all integers $n>2$,
+$a^n+b^n\neq c^n$:
+\[
+  \forall a,b,c\in\mathbb{Z}^+.\;\forall n\in\mathbb{Z}.\;
+  \bigl(n>2 \;\Rightarrow\; a^n+b^n\neq c^n\bigr).
+\]
+\end{theorem}
+
+\begin{theorem}[Goldbach's Conjecture]
+Every even integer $\geq 6$ is the sum of two primes:
+\[
+  \forall n\in\mathbb{Z}^+.\;
+  \bigl(\text{odd}(n)\;\vee\; n<6 \;\vee\;
+  \exists\,p,q:\;\text{prime}(p)\wedge\text{prime}(q)\wedge p+q=n\bigr).
+\]
+\end{theorem}
+
+\begin{remark}
+The disjunctive encoding ($\text{odd}(n)\vee n<6\vee\ldots$) is
+logically equivalent to the conditional form
+($\text{even}(n)\wedge n\geq 6 \Rightarrow \ldots$)
+via $A\Rightarrow B \equiv \lnot A\vee B$.
+\end{remark}
+
+\begin{definition}[Prime]\label{def:prime}
+$\text{prime}(p):
+  (p>1) \;\wedge\;
+  \forall a,b\in\mathbb{Z}^+.\;
+  \bigl(p\neq a\!\cdot\!b \;\vee\; a=1 \;\vee\; a=p\bigr).$
+\end{definition}
+
+\begin{remark}
+``No non-trivial factor'' is a negated existential
+($\lnot\exists\,a,b: p=ab\;\wedge\;a\neq 1\;\wedge\;a\neq p$).
+Generalized De Morgan flips it to a universal --- this is the
+key technique.
+\end{remark}
+
+% ----------------------------------------------------------------
+\section{Negation of Quantified Statements}
+% ----------------------------------------------------------------
+
+\begin{theorem}[Generalized De Morgan]
+\[
+  \lnot\bigl(\forall x.\;P(x)\bigr) \;\equiv\; \exists x.\;\lnot P(x),
+  \qquad
+  \lnot\bigl(\exists x.\;P(x)\bigr) \;\equiv\; \forall x.\;\lnot P(x).
+\]
+\end{theorem}
+
+\noindent\textbf{Rule:}
+push $\lnot$ inward; each quantifier flips.
+
+\begin{example}
+``Everyone likes football'' $\lnot\equiv$ ``nobody likes football.''
+Its negation is ``\textit{someone} does \textit{not} like football.''
+\end{example}
+
+% ----------------------------------------------------------------
+\section{Order of Quantifiers}
+% ----------------------------------------------------------------
+
+\subsection{Antivirus Software --- Motivating Example}
+
+\begin{itemize}[leftmargin=1.5em]
+\item $\forall\text{virus}\;\exists\text{program}:\text{kills}(p,v)$
+  --- every virus has \emph{some} program that kills it
+  (possibly \emph{different} programs; expensive).
+\item $\exists\text{program}\;\forall\text{virus}:\text{kills}(p,v)$
+  --- a single universal program kills \emph{all} viruses
+  (much stronger claim).
+\end{itemize}
+
+\noindent
+Same words, different order, \emph{vastly different meaning}.
+
+\subsection{The Core Fact}
+
+\begin{theorem}\label{thm:order}
+$\exists x\;\forall y.\;P(x,y)
+ \;\Rightarrow\; \forall y\;\exists x.\;P(x,y)$.
+The converse is \textbf{not} true.
+\end{theorem}
+
+\begin{proof}
+If there is a single $x_0$ satisfying $P(x_0,y)$ for every $y$,
+then for each $y$ we can exhibit $x_0$.  The converse fails by the
+antivirus counterexample.
+\end{proof}
+
+\begin{remark}
+\textbf{Same-quantifier order is irrelevant:}
+$\forall x\forall y \equiv \forall y\forall x$ and
+$\exists x\exists y \equiv \exists y\exists x$.
+Only \emph{mixed} order ($\forall\exists$) matters.
+\end{remark}
+
+\subsection{Negation of Multiple Quantifiers}
+
+Push $\lnot$ inward layer by layer; each quantifier flips:
+\[
+  \lnot\;\exists p\;\forall v.\;K(p,v)
+  \;\equiv\;
+  \forall p\;\exists v.\;\lnot K(p,v).
+\]
+``For every program, there exists a virus it cannot kill.''
+
+% ----------------------------------------------------------------
+\section{Arguments with Quantified Statements}
+% ----------------------------------------------------------------
+
+\begin{definition}[Validity]
+An argument with quantified statements is \textbf{valid} if, for
+\emph{every} domain and \emph{every} interpretation of the
+predicates, whenever the premises are true the conclusion is true.
+\end{definition}
+
+\subsection{Four Inference Rules (Universal Version)}
+
+\begin{enumerate}[leftmargin=1.5em]
+\item \textbf{Universal Instantiation:}
+  $\forall x.\;R(x)$ \; implies \; $R(c)$ for any specific $c$.
+\item \textbf{Universal Modus Ponens:}
+  $\forall x.[P(x)\Rightarrow Q(x)]$ and $P(c)$
+  \; imply \; $Q(c)$.
+\item \textbf{Universal Modus Tollens:}
+  $\forall x.[P(x)\Rightarrow Q(x)]$ and $\lnot Q(c)$
+  \; imply \; $\lnot P(c)$.
+\item \textbf{Universal Generalization:}
+  If $R(c)$ holds for a \emph{completely general} $c$
+  (no assumptions about $c$), then $\forall x.\;R(x)$.
+\end{enumerate}
+
+\subsection{Valid $\wedge$ vs.\ Invalid $\vee$}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{lc}
+\toprule
+\textbf{Statement} & \textbf{Valid?} \\
+\midrule
+$\forall z.[Q(z)\wedge P(z)]\;\Rightarrow\;[\forall x.\,Q(x)\wedge\forall y.\,P(y)]$
+  & \checkmark \\
+$\forall z.[Q(z)\vee P(z)]\;\Rightarrow\;[\forall x.\,Q(x)\vee\forall y.\,P(y)]$
+  & $\times$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{proof}[Counterexample for the $\vee$ version]
+Domain $=\mathbb{Z}$, \;$Q(z)=$ ``$z$ is even'',
+\;$P(z)=$ ``$z$ is odd.''
+
+Premise: every integer is even or odd --- \textbf{true}.
+
+Conclusion: ``all integers are even'' $\vee$ ``all integers are odd''
+--- \textbf{false}.
+
+Premise true, conclusion false $\;\Rightarrow\;$ argument invalid.
+\end{proof}
+
+% ----------------------------------------------------------------
+\section{Russell's Paradox and the Halting Problem}
+% ----------------------------------------------------------------
+
+\subsection{Russell's Paradox}
+
+Define $W=\{S\mid S\notin S\}$.
+Is $W\in W$?
+
+\begin{itemize}[leftmargin=1.5em]
+\item If $W\in W$, then by definition $W\notin W$. Contradiction.
+\item If $W\notin W$, then $W$ satisfies the membership condition,
+  so $W\in W$. Contradiction.
+\end{itemize}
+
+\noindent
+Conclusion: \emph{$W$ is not a set.}
+Not every property $\{x\mid P(x)\}$ yields a legitimate set;
+ZF axioms of set theory prevent this.
+
+\subsection{Halting Problem (Sketch)}
+
+$H(P,I)$ = ``does program $P$ halt on input $I$?''
+Assume such an $H$ exists.  Construct
+$\text{Test}(P)$:
+\begin{itemize}[leftmargin=1.5em]
+\item If $H(P,P)=$ halt, loop forever.
+\item If $H(P,P)=$ loop, halt.
+\end{itemize}
+Then $\text{Test}(\text{Test})$ halts $\Leftrightarrow$
+$H(\text{Test},\text{Test})$ says loop
+$\Leftrightarrow$ $\text{Test}(\text{Test})$ loops. Contradiction.
+
+\noindent
+The self-referential structure mirrors Russell's Paradox exactly.
+
+% ----------------------------------------------------------------
+\section{Exercises with Solutions}
+% ----------------------------------------------------------------
+
+\begin{exercise}[From Lecture --- Rational Numbers]
+Which of the following are rational?  Briefly justify.
+\begin{enumerate}[label=(\alph*)]
+\item $0.281$
+\item $0$
+\item $\dfrac{m+n}{mn}$ for non-zero integers $m,n$
+\item The sum of two rational numbers
+\item $0.121212\ldots$
+\end{enumerate}
+\end{exercise}
+
+\begin{proof}[Solution]
+\begin{enumerate}[label=(\alph*)]
+\item $0.281=\frac{281}{1000}$. \textbf{Rational.}
+\item $0=\frac{0}{1}$. \textbf{Rational.}
+\item $\frac{m+n}{mn}$: numerator $m+n\in\mathbb{Z}$, denominator
+  $mn\neq 0$. \textbf{Rational.}
+\item $\frac{a}{b}+\frac{c}{d}=\frac{ad+bc}{bd}$,
+  $bd\neq 0$. \textbf{Rational.}
+\item Let $x=0.121212\ldots$\ Then $100x-x=12$,
+  so $x=\frac{12}{99}$. \textbf{Rational.}
+\end{enumerate}
+\end{proof}
+
+\begin{exercise}[From Lecture]
+Let $A=\{x\in\mathbb{Z}\mid x$ is prime$\}$,
+$B=\{x\in\mathbb{Z}\mid x$ is even$\}$.
+Find $A\cap B$ and $|A\cap B|$.
+\end{exercise}
+
+\begin{proof}[Solution]
+The only even prime is $2$ (all other primes are odd).
+$A\cap B=\{2\}$, \; $|A\cap B|=1$.
+\end{proof}
+
+\begin{exercise}[Adapted]
+For finite sets $A,B$, is $|A\cup B|>|A|>|A\cap B|$ always true?
+\end{exercise}
+
+\begin{proof}[Solution]
+Not always.  $|A\cup B|\geq|A|\geq|A\cap B|$ holds in general,
+but equality is possible: if $B\subseteq A$ then $|A\cup B|=|A|$
+and $|A|=|A\cap B|$ (when $A\cap B=A$).
+\end{proof}
+
+\begin{exercise}[From Lecture]
+Let $A$ be the set of all $n$-bit binary strings and
+$A_i$ the strings with exactly $i$ ones ($i=0,\dots,n$).
+Is $(A_0,A_1,\dots,A_n)$ a partition of $A$?
+\end{exercise}
+
+\begin{proof}[Solution]
+Yes.  Every $n$-bit string has exactly $i$ ones for a unique
+$i\in\{0,\dots,n\}$, so the sets are pairwise disjoint and their
+union is $A$.
+\end{proof}
+
+\begin{exercise}[From Lecture]
+Is $(A\cap B)\times C = (A\times C)\cap(B\times C)$ always true?
+\end{exercise}
+
+\begin{proof}[Solution]
+Yes.  $(x,y)\in\text{LHS}$
+$\Leftrightarrow$ $x\in A\wedge x\in B\wedge y\in C$
+$\Leftrightarrow$ $(x,y)\in(A\times C)\cap(B\times C)$.
+\end{proof}
+
+\begin{exercise}[Adapted]
+Disprove $\exists x\;\forall y.\;P(x,y)
+  \;\Leftrightarrow\; \forall y\;\exists x.\;P(x,y)$.
+\end{exercise}
+
+\begin{proof}[Solution]
+$\Rightarrow$ is valid (Theorem~\ref{thm:order}).
+For $\Leftarrow$, use the 6$\times$6 array example from the slides:
+let $P(x,y)$ mean ``row $x$ has a 1 in column $y$.''
+Every column has a 1 (so $\forall y\;\exists x.\;P$ is true),
+but no row is all 1's (so $\exists x\;\forall y.\;P$ is false).
+\end{proof}
+
+\begin{exercise}[New Practice]
+Translate into FOL: ``There is no smallest positive real number.''
+\end{exercise}
+
+\begin{proof}[Solution]
+``No smallest'' means ``for every candidate, there is a smaller one'':
+\[
+  \forall x\in\mathbb{R}^+.\;\exists y\in\mathbb{R}^+.\;y<x.
+\]
+This is true: given $x>0$, take $y=x/2$.
+\end{proof}
+
+% ----------------------------------------------------------------
+\section{Summary}
+% ----------------------------------------------------------------
+
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{ll}
+\toprule
+\textbf{Topic} & \textbf{Key Takeaway} \\
+\midrule
+Set basics & unordered, distinct; $\in$ vs $\subseteq$; $|\operatorname{pow}(A)|=2^{|A|}$ \\
+Set operations & $\cap\!\leftrightarrow\!\wedge$, $\cup\!\leftrightarrow\!\vee$,
+                  $\text{complement}\!\leftrightarrow\!\lnot$ \\
+Set identities & mirror LN1 logic; four proof methods \\
+Partition & pairwise disjoint + covering \\
+Cartesian product & $|A\times B|=|A|\cdot|B|$ \\
+Predicates & propositions with variables; truth depends on domain \\
+Quantifiers & $\forall$ = big AND; $\exists$ = big OR \\
+Negation & flip quantifier, push $\lnot$ inward \\
+Quantifier order & $\exists\forall\Rightarrow\forall\exists$; same-type commute \\
+Validity & $\forall$-version of modus ponens/tollens; counterexample disproves \\
+Paradox & self-reference $\Rightarrow$ $W$ not a set; Halting Problem unsolvable \\
+\bottomrule
+\end{tabular}
+\end{center}

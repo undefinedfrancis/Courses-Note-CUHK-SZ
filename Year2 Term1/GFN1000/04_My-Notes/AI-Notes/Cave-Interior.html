@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>柏拉图洞穴 - 内部场景</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0a0a0a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: Georgia, serif;
+            overflow: hidden;
+        }
+
+        .scene {
+            position: relative;
+            width: 900px;
+            height: 650px;
+            background: linear-gradient(180deg, #1a1a2e 0%, #0d0d1a 100%);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 80px rgba(0,0,0,0.8);
+        }
+
+        /* 洞穴墙壁 */
+        .wall-back {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(ellipse at 30% 20%, rgba(30,30,50,0.8) 0%, transparent 50%),
+                radial-gradient(ellipse at 70% 80%, rgba(25,25,45,0.6) 0%, transparent 40%),
+                linear-gradient(180deg, #121225 0%, #0a0a18 100%);
+        }
+
+        /* 地面 */
+        .ground {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 30%;
+            background: linear-gradient(180deg, 
+                rgba(40,30,20,0.9) 0%, 
+                rgba(30,20,10,0.95) 100%);
+            border-top: 3px solid rgba(80,60,40,0.5);
+        }
+
+        .ground::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                repeating-linear-gradient(90deg, 
+                    transparent, 
+                    transparent 50px, 
+                    rgba(0,0,0,0.1) 50px, 
+                    rgba(0,0,0,0.1) 52px);
+        }
+
+        /* 后墙（影子投射面） */
+        .back-wall {
+            position: absolute;
+            top: 10%;
+            left: 5%;
+            width: 40%;
+            height: 65%;
+            background: linear-gradient(180deg, 
+                rgba(50,40,30,0.8) 0%, 
+                rgba(40,30,20,0.9) 100%);
+            border-radius: 10px 10px 0 0;
+            box-shadow: 
+                inset 0 0 50px rgba(0,0,0,0.5),
+                5px 0 30px rgba(0,0,0,0.3);
+        }
+
+        /* 火堆 */
+        .fire-pit {
+            position: absolute;
+            bottom: 28%;
+            left: 48%;
+            width: 100px;
+            height: 40px;
+            z-index: 10;
+        }
+
+        .fire-base {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 20px;
+            background: linear-gradient(180deg, #5a3a2a 0%, #3a2a1a 100%);
+            border-radius: 50%;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        }
+
+        .fire {
+            position: absolute;
+            bottom: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 80px;
+        }
+
+        .flame {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 70px;
+            background: radial-gradient(ellipse at bottom, 
+                #ffcc00 0%, 
+                #ff6600 30%, 
+                #ff3300 50%, 
+                transparent 70%);
+            border-radius: 50% 50% 20% 20%;
+            animation: flicker 0.3s ease-in-out infinite alternate;
+        }
+
+        .flame::before {
+            content: '';
+            position: absolute;
+            bottom: 5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 25px;
+            height: 50px;
+            background: radial-gradient(ellipse at bottom, 
+                #fff 0%, 
+                #ffcc00 40%, 
+                transparent 70%);
+            border-radius: 50% 50% 20% 20%;
+        }
+
+        .flame::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 30px;
+            background: radial-gradient(ellipse, 
+                rgba(255,100,0,0.4) 0%, 
+                transparent 70%);
+            filter: blur(8px);
+        }
+
+        @keyframes flicker {
+            0% { transform: translateX(-50%) scaleY(1) scaleX(1); }
+            25% { transform: translateX(-50%) scaleY(1.05) scaleX(0.95); }
+            50% { transform: translateX(-50%) scaleY(0.95) scaleX(1.05); }
+            75% { transform: translateX(-50%) scaleY(1.02) scaleX(0.98); }
+            100% { transform: translateX(-50%) scaleY(0.98) scaleX(1.02); }
+        }
+
+        /* 火焰舌 */
+        .flame-tongue {
+            position: absolute;
+            bottom: 20px;
+            width: 8px;
+            background: linear-gradient(0deg, 
+                #ff6600 0%, 
+                #ffcc00 50%, 
+                transparent 100%);
+            border-radius: 50% 50% 0 0;
+            animation: tongue 0.5s ease-in-out infinite alternate;
+        }
+
+        .flame-tongue:nth-child(1) {
+            left: 30%;
+            height: 35px;
+            animation-delay: 0s;
+        }
+
+        .flame-tongue:nth-child(2) {
+            left: 45%;
+            height: 45px;
+            animation-delay: -0.2s;
+        }
+
+        .flame-tongue:nth-child(3) {
+            left: 60%;
+            height: 30px;
+            animation-delay: -0.4s;
+        }
+
+        @keyframes tongue {
+            0% { transform: scaleY(1) rotate(-5deg); opacity: 0.8; }
+            100% { transform: scaleY(1.2) rotate(5deg); opacity: 1; }
+        }
+
+        /* 火焰光晕 */
+        .fire-glow {
+            position: absolute;
+            bottom: 20%;
+            left: 45%;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, 
+                rgba(255,100,0,0.15) 0%, 
+                transparent 70%);
+            border-radius: 50%;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            0% { transform: scale(1); opacity: 0.8; }
+            100% { transform: scale(1.1); opacity: 1; }
+        }
+
+        /* 矮墙 */
+        .low-wall {
+            position: absolute;
+            bottom: 28%;
+            left: 55%;
+            width: 150px;
+            height: 120px;
+            z-index: 9;
+        }
+
+        .wall-front {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, 
+                #6d5a47 0%, 
+                #4a3a2a 100%);
+            border-radius: 5px 5px 0 0;
+            box-shadow: 
+                -5px 0 20px rgba(0,0,0,0.4),
+                inset 0 5px 15px rgba(255,255,255,0.05);
+        }
+
+        .wall-top {
+            position: absolute;
+            top: -8px;
+            left: -5px;
+            width: calc(100% + 10px);
+            height: 15px;
+            background: linear-gradient(90deg, 
+                #7d6a57, 
+                #5a4a3a);
+            border-radius: 3px;
+            box-shadow: 0 -3px 10px rgba(0,0,0,0.3);
+        }
+
+        .wall-shadow {
+            position: absolute;
+            bottom: 0;
+            left: 100%;
+            width: 200px;
+            height: 100%;
+            background: linear-gradient(90deg, 
+                rgba(0,0,0,0.6) 0%, 
+                transparent 100%);
+            transform: skewY(-5deg);
+        }
+
+        /* 搬运工 */
+        .porter {
+            position: absolute;
+            bottom: 35%;
+            left: 58%;
+            z-index: 11;
+            animation: walk 6s ease-in-out infinite;
+        }
+
+        @keyframes walk {
+            0%, 100% { transform: translateX(0); }
+            50% { transform: translateX(60px); }
+        }
+
+        .porter-body {
+            position: relative;
+            width: 40px;
+            height: 70px;
+        }
+
+        .porter-head {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 20px;
+            background: radial-gradient(circle, #d4a574 0%, #c4956a 100%);
+            border-radius: 50%;
+        }
+
+        .porter-torso {
+            position: absolute;
+            top: 18px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 25px;
+            height: 30px;
+            background: linear-gradient(180deg, #8B7355 0%, #6B5B45 100%);
+            border-radius: 5px 5px 0 0;
+        }
+
+        .porter-arm {
+            position: absolute;
+            top: 22px;
+            width: 8px;
+            height: 25px;
+            background: linear-gradient(180deg, #d4a574 0%, #c4956a 100%);
+            border-radius: 4px;
+        }
+
+        .porter-arm.left {
+            left: 2px;
+            transform: rotate(15deg);
+        }
+
+        .porter-arm.right {
+            right: 2px;
+            transform: rotate(-15deg);
+        }
+
+        .porter-leg {
+            position: absolute;
+            bottom: 0;
+            width: 10px;
+            height: 25px;
+            background: linear-gradient(180deg, #5a4a3a 0%, #4a3a2a 100%);
+            border-radius: 0 0 3px 3px;
+        }
+
+        .porter-leg.left {
+            left: 8px;
+        }
+
+        .porter-leg.right {
+            right: 8px;
+        }
+
+        /* 器物 */
+        .object-held {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 25px;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5));
+        }
+
+        /* 影子 */
+        .shadows {
+            position: absolute;
+            top: 15%;
+            left: 8%;
+            width: 35%;
+            height: 55%;
+            z-index: 5;
+        }
+
+        .shadow {
+            position: absolute;
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 5px;
+            box-shadow: 
+                0 0 20px rgba(0,0,0,0.5),
+                inset 0 0 10px rgba(0,0,0,0.3);
+            animation: shadowMove 6s ease-in-out infinite;
+        }
+
+        .shadow-1 {
+            width: 35px;
+            height: 80px;
+            bottom: 25%;
+            left: 20%;
+            transform: skewX(-5deg);
+            animation-delay: 0s;
+        }
+
+        .shadow-2 {
+            width: 30px;
+            height: 70px;
+            bottom: 35%;
+            left: 45%;
+            transform: skewX(3deg);
+            animation-delay: -2s;
+        }
+
+        .shadow-3 {
+            width: 40px;
+            height: 85px;
+            bottom: 20%;
+            left: 70%;
+            transform: skewX(-2deg);
+            animation-delay: -4s;
+        }
+
+        @keyframes shadowMove {
+            0%, 100% { 
+                transform: skewX(var(--skew, 0deg)) scaleX(1); 
+                opacity: 0.7;
+            }
+            50% { 
+                transform: skewX(var(--skew, 0deg)) scaleX(1.15); 
+                opacity: 0.9;
+            }
+        }
+
+        .shadow-1 { --skew: -5deg; }
+        .shadow-2 { --skew: 3deg; }
+        .shadow-3 { --skew: -2deg; }
+
+        /* 影子人物形状 */
+        .shadow-figure {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60%;
+            height: 70%;
+        }
+
+        .shadow-head {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40%;
+            height: 25%;
+            background: rgba(0,0,0,0.8);
+            border-radius: 50%;
+        }
+
+        .shadow-body {
+            position: absolute;
+            top: 22%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50%;
+            height: 45%;
+            background: rgba(0,0,0,0.8);
+            border-radius: 10px 10px 0 0;
+        }
+
+        .shadow-legs {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60%;
+            height: 35%;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .shadow-leg {
+            width: 40%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            border-radius: 0 0 5px 5px;
+        }
+
+        /* 囚徒 */
+        .prisoners {
+            position: absolute;
+            bottom: 18%;
+            left: 10%;
+            z-index: 8;
+        }
+
+        .prisoner {
+            position: absolute;
+            width: 55px;
+            height: 90px;
+            animation: prisonerSit 3s ease-in-out infinite;
+        }
+
+        .prisoner-1 { left: 0; animation-delay: 0s; }
+        .prisoner-2 { left: 70px; animation-delay: -1s; }
+        .prisoner-3 { left: 140px; animation-delay: -2s; }
+
+        @keyframes prisonerSit {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-3px); }
+        }
+
+        .prisoner-body {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        .prisoner-head {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 22px;
+            height: 22px;
+            background: radial-gradient(circle at 40% 40%, #e8c49a 0%, #d4a574 100%);
+            border-radius: 50%;
+            box-shadow: 
+                inset -3px -3px 8px rgba(0,0,0,0.2),
+                0 0 15px rgba(0,0,0,0.3);
+        }
+
+        .prisoner-torso {
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 30px;
+            height: 35px;
+            background: linear-gradient(180deg, #7a6a5a 0%, #5a4a3a 100%);
+            border-radius: 8px 8px 0 0;
+            box-shadow: 
+                inset 0 3px 8px rgba(255,255,255,0.1),
+                0 3px 10px rgba(0,0,0,0.3);
+        }
+
+        .prisoner-arm {
+            position: absolute;
+            top: 25px;
+            width: 10px;
+            height: 30px;
+            background: linear-gradient(180deg, #d4a574 0%, #c4956a 100%);
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+        }
+
+        .prisoner-arm.left {
+            left: 0;
+            transform: rotate(20deg);
+        }
+
+        .prisoner-arm.right {
+            right: 0;
+            transform: rotate(-20deg);
+        }
+
+        .prisoner-legs {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 35px;
+            height: 35px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .prisoner-leg {
+            width: 12px;
+            height: 100%;
+            background: linear-gradient(180deg, #5a4a3a 0%, #4a3a2a 100%);
+            border-radius: 0 0 4px 4px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+        }
+
+        /* 锁链 */
+        .chains {
+            position: absolute;
+            bottom: 22%;
+            left: 12%;
+            z-index: 9;
+        }
+
+        .chain {
+            position: absolute;
+            width: 35px;
+            height: 50px;
+            border: 4px solid #888;
+            border-radius: 50%;
+            box-shadow: 
+                0 0 10px rgba(136,136,136,0.4),
+                inset 0 0 8px rgba(0,0,0,0.3),
+                0 3px 8px rgba(0,0,0,0.4);
+            background: linear-gradient(135deg, 
+                rgba(150,150,150,0.3) 0%, 
+                rgba(100,100,100,0.3) 100%);
+        }
+
+        .chain-1 { left: 0; }
+        .chain-2 { left: 70px; }
+        .chain-3 { left: 140px; }
+
+        /* 洞口光亮 */
+        .cave-entrance {
+            position: absolute;
+            top: 15%;
+            right: 0;
+            width: 15%;
+            height: 50%;
+            background: linear-gradient(90deg, 
+                transparent 0%, 
+                rgba(135,206,235,0.05) 50%,
+                rgba(135,206,235,0.1) 100%);
+            border-radius: 50% 0 0 50%;
+            z-index: 4;
+        }
+
+        .cave-entrance::before {
+            content: '';
+            position: absolute;
+            top: 20%;
+            right: 10%;
+            width: 30px;
+            height: 60%;
+            background: linear-gradient(180deg, 
+                rgba(255,255,255,0.1) 0%, 
+                rgba(255,255,255,0.05) 100%);
+            border-radius: 50%;
+            filter: blur(10px);
+        }
+
+        /* 标题 */
+        .title {
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: rgba(255,215,0,0.8);
+            font-size: 24px;
+            font-weight: bold;
+            text-shadow: 0 0 20px rgba(255,215,0,0.3);
+            z-index: 20;
+            letter-spacing: 3px;
+        }
+
+        /* 物品标签 */
+        .label {
+            position: absolute;
+            background: rgba(0,0,0,0.85);
+            border: 1px solid rgba(255,215,0,0.4);
+            border-radius: 8px;
+            padding: 8px 14px;
+            font-size: 13px;
+            color: #fff;
+            z-index: 20;
+            white-space: nowrap;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+        }
+
+        .label::before {
+            content: '';
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: rgba(255,215,0,0.6);
+            border-radius: 50%;
+            top: 50%;
+            transform: translateY(-50%);
+            left: -12px;
+            box-shadow: 0 0 8px rgba(255,215,0,0.4);
+        }
+
+        .label-shadow {
+            top: 12%;
+            left: 8%;
+        }
+
+        .label-fire {
+            bottom: 52%;
+            left: 42%;
+        }
+
+        .label-wall {
+            top: 35%;
+            right: 15%;
+        }
+
+        .label-porter {
+            top: 42%;
+            right: 25%;
+        }
+
+        .label-prisoner {
+            bottom: 8%;
+            left: 12%;
+        }
+
+        .label-chain {
+            bottom: 18%;
+            left: 35%;
+        }
+
+        .label-entrance {
+            top: 25%;
+            right: 3%;
+        }
+
+        /* 响应式 */
+        @media (max-width: 950px) {
+            .scene {
+                width: 95vw;
+                height: 65vw;
+            }
+            
+            .title {
+                font-size: 18px;
+            }
+            
+            .label {
+                font-size: 11px;
+                padding: 6px 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="scene">
+        <div class="title">柏拉图洞穴 · 内部场景</div>
+        
+        <!-- 洞穴墙壁 -->
+        <div class="wall-back"></div>
+        
+        <!-- 地面 -->
+        <div class="ground"></div>
+        
+        <!-- 后墙 -->
+        <div class="back-wall"></div>
+        
+        <!-- 洞口 -->
+        <div class="cave-entrance"></div>
+        
+        <!-- 影子 -->
+        <div class="shadows">
+            <div class="shadow shadow-1">
+                <div class="shadow-figure">
+                    <div class="shadow-head"></div>
+                    <div class="shadow-body"></div>
+                    <div class="shadow-legs">
+                        <div class="shadow-leg"></div>
+                        <div class="shadow-leg"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="shadow shadow-2">
+                <div class="shadow-figure">
+                    <div class="shadow-head"></div>
+                    <div class="shadow-body"></div>
+                    <div class="shadow-legs">
+                        <div class="shadow-leg"></div>
+                        <div class="shadow-leg"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="shadow shadow-3">
+                <div class="shadow-figure">
+                    <div class="shadow-head"></div>
+                    <div class="shadow-body"></div>
+                    <div class="shadow-legs">
+                        <div class="shadow-leg"></div>
+                        <div class="shadow-leg"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 火堆 -->
+        <div class="fire-pit">
+            <div class="fire-base"></div>
+            <div class="fire">
+                <div class="flame"></div>
+                <div class="flame-tongue"></div>
+                <div class="flame-tongue"></div>
+                <div class="flame-tongue"></div>
+            </div>
+        </div>
+        <div class="fire-glow"></div>
+        
+        <!-- 矮墙 -->
+        <div class="low-wall">
+            <div class="wall-front">
+                <div class="wall-top"></div>
+            </div>
+            <div class="wall-shadow"></div>
+        </div>
+        
+        <!-- 搬运工 -->
+        <div class="porter">
+            <div class="porter-body">
+                <div class="porter-head"></div>
+                <div class="porter-torso"></div>
+                <div class="porter-arm left"></div>
+                <div class="porter-arm right"></div>
+                <div class="porter-leg left"></div>
+                <div class="porter-leg right"></div>
+                <div class="object-held">🏺</div>
+            </div>
+        </div>
+        
+        <!-- 囚徒 -->
+        <div class="prisoners">
+            <div class="prisoner prisoner-1">
+                <div class="prisoner-body">
+                    <div class="prisoner-head"></div>
+                    <div class="prisoner-torso"></div>
+                    <div class="prisoner-arm left"></div>
+                    <div class="prisoner-arm right"></div>
+                    <div class="prisoner-legs">
+                        <div class="prisoner-leg"></div>
+                        <div class="prisoner-leg"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="prisoner prisoner-2">
+                <div class="prisoner-body">
+                    <div class="prisoner-head"></div>
+                    <div class="prisoner-torso"></div>
+                    <div class="prisoner-arm left"></div>
+                    <div class="prisoner-arm right"></div>
+                    <div class="prisoner-legs">
+                        <div class="prisoner-leg"></div>
+                        <div class="prisoner-leg"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="prisoner prisoner-3">
+                <div class="prisoner-body">
+                    <div class="prisoner-head"></div>
+                    <div class="prisoner-torso"></div>
+                    <div class="prisoner-arm left"></div>
+                    <div class="prisoner-arm right"></div>
+                    <div class="prisoner-legs">
+                        <div class="prisoner-leg"></div>
+                        <div class="prisoner-leg"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 锁链 -->
+        <div class="chains">
+            <div class="chain chain-1"></div>
+            <div class="chain chain-2"></div>
+            <div class="chain chain-3"></div>
+        </div>
+        
+        <!-- 标签 -->
+        <div class="label label-shadow">👥 影子</div>
+        <div class="label label-fire">🔥 火堆</div>
+        <div class="label label-wall">🧱 矮墙</div>
+        <div class="label label-porter">🚶 搬运工</div>
+        <div class="label label-prisoner">⛓️ 囚徒</div>
+        <div class="label label-chain">🔗 锁链</div>
+        <div class="label label-entrance">☀️ 洞口</div>
+    </div>
+</body>
+</html>

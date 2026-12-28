@@ -1,0 +1,5 @@
+---
+triple:          'arm64-apple-darwin'
+binary-path:     "/Users/francis/Documents/courses/大二上/CSC3200/code/lecture2"
+relocations:     []
+...

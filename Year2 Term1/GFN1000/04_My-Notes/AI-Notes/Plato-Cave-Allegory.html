@@ -1,0 +1,1418 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>柏拉图洞穴寓言 - 示意图</title>
+    <style>
+        :root {
+            --cave-dark: #1a1a2e;
+            --cave-medium: #16213e;
+            --cave-light: #0f3460;
+            --fire-orange: #e94560;
+            --fire-yellow: #f5a623;
+            --sun-gold: #ffd700;
+            --sun-glow: #fff3cd;
+            --shadow-gray: #4a4a4a;
+            --text-light: #e8e8e8;
+            --text-muted: #a0a0a0;
+            --accent-blue: #4fc3f7;
+            --accent-green: #81c784;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            background: linear-gradient(135deg, #0a0a1a 0%, #1a1a2e 50%, #0a0a1a 100%);
+            color: var(--text-light);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 50px;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            font-size: 2.8em;
+            background: linear-gradient(135deg, var(--sun-gold), var(--fire-yellow));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 15px;
+            text-shadow: 0 0 40px rgba(255, 215, 0, 0.3);
+        }
+
+        .subtitle {
+            font-size: 1.2em;
+            color: var(--text-muted);
+            font-style: italic;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        .cave-scene {
+            position: relative;
+            width: 100%;
+            height: 700px;
+            margin: 60px 0;
+            perspective: 1000px;
+        }
+
+        /* 洞穴主体 */
+        .cave {
+            position: absolute;
+            bottom: 0;
+            left: 5%;
+            width: 55%;
+            height: 85%;
+            background: linear-gradient(180deg, 
+                var(--cave-dark) 0%, 
+                var(--cave-medium) 40%, 
+                var(--cave-dark) 100%);
+            border-radius: 50% 50% 0 0;
+            box-shadow: 
+                inset 0 -50px 100px rgba(0,0,0,0.5),
+                0 0 100px rgba(0,0,0,0.8);
+            z-index: 10;
+        }
+
+        .cave::before {
+            content: '';
+            position: absolute;
+            top: 10%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60%;
+            height: 30%;
+            background: radial-gradient(ellipse, 
+                rgba(15, 52, 96, 0.3) 0%, 
+                transparent 70%);
+            border-radius: 50%;
+        }
+
+        /* 洞穴开口 */
+        .cave-opening {
+            position: absolute;
+            top: 15%;
+            right: -5%;
+            width: 25%;
+            height: 50%;
+            background: linear-gradient(90deg, 
+                var(--cave-dark) 0%, 
+                transparent 100%);
+            z-index: 11;
+        }
+
+        /* 洞外世界 */
+        .outside-world {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 45%;
+            height: 100%;
+            background: linear-gradient(180deg, 
+                #87CEEB 0%, 
+                #98D8C8 30%, 
+                #7CB342 60%, 
+                #558B2F 100%);
+            border-radius: 0 20px 20px 0;
+            box-shadow: inset 0 0 100px rgba(255,255,255,0.3);
+            z-index: 5;
+            overflow: hidden;
+        }
+
+        .outside-world::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 40%;
+            background: linear-gradient(180deg, 
+                transparent 0%, 
+                rgba(85, 139, 47, 0.8) 100%);
+        }
+
+        /* 太阳 */
+        .sun {
+            position: absolute;
+            top: 12%;
+            right: 15%;
+            width: 120px;
+            height: 120px;
+            background: radial-gradient(circle, 
+                var(--sun-gold) 0%, 
+                var(--fire-yellow) 40%, 
+                transparent 70%);
+            border-radius: 50%;
+            box-shadow: 
+                0 0 60px var(--sun-gold),
+                0 0 120px rgba(255, 215, 0, 0.5),
+                0 0 200px rgba(255, 215, 0, 0.3);
+            z-index: 6;
+            animation: sunPulse 4s ease-in-out infinite;
+        }
+
+        @keyframes sunPulse {
+            0%, 100% {
+                transform: scale(1);
+                box-shadow: 
+                    0 0 60px var(--sun-gold),
+                    0 0 120px rgba(255, 215, 0, 0.5);
+            }
+            50% {
+                transform: scale(1.1);
+                box-shadow: 
+                    0 0 80px var(--sun-gold),
+                    0 0 160px rgba(255, 215, 0, 0.6);
+            }
+        }
+
+        .sun::after {
+            content: '☀';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 60px;
+            color: var(--sun-gold);
+            text-shadow: 0 0 30px var(--sun-gold);
+        }
+
+        /* 太阳光线 */
+        .sun-rays {
+            position: absolute;
+            top: 20%;
+            right: 20%;
+            width: 300px;
+            height: 300px;
+            z-index: 6;
+            pointer-events: none;
+        }
+
+        .ray {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 2px;
+            height: 150px;
+            background: linear-gradient(180deg, 
+                rgba(255, 215, 0, 0.8) 0%, 
+                transparent 100%);
+            transform-origin: top center;
+            animation: rayRotate 20s linear infinite;
+        }
+
+        .ray:nth-child(1) { transform: rotate(0deg); animation-delay: 0s; }
+        .ray:nth-child(2) { transform: rotate(30deg); animation-delay: -2s; }
+        .ray:nth-child(3) { transform: rotate(60deg); animation-delay: -4s; }
+        .ray:nth-child(4) { transform: rotate(90deg); animation-delay: -6s; }
+        .ray:nth-child(5) { transform: rotate(120deg); animation-delay: -8s; }
+        .ray:nth-child(6) { transform: rotate(150deg); animation-delay: -10s; }
+        .ray:nth-child(7) { transform: rotate(180deg); animation-delay: -12s; }
+        .ray:nth-child(8) { transform: rotate(210deg); animation-delay: -14s; }
+        .ray:nth-child(9) { transform: rotate(240deg); animation-delay: -16s; }
+        .ray:nth-child(10) { transform: rotate(270deg); animation-delay: -18s; }
+        .ray:nth-child(11) { transform: rotate(300deg); animation-delay: -20s; }
+        .ray:nth-child(12) { transform: rotate(330deg); animation-delay: -22s; }
+
+        @keyframes rayRotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* 火堆 */
+        .fire {
+            position: absolute;
+            bottom: 25%;
+            left: 25%;
+            width: 80px;
+            height: 60px;
+            z-index: 12;
+        }
+
+        .flame {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at bottom, 
+                var(--fire-yellow) 0%, 
+                var(--fire-orange) 40%, 
+                transparent 70%);
+            border-radius: 50% 50% 20% 20%;
+            animation: flicker 0.5s ease-in-out infinite alternate;
+        }
+
+        .flame::before {
+            content: '';
+            position: absolute;
+            bottom: 20%;
+            left: 30%;
+            width: 40%;
+            height: 60%;
+            background: radial-gradient(ellipse at bottom, 
+                #fff 0%, 
+                var(--fire-yellow) 30%, 
+                transparent 70%);
+            border-radius: 50% 50% 20% 20%;
+        }
+
+        .flame::after {
+            content: '';
+            position: absolute;
+            bottom: 10%;
+            left: 20%;
+            width: 60%;
+            height: 40%;
+            background: radial-gradient(ellipse at bottom, 
+                var(--fire-orange) 0%, 
+                transparent 70%);
+            border-radius: 50%;
+            filter: blur(3px);
+        }
+
+        @keyframes flicker {
+            0% { transform: scaleY(1) scaleX(1); }
+            50% { transform: scaleY(1.1) scaleX(0.95); }
+            100% { transform: scaleY(0.95) scaleX(1.05); }
+        }
+
+        .fire::before {
+            content: '🔥';
+            position: absolute;
+            bottom: 10%;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 40px;
+            filter: brightness(1.2);
+            z-index: 13;
+        }
+
+        /* 矮墙 */
+        .wall {
+            position: absolute;
+            bottom: 25%;
+            left: 35%;
+            width: 120px;
+            height: 100px;
+            background: linear-gradient(180deg, 
+                #5d4e37 0%, 
+                #3e2f1c 100%);
+            border-radius: 5px 5px 0 0;
+            box-shadow: 
+                0 -5px 15px rgba(0,0,0,0.5),
+                inset 0 5px 10px rgba(255,255,255,0.1);
+            z-index: 12;
+        }
+
+        .wall::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 10px;
+            background: linear-gradient(90deg, 
+                #6d5e47, 
+                #4e3f2c);
+            border-radius: 5px 5px 0 0;
+        }
+
+        /* 搬运工 */
+        .porter {
+            position: absolute;
+            bottom: 30%;
+            left: 38%;
+            z-index: 13;
+            animation: porterWalk 8s ease-in-out infinite;
+        }
+
+        @keyframes porterWalk {
+            0%, 100% { transform: translateX(0); }
+            50% { transform: translateX(80px); }
+        }
+
+        .porter::before {
+            content: '🧑';
+            font-size: 40px;
+            filter: brightness(0.8);
+        }
+
+        .porter::after {
+            content: '🏺';
+            position: absolute;
+            top: -20px;
+            left: 25px;
+            font-size: 25px;
+        }
+
+        /* 器物 */
+        .objects {
+            position: absolute;
+            bottom: 35%;
+            left: 30%;
+            z-index: 12;
+        }
+
+        .object {
+            position: absolute;
+            font-size: 25px;
+            animation: objectFloat 6s ease-in-out infinite;
+        }
+
+        .object:nth-child(1) { left: 0; animation-delay: 0s; }
+        .object:nth-child(2) { left: 40px; animation-delay: -2s; }
+        .object:nth-child(3) { left: 80px; animation-delay: -4s; }
+
+        @keyframes objectFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* 影子 */
+        .shadows {
+            position: absolute;
+            bottom: 15%;
+            left: 5%;
+            width: 30%;
+            height: 60%;
+            z-index: 11;
+            perspective: 500px;
+        }
+
+        .shadow {
+            position: absolute;
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 5px;
+            box-shadow: 
+                0 0 20px rgba(0,0,0,0.5),
+                inset 0 0 10px rgba(0,0,0,0.3);
+            animation: shadowMove 8s ease-in-out infinite;
+        }
+
+        .shadow:nth-child(1) {
+            width: 40px;
+            height: 80px;
+            bottom: 20%;
+            left: 20%;
+            animation-delay: 0s;
+        }
+
+        .shadow:nth-child(2) {
+            width: 35px;
+            height: 70px;
+            bottom: 30%;
+            left: 40%;
+            animation-delay: -2s;
+        }
+
+        .shadow:nth-child(3) {
+            width: 45px;
+            height: 90px;
+            bottom: 25%;
+            left: 60%;
+            animation-delay: -4s;
+        }
+
+        @keyframes shadowMove {
+            0%, 100% { 
+                transform: scaleX(1) skewY(0deg); 
+                opacity: 0.7;
+            }
+            50% { 
+                transform: scaleX(1.2) skewY(-5deg); 
+                opacity: 0.9;
+            }
+        }
+
+        /* 囚徒 */
+        .prisoners {
+            position: absolute;
+            bottom: 10%;
+            left: 8%;
+            z-index: 12;
+        }
+
+        .prisoner {
+            position: absolute;
+            width: 50px;
+            height: 80px;
+            animation: prisonerSit 4s ease-in-out infinite;
+        }
+
+        .prisoner:nth-child(1) { left: 0; animation-delay: 0s; }
+        .prisoner:nth-child(2) { left: 60px; animation-delay: -1s; }
+        .prisoner:nth-child(3) { left: 120px; animation-delay: -2s; }
+
+        .prisoner::before {
+            content: '🧎';
+            font-size: 50px;
+            filter: brightness(0.7);
+        }
+
+        /* 锁链 */
+        .chains {
+            position: absolute;
+            bottom: 15%;
+            left: 10%;
+            z-index: 13;
+        }
+
+        .chain {
+            position: absolute;
+            width: 30px;
+            height: 40px;
+            border: 3px solid #666;
+            border-radius: 50%;
+            box-shadow: 
+                0 0 10px rgba(102, 102, 102, 0.5),
+                inset 0 0 5px rgba(0,0,0,0.3);
+        }
+
+        .chain:nth-child(1) { left: 0; }
+        .chain:nth-child(2) { left: 60px; }
+        .chain:nth-child(3) { left: 120px; }
+
+        @keyframes prisonerSit {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        /* 通道/阶梯 */
+        .passage {
+            position: absolute;
+            bottom: 0;
+            right: 30%;
+            width: 20%;
+            height: 70%;
+            background: linear-gradient(180deg, 
+                rgba(255,255,255,0.1) 0%, 
+                rgba(0,0,0,0.3) 100%);
+            border-radius: 50% 50% 0 0;
+            z-index: 8;
+            box-shadow: 
+                inset 0 0 30px rgba(0,0,0,0.5),
+                0 0 20px rgba(0,0,0,0.3);
+        }
+
+        .passage::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60%;
+            height: 100%;
+            background: repeating-linear-gradient(
+                0deg,
+                transparent,
+                transparent 20px,
+                rgba(255,255,255,0.05) 20px,
+                rgba(255,255,255,0.05) 22px
+            );
+        }
+
+        /* 哲学家（上升中） */
+        .philosopher {
+            position: absolute;
+            bottom: 35%;
+            right: 33%;
+            z-index: 14;
+            animation: climbUp 6s ease-in-out infinite;
+        }
+
+        @keyframes climbUp {
+            0%, 100% { 
+                transform: translateY(0) scale(1); 
+                opacity: 1;
+            }
+            50% { 
+                transform: translateY(-100px) scale(0.9); 
+                opacity: 0.8;
+            }
+        }
+
+        .philosopher::before {
+            content: '🧑‍🎓';
+            font-size: 45px;
+            filter: brightness(1.1);
+        }
+
+        /* 哲学家在洞外 */
+        .philosopher-outside {
+            position: absolute;
+            top: 40%;
+            right: 10%;
+            z-index: 15;
+            animation: outsideWalk 8s ease-in-out infinite;
+        }
+
+        @keyframes outsideWalk {
+            0%, 100% { transform: translateX(0); }
+            50% { transform: translateX(30px); }
+        }
+
+        .philosopher-outside::before {
+            content: '🧑‍🏫';
+            font-size: 50px;
+            filter: brightness(1.2);
+        }
+
+        /* 标注系统 */
+        .annotation {
+            position: absolute;
+            background: rgba(0, 0, 0, 0.8);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 10px;
+            padding: 12px 16px;
+            font-size: 14px;
+            color: var(--text-light);
+            box-shadow: 
+                0 4px 20px rgba(0,0,0,0.4),
+                inset 0 1px 0 rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            max-width: 200px;
+            line-height: 1.5;
+            z-index: 20;
+            animation: fadeIn 1s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .annotation.cave-annotation {
+            top: 10%;
+            left: 10%;
+            animation-delay: 0.5s;
+        }
+
+        .annotation.shadow-annotation {
+            bottom: 30%;
+            left: 5%;
+            animation-delay: 1s;
+        }
+
+        .annotation.fire-annotation {
+            bottom: 45%;
+            left: 30%;
+            animation-delay: 1.5s;
+        }
+
+        .annotation.prisoner-annotation {
+            bottom: 5%;
+            left: 15%;
+            animation-delay: 2s;
+        }
+
+        .annotation.passage-annotation {
+            top: 25%;
+            right: 35%;
+            animation-delay: 2.5s;
+        }
+
+        .annotation.sun-annotation {
+            top: 5%;
+            right: 5%;
+            animation-delay: 3s;
+        }
+
+        .annotation.sun-philosopher {
+            top: 55%;
+            right: 5%;
+            animation-delay: 3.5s;
+        }
+
+        .annotation-label {
+            display: block;
+            font-weight: bold;
+            color: var(--sun-gold);
+            margin-bottom: 5px;
+            font-size: 15px;
+        }
+
+        .annotation-meaning {
+            display: block;
+            font-size: 13px;
+            color: var(--accent-blue);
+            font-style: italic;
+            margin-top: 5px;
+        }
+
+        /* 连接线 */
+        .connector {
+            position: absolute;
+            background: linear-gradient(90deg, 
+                rgba(255, 215, 0, 0.8) 0%, 
+                rgba(255, 215, 0, 0.2) 100%);
+            height: 2px;
+            z-index: 19;
+            transform-origin: left center;
+        }
+
+        .connector::after {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 8px;
+            height: 8px;
+            background: var(--sun-gold);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--sun-gold);
+        }
+
+        .connector.cave-line {
+            top: 25%;
+            left: 20%;
+            width: 100px;
+            transform: rotate(45deg);
+        }
+
+        .connector.shadow-line {
+            bottom: 35%;
+            left: 10%;
+            width: 80px;
+            transform: rotate(-30deg);
+        }
+
+        .connector.fire-line {
+            bottom: 50%;
+            left: 35%;
+            width: 60px;
+            transform: rotate(15deg);
+        }
+
+        .connector.prisoner-line {
+            bottom: 15%;
+            left: 25%;
+            width: 70px;
+            transform: rotate(-45deg);
+        }
+
+        .connector.passage-line {
+            top: 35%;
+            right: 40%;
+            width: 90px;
+            transform: rotate(160deg);
+        }
+
+        .connector.sun-line {
+            top: 15%;
+            right: 15%;
+            width: 120px;
+            transform: rotate(150deg);
+        }
+
+        .connector.sun-phil-line {
+            top: 60%;
+            right: 12%;
+            width: 100px;
+            transform: rotate(170deg);
+        }
+
+        /* 图例 */
+        .legend {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 60px;
+            animation: fadeInUp 1s ease-out 0.5s both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .legend-card {
+            background: linear-gradient(135deg, 
+                rgba(15, 52, 96, 0.6) 0%, 
+                rgba(26, 26, 46, 0.8) 100%);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 
+                0 10px 40px rgba(0,0,0,0.3),
+                inset 0 1px 0 rgba(255,255,255,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .legend-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 
+                0 15px 50px rgba(0,0,0,0.4),
+                0 0 30px rgba(255, 215, 0, 0.2);
+            border-color: rgba(255, 215, 0, 0.4);
+        }
+
+        .legend-icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+            display: inline-block;
+        }
+
+        .legend-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: var(--sun-gold);
+            margin-bottom: 10px;
+        }
+
+        .legend-desc {
+            font-size: 14px;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        .legend-philosophy {
+            font-size: 13px;
+            color: var(--accent-green);
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-style: italic;
+        }
+
+        /* 标题区域 */
+        .section-title {
+            text-align: center;
+            margin: 60px 0 40px;
+            animation: fadeIn 1s ease-out;
+        }
+
+        .section-title h2 {
+            font-size: 2em;
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            color: var(--text-muted);
+            font-size: 1.1em;
+        }
+
+        /* 流程图 */
+        .journey-flow {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 40px 0;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .flow-step {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: rgba(15, 52, 96, 0.4);
+            border: 1px solid rgba(79, 195, 247, 0.3);
+            border-radius: 12px;
+            padding: 20px;
+            min-width: 180px;
+            transition: all 0.3s ease;
+        }
+
+        .flow-step:hover {
+            background: rgba(15, 52, 96, 0.6);
+            border-color: var(--accent-blue);
+            transform: scale(1.05);
+        }
+
+        .flow-icon {
+            font-size: 35px;
+            flex-shrink: 0;
+        }
+
+        .flow-text {
+            flex: 1;
+        }
+
+        .flow-label {
+            font-weight: bold;
+            color: var(--accent-blue);
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+
+        .flow-desc {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .flow-arrow {
+            font-size: 30px;
+            color: var(--sun-gold);
+            animation: arrowPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes arrowPulse {
+            0%, 100% { opacity: 1; transform: translateX(0); }
+            50% { opacity: 0.5; transform: translateX(10px); }
+        }
+
+        /* 页脚 */
+        footer {
+            text-align: center;
+            margin-top: 80px;
+            padding: 30px;
+            color: var(--text-muted);
+            font-size: 14px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            animation: fadeIn 1s ease-out;
+        }
+
+        footer a {
+            color: var(--accent-blue);
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 1200px) {
+            .cave-scene {
+                height: 600px;
+            }
+            
+            .cave {
+                width: 60%;
+                left: 2%;
+            }
+            
+            .outside-world {
+                width: 40%;
+            }
+            
+            .annotation {
+                font-size: 12px;
+                padding: 10px 12px;
+            }
+        }
+
+        @media (max-width: 900px) {
+            h1 {
+                font-size: 2em;
+            }
+            
+            .cave-scene {
+                height: 500px;
+            }
+            
+            .sun {
+                width: 80px;
+                height: 80px;
+            }
+            
+            .sun::after {
+                font-size: 40px;
+            }
+            
+            .legend {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px 10px;
+            }
+            
+            h1 {
+                font-size: 1.6em;
+            }
+            
+            .subtitle {
+                font-size: 1em;
+            }
+            
+            .cave-scene {
+                height: 400px;
+                margin: 30px 0;
+            }
+            
+            .cave {
+                width: 70%;
+                left: 0;
+            }
+            
+            .outside-world {
+                width: 35%;
+            }
+            
+            .sun {
+                width: 60px;
+                height: 60px;
+                top: 15%;
+                right: 10%;
+            }
+            
+            .sun::after {
+                font-size: 30px;
+            }
+            
+            .annotation {
+                display: none;
+            }
+            
+            .connector {
+                display: none;
+            }
+            
+            .flow-step {
+                min-width: 150px;
+                padding: 15px;
+            }
+            
+            .flow-icon {
+                font-size: 28px;
+            }
+            
+            .flow-label {
+                font-size: 14px;
+            }
+            
+            .flow-desc {
+                font-size: 12px;
+            }
+        }
+
+        /* 动画优化 */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        /* 打印优化 */
+        @media print {
+            body {
+                background: white;
+                color: black;
+            }
+            
+            .cave-scene {
+                page-break-inside: avoid;
+            }
+            
+            .legend-card {
+                break-inside: avoid;
+            }
+            
+            .sun, .fire, .flame {
+                animation: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>柏拉图洞穴寓言</h1>
+            <p class="subtitle">
+                《理想国》第七卷 · Plato's Allegory of the Cave · Republic, Book VII
+            </p>
+        </header>
+
+        <!-- 主要洞穴场景 -->
+        <div class="cave-scene">
+            <!-- 洞穴主体 -->
+            <div class="cave">
+                <div class="cave-opening"></div>
+            </div>
+
+            <!-- 洞外世界 -->
+            <div class="outside-world"></div>
+
+            <!-- 太阳 -->
+            <div class="sun"></div>
+            <div class="sun-rays">
+                <div class="ray"></div>
+                <div class="ray"></div>
+                <div class="ray"></div>
+                <div class="ray"></div>
+                <div class="ray"></div>
+                <div class="ray"></div>
+                <div class="ray"></div>
+                <div class="ray"></div>
+                <div class="ray"></div>
+                <div class="ray"></div>
+                <div class="ray"></div>
+                <div class="ray"></div>
+            </div>
+
+            <!-- 火堆 -->
+            <div class="fire">
+                <div class="flame"></div>
+            </div>
+
+            <!-- 矮墙 -->
+            <div class="wall"></div>
+
+            <!-- 搬运工 -->
+            <div class="porter"></div>
+
+            <!-- 器物 -->
+            <div class="objects">
+                <div class="object">🏺</div>
+                <div class="object">🗿</div>
+                <div class="object">🪵</div>
+            </div>
+
+            <!-- 影子 -->
+            <div class="shadows">
+                <div class="shadow"></div>
+                <div class="shadow"></div>
+                <div class="shadow"></div>
+            </div>
+
+            <!-- 囚徒 -->
+            <div class="prisoners">
+                <div class="prisoner"></div>
+                <div class="prisoner"></div>
+                <div class="prisoner"></div>
+            </div>
+
+            <!-- 锁链 -->
+            <div class="chains">
+                <div class="chain"></div>
+                <div class="chain"></div>
+                <div class="chain"></div>
+            </div>
+
+            <!-- 通道/阶梯 -->
+            <div class="passage"></div>
+
+            <!-- 哲学家（上升中） -->
+            <div class="philosopher"></div>
+
+            <!-- 哲学家在洞外 -->
+            <div class="philosopher-outside"></div>
+
+            <!-- 标注 -->
+            <div class="annotation cave-annotation">
+                <span class="annotation-label">🕳️ 洞穴</span>
+                可见世界（Visible Realm）
+                <span class="annotation-meaning">感官可以感知的世界，充满变化与幻象</span>
+            </div>
+
+            <div class="annotation shadow-annotation">
+                <span class="annotation-label">👥 影子</span>
+                现象 / 表象
+                <span class="annotation-meaning">感官经验，我们误以为是真实</span>
+            </div>
+
+            <div class="annotation fire-annotation">
+                <span class="annotation-label">🔥 火光</span>
+                太阳的仿效
+                <span class="annotation-meaning">不完美的光源，制造幻象</span>
+            </div>
+
+            <div class="annotation prisoner-annotation">
+                <span class="annotation-label">⛓️ 囚徒</span>
+                未经教育的人
+                <span class="annotation-meaning">被感官局限束缚，不知真实</span>
+            </div>
+
+            <div class="annotation passage-annotation">
+                <span class="annotation-label">🪜 通道</span>
+                哲学教育之路
+                <span class="annotation-meaning">灵魂转向（περιαγωγή）的过程</span>
+            </div>
+
+            <div class="annotation sun-annotation">
+                <span class="annotation-label">☀️ 太阳</span>
+                善的理念（Form of the Good）
+                <span class="annotation-meaning">最高理念，真理与知识的源泉</span>
+            </div>
+
+            <div class="annotation sun-philosopher">
+                <span class="annotation-label">🧑‍🏫 哲学家</span>
+                认识真理后返回
+                <span class="annotation-meaning">解放他人，哲学家的社会责任</span>
+            </div>
+
+            <!-- 连接线 -->
+            <div class="connector cave-line"></div>
+            <div class="connector shadow-line"></div>
+            <div class="connector fire-line"></div>
+            <div class="connector prisoner-line"></div>
+            <div class="connector passage-line"></div>
+            <div class="connector sun-line"></div>
+            <div class="connector sun-phil-line"></div>
+        </div>
+
+        <!-- 解放之旅流程 -->
+        <div class="section-title">
+            <h2>解放之旅 · The Journey of Liberation</h2>
+            <p>从黑暗走向光明，从无知走向知识</p>
+        </div>
+
+        <div class="journey-flow">
+            <div class="flow-step">
+                <div class="flow-icon">⛓️</div>
+                <div class="flow-text">
+                    <div class="flow-label">束缚</div>
+                    <div class="flow-desc">囚徒被锁链束缚，只能看到影子</div>
+                </div>
+            </div>
+            
+            <div class="flow-arrow">→</div>
+            
+            <div class="flow-step">
+                <div class="flow-icon">🔓</div>
+                <div class="flow-text">
+                    <div class="flow-label">挣脱</div>
+                    <div class="flow-desc">被释放，转身看到火光</div>
+                </div>
+            </div>
+            
+            <div class="flow-arrow">→</div>
+            
+            <div class="flow-step">
+                <div class="flow-icon">😫</div>
+                <div class="flow-text">
+                    <div class="flow-label">痛苦</div>
+                    <div class="flow-desc">眼睛不适应，想要回到熟悉</div>
+                </div>
+            </div>
+            
+            <div class="flow-arrow">→</div>
+            
+            <div class="flow-step">
+                <div class="flow-icon">🪜</div>
+                <div class="flow-text">
+                    <div class="flow-label">攀登</div>
+                    <div class="flow-desc">艰难走出洞穴</div>
+                </div>
+            </div>
+            
+            <div class="flow-arrow">→</div>
+            
+            <div class="flow-step">
+                <div class="flow-icon">🌅</div>
+                <div class="flow-text">
+                    <div class="flow-label">适应</div>
+                    <div class="flow-desc">先看倒影，再看星空</div>
+                </div>
+            </div>
+            
+            <div class="flow-arrow">→</div>
+            
+            <div class="flow-step">
+                <div class="flow-icon">☀️</div>
+                <div class="flow-text">
+                    <div class="flow-label">直视太阳</div>
+                    <div class="flow-desc">认识善的理念</div>
+                </div>
+            </div>
+            
+            <div class="flow-arrow">→</div>
+            
+            <div class="flow-step">
+                <div class="flow-icon">↩️</div>
+                <div class="flow-text">
+                    <div class="flow-label">返回</div>
+                    <div class="flow-desc">回到洞穴解放他人</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 图例说明 -->
+        <div class="section-title">
+            <h2>寓言解读 · Symbolism</h2>
+            <p>每个元素都有深刻的哲学含义</p>
+        </div>
+
+        <div class="legend">
+            <div class="legend-card">
+                <div class="legend-icon">🕳️</div>
+                <div class="legend-title">洞穴 · The Cave</div>
+                <div class="legend-desc">
+                    地下洞穴象征着我们所生活的感官世界。
+                    囚徒从出生起就被束缚其中，从未见过外面的真实世界。
+                </div>
+                <div class="legend-philosophy">
+                    哲学含义：可见世界（Visible Realm）—— 感官可以感知，但充满变化与幻象
+                </div>
+            </div>
+
+            <div class="legend-card">
+                <div class="legend-icon">👥</div>
+                <div class="legend-title">影子 · The Shadows</div>
+                <div class="legend-desc">
+                    墙上的影子是囚徒唯一能看到的"现实"。
+                    他们给影子命名、讨论影子的变化规律，却不知这只是幻象。
+                </div>
+                <div class="legend-philosophy">
+                    哲学含义：现象（Phenomena）—— 我们误以为感官经验就是真实
+                </div>
+            </div>
+
+            <div class="legend-card">
+                <div class="legend-icon">🔥</div>
+                <div class="legend-title">火光 · The Fire</div>
+                <div class="legend-desc">
+                    洞穴中的火堆照亮了器物，制造出影子。
+                    它是太阳的仿效，但只是不完美的光源。
+                </div>
+                <div class="legend-philosophy">
+                    哲学含义：感官世界的光源 —— 制造幻象，而非揭示真实
+                </div>
+            </div>
+
+            <div class="legend-card">
+                <div class="legend-icon">⛓️</div>
+                <div class="legend-title">锁链 · The Chains</div>
+                <div class="legend-desc">
+                    囚徒被锁链束缚，无法转头，只能面向墙壁。
+                    这象征着感官的局限、偏见和习惯的束缚。
+                </div>
+                <div class="legend-philosophy">
+                    哲学含义：无知的束缚 —— 限制我们认识真实的能力
+                </div>
+            </div>
+
+            <div class="legend-card">
+                <div class="legend-icon">🪜</div>
+                <div class="legend-title">通道 · The Passage</div>
+                <div class="legend-desc">
+                    通往洞外的阶梯象征着哲学教育之路。
+                    攀登过程艰难、痛苦，需要逐步适应光明。
+                </div>
+                <div class="legend-philosophy">
+                    哲学含义：灵魂转向（περιαγωγή）—— 教育不是灌输，而是转向
+                </div>
+            </div>
+
+            <div class="legend-card">
+                <div class="legend-icon">☀️</div>
+                <div class="legend-title">太阳 · The Sun</div>
+                <div class="legend-desc">
+                    洞外的太阳是一切光明的源泉，使万物可见。
+                    它是囚徒最终要认识的最高实在。
+                </div>
+                <div class="legend-philosophy">
+                    哲学含义：善的理念（Form of the Good）—— 最高理念，真理与知识的源泉
+                </div>
+            </div>
+
+            <div class="legend-card">
+                <div class="legend-icon">🧑‍🎓</div>
+                <div class="legend-title">哲学家 · The Philosopher</div>
+                <div class="legend-desc">
+                    获得自由的囚徒代表哲学家。
+                    他经历了痛苦的教育过程，最终认识了真理。
+                </div>
+                <div class="legend-philosophy">
+                    哲学含义：受过教育的人 —— 能够认识理念世界
+                </div>
+            </div>
+
+            <div class="legend-card">
+                <div class="legend-icon">↩️</div>
+                <div class="legend-title">返回洞穴 · The Return</div>
+                <div class="legend-desc">
+                    哲学家必须返回洞穴，去解放其他囚徒。
+                    但他在黑暗中看不清，会被误解甚至迫害。
+                </div>
+                <div class="legend-philosophy">
+                    哲学含义：哲学家的社会责任 —— 用知识帮助他人，即使不被理解
+                </div>
+            </div>
+        </div>
+
+        <!-- 两个世界的对比 -->
+        <div class="section-title">
+            <h2>两个世界 · Two Realms</h2>
+            <p>柏拉图对现实的根本划分</p>
+        </div>
+
+        <div class="legend">
+            <div class="legend-card" style="border-color: rgba(233, 69, 96, 0.4);">
+                <div class="legend-icon">🌑</div>
+                <div class="legend-title" style="color: #e94560;">可见世界 · Visible Realm</div>
+                <div class="legend-desc">
+                    <strong>洞穴内的世界</strong><br>
+                    • 感官可以感知<br>
+                    • 变化、暂时、不完美<br>
+                    • 意见（δόξα）的对象<br>
+                    • 影子、幻象、现象
+                </div>
+                <div class="legend-philosophy">
+                    我们日常生活中的世界，但不是最真实的存在
+                </div>
+            </div>
+
+            <div class="legend-card" style="border-color: rgba(129, 199, 132, 0.4);">
+                <div class="legend-icon">☀️</div>
+                <div class="legend-title" style="color: #81c784;">可知领域 · Intelligible Realm</div>
+                <div class="legend-desc">
+                    <strong>洞穴外的世界</strong><br>
+                    • 理性才能把握<br>
+                    • 永恒、不变、完美<br>
+                    • 知识（ἐπιστήμη）的对象<br>
+                    • 理念、形式、真实存在
+                </div>
+                <div class="legend-philosophy">
+                    哲学家通过理性认识的真正实在
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>
+                📚 GFN1000 · In Dialogue with Nature · 柏拉图洞穴寓言示意图<br>
+                <small>
+                    Plato, <em>Republic</em>, Book VII · 
+                    "教育不是把知识放入灵魂，而是把灵魂转向正确的方向。"
+                </small>
+            </p>
+        </footer>
+    </div>
+</body>
+</html>

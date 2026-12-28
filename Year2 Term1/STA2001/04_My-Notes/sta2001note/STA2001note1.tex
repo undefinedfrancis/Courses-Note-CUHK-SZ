@@ -1,0 +1,483 @@
+\documentclass[11pt,a4paper]{article}
+
+% ============================================================
+% Packages
+% ============================================================
+\usepackage[
+a4paper,
+left=1.8cm,
+right=1.8cm,
+top=2.2cm,
+bottom=2.2cm
+]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{bm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[inline]{enumitem}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{hyperref}
+\usepackage[nameinlink,capitalise]{cleveref}
+\usepackage{enumitem}
+\usepackage{tikz-cd}
+\usepackage{float}
+
+
+\usetikzlibrary{patterns.meta}
+\usetikzlibrary{decorations.pathreplacing}
+\usetikzlibrary{shapes.geometric}
+\usetikzlibrary{positioning}
+
+\setlength{\parindent}{0pt}
+
+% Uncomment the following two lines if you want Chinese text
+% and compile with XeLaTeX.
+% \usepackage[UTF8]{ctex}
+% \setCJKmainfont{FandolSong-Regular}
+
+% ============================================================
+% Hyperref setup
+% ============================================================
+\hypersetup{
+	colorlinks=true,
+	linkcolor=blue!55!black,
+	citecolor=green!45!black,
+	urlcolor=blue!65!black,
+	pdftitle={PDF Tittle},
+	pdfauthor={Your Name}
+}
+
+% ============================================================
+% Boxed theorem and definition
+% ============================================================
+
+% Create the main shared counter through the boxed theorem
+\definecolor{skybg}{HTML}{EAF4FB}
+\definecolor{skyframe}{HTML}{5B9BD5}
+\definecolor{skytitle}{HTML}{2E5F8A}
+
+\newtcbtheorem[number within=section]
+{theorem}{Theorem}
+{
+	enhanced,
+	breakable,
+	boxrule=0.8pt,
+	colback=skybg,
+	colframe=skyframe,
+	colbacktitle=skyframe,
+	coltitle=white,
+	fonttitle=\bfseries,
+	left=8pt,
+	right=8pt,
+	top=8pt,
+	bottom=8pt,
+	before skip=10pt,
+	after skip=10pt
+}
+{thm}
+
+% Definition uses the same counter as theorem
+\definecolor{mintbg}{HTML}{EAF7F0}
+\definecolor{mintframe}{HTML}{4FAE8A}
+\definecolor{minttitle}{HTML}{2E7D5B}
+\definecolor{rodred}{RGB}{190,105,105}
+\definecolor{rodgreen}{RGB}{103,158,119}
+\definecolor{rodblue}{RGB}{105,128,181}
+\definecolor{eigorange}{RGB}{222,151,62}
+\definecolor{gsGreen}{RGB}{55,130,95}
+\definecolor{gsBlue}{RGB}{55,115,190}
+\definecolor{gsRed}{RGB}{190,70,65}
+\definecolor{gsPurple}{RGB}{125,80,160}
+\definecolor{gsOrange}{RGB}{220,145,45}
+\definecolor{normalpurple}{RGB}{125,80,160}
+\definecolor{selfblue}{RGB}{75,120,180}
+\definecolor{unitaryorange}{RGB}{210,135,55}
+\definecolor{overlapgreen}{RGB}{105,160,115}
+
+\newtcbtheorem[use counter from=theorem]
+{definition}{Definition}
+{
+	enhanced,
+	breakable,
+	boxrule=0.8pt,
+	colback=mintbg,
+	colframe=mintframe,
+	colbacktitle=mintframe,
+	coltitle=white,
+	fonttitle=\bfseries,
+	left=8pt,
+	right=8pt,
+	top=8pt,
+	bottom=8pt,
+	before skip=10pt,
+	after skip=10pt
+}
+{def}
+
+% ============================================================
+% Plain theorem environments using the same counter
+% ============================================================
+
+\makeatletter
+
+\theoremstyle{plain}
+\newtheorem{proposition}[tcb@cnt@theorem]{Proposition}
+\newtheorem{lemma}[tcb@cnt@theorem]{Lemma}
+\newtheorem{corollary}[tcb@cnt@theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{example}[tcb@cnt@theorem]{Example}
+
+\theoremstyle{remark}
+\newtheorem{remark}[tcb@cnt@theorem]{Remark}
+
+\makeatother
+
+
+% ============================================================
+% Boxes
+% ============================================================
+
+
+\newtcolorbox{keyidea}{
+	breakable,
+	colback=purple!4,
+	colframe=purple!55!pink,
+	title=Key Idea,
+	fonttitle=\bfseries
+}
+
+\definecolor{coralbg}{HTML}{FDF1EC}
+\definecolor{coralframe}{HTML}{E8926B}
+\definecolor{coraltitle}{HTML}{C05B36}
+
+\newtcolorbox{warningbox}{
+	breakable,
+	colback=coralbg,
+	colframe=coralframe,
+	colbacktitle=coralframe,
+	title=Warning,
+	fonttitle=\bfseries
+}
+
+\definecolor{lavenderbg}{HTML}{F3F0FA}
+\definecolor{lavenderframe}{HTML}{9B8AC4}
+\definecolor{lavendertitle}{HTML}{6C5B9E}
+
+\newtcolorbox{notationbox}[1][Notation]{
+	enhanced,
+	breakable,
+	boxrule=0.8pt,
+	colback=lavenderbg,
+	colframe=lavenderframe,
+	colbacktitle=lavenderframe,
+	coltitle=white,
+	fonttitle=\bfseries,
+	title={#1},
+	left=8pt,
+	right=8pt,
+	top=8pt,
+	bottom=8pt,
+	before skip=10pt,
+	after skip=10pt
+}
+
+\newtcolorbox{derivationbox}{
+	breakable,
+	colback=green!3,
+	colframe=green!45!black,
+	title=Derivation,
+	fonttitle=\bfseries
+}
+
+% ============================================================
+% Commands
+% ============================================================
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\D}{\mathrm{D}}
+\newcommand{\grad}{\nabla}
+\newcommand{\J}{\mathrm{J}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\softmax}{\operatorname{softmax}}
+\newcommand{\ReLU}{\operatorname{ReLU}}
+\newcommand{\ip}[2]{\left\langle #1,#2\right\rangle}
+\newcommand{\froip}[2]{\left\langle #1,#2\right\rangle_F}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\transpose}{^{\mathsf T}}
+\newcommand{\placeholder}[1]{%
+	\par\medskip
+	\noindent
+	\fbox{\parbox{0.95\linewidth}{\textbf{To be completed:} #1}}
+	\par\medskip
+}
+\newcommand{\basisnode}[1]{%
+	\begin{gathered}
+		V\\[-0.3em]
+		{\scriptstyle #1}
+	\end{gathered}
+}
+
+\newcommand{\blockcell}[1]{\rule[-1.5em]{0pt}{3.5em}\mathmakebox[5.5em][c]{#1}}
+% ============================================================
+% Proof style
+% ============================================================
+\renewcommand{\proofname}{\textnormal{\textbf{\underline{Proof}}}}
+
+\newenvironment{solution}
+{\begin{proof}[\textnormal{\textbf{\underline{Sol}}}]}
+	{\end{proof}}
+	
+	
+	
+
+% ============================================================
+% Title
+% ============================================================
+\title{\textbf{STA2001 Notes}}
+\author{Francis LU}
+\date{Lecture 1}
+
+% ============================================================
+% Document
+% ============================================================
+\begin{document}
+	
+	\maketitle
+	
+	\section{Set Theory}
+
+	\begin{itemize}
+		\item $\emptyset$: the empty set
+		\item $S$: the universal set ($\Omega$ in other textbooks)
+		\item $E$ is a subset of $F$ (written $E \subset F$) if all elements of $E$ are also elements in $F$.
+		\item Two sets $E$ and $F$ are said to be equal if $E \subset F$ and $F \subset E$.
+		\item The union $E \cup F$ consists of all the elements that belong to $E$, to $F$, or to both $E$ and $F$.
+		\item The intersection $E \cap F$ consists of all the elements that belong to both $E$ and $F$.
+		\item Two sets $E$ and $F$ are said to be \textit{mutually exclusive} if $E \cap F = \emptyset$.
+		\item $E^c$ (the complement of $E$) denotes all the elements in $S$ that are not in $E$.
+	\end{itemize}
+
+	% ============================================================
+	% Properties of Set Operations
+	% ============================================================
+
+	\subsection{Properties of Set Operations}
+
+	% --- Commutative Laws ---
+	\begin{theorem}{Commutative Laws}{commutative}
+		For any sets $A$ and $B$:
+		\[
+			A \cup B = B \cup A, \qquad A \cap B = B \cap A.
+		\]
+	\end{theorem}
+
+	% --- Associative Laws ---
+	\begin{theorem}{Associative Laws}{associative}
+		For any sets $A$, $B$, and $C$:
+		\[
+			(A \cup B) \cup C = A \cup (B \cup C), \qquad (A \cap B) \cap C = A \cap (B \cap C).
+		\]
+	\end{theorem}
+
+	% --- Distributive Laws ---
+	\begin{theorem}{Distributive Laws}{distributive}
+		For any sets $A$, $B$, and $C$:
+		\[
+			A \cap (B \cup C) = (A \cap B) \cup (A \cap C), \qquad A \cup (B \cap C) = (A \cup B) \cap (A \cup C).
+		\]
+	\end{theorem}
+
+	% --- De Morgan's Laws ---
+	\begin{theorem}{De Morgan's Laws}{demorgan}
+		For any sets $A$ and $B$:
+		\[
+			(A \cup B)^c = A^c \cap B^c, \qquad (A \cap B)^c = A^c \cup B^c.
+		\]
+	\end{theorem}
+
+	\subsection{Set Functions}
+
+	\begin{itemize}
+		\item Let $\mathcal{F}$ be a collection of events of $S$.
+		\item When $S$ has a finite number of elements, $\mathcal{F}$ is often the set of all subsets of $S$.
+	\end{itemize}
+
+	\begin{example}
+		Let $S = \{a, b, c\}$. Let $\mathcal{F}$ be the set of all subsets of $S$:
+		\[
+			\mathcal{F} = \bigl\{\emptyset,\; \{a\},\; \{b\},\; \{c\},\; \{a,b\},\; \{a,c\},\; \{b,c\},\; \{a,b,c\}\bigr\}.
+		\]
+		Here $\mathcal{F}$ contains the empty set, all singletons, all pairs, and $S$ itself.
+
+		A real-valued \textbf{set function} maps elements of $\mathcal{F}$ (subsets of $S$) to the real numbers.
+	\end{example}
+
+	\begin{example}
+		Let $S = \{a, b, c\}$ and $\mathcal{F}$ be the set of all subsets of $S$. For any $A \in \mathcal{F}$, define the set function $N(A)$ as the number of elements in $A$.
+		\[
+			N(\emptyset) = 0, \quad N(\{a\}) = N(\{b\}) = N(\{c\}) = 1, \quad N(\{a,b\}) = 2, \quad N(\{a,b,c\}) = 3.
+		\]
+		Here $N(\cdot)$ maps elements in $\mathcal{F}$ to numbers in $\{0, 1, 2, 3\}$.
+	\end{example}
+
+	\begin{example}
+		Let $S = \{(x,y) : 0 \le x \le a,\; 0 \le y \le b\}$ be a rectangle in $\R^2$. Let $\mathcal{F}$ be the set of all rectangles contained in $S$. For any rectangle
+		\[
+			R = \{(x,y) : x_1 \le x \le x_2,\; y_1 \le y \le y_2\} \subset S,
+		\]
+		define the set function
+		\[
+			A(R) = (x_2 - x_1)(y_2 - y_1)
+		\]
+		as the area of the rectangle $R$. Here $A$ maps $\mathcal{F}$ to numbers in $[0, ab]$.
+	\end{example}
+
+	\section{Axioms of Probability}
+
+	\subsection{Fundamental Concepts}
+
+	\begin{definition}{Experiment}{experiment}
+		An \textbf{experiment} is any procedure that has a well-defined set of outcomes, and can be repeated indefinitely under the same conditions.
+	\end{definition}
+
+	\begin{definition}{Random Experiment}{random_experiment}
+		A \textbf{random experiment} is an experiment with more than one possible outcome.
+	\end{definition}
+
+	\begin{definition}{Sample Space}{sample_space}
+		Given a random experiment, the collection of all possible outcomes is called the \textbf{sample space}, denoted by $S$.
+	\end{definition}
+
+	\begin{itemize}
+		\item $S$ contains all the possible outcomes of an experiment.
+		\item $\omega$ denotes an outcome of an experiment.
+		\item An experiment can have:
+		\begin{itemize}
+			\item A \textbf{finite} number of outcomes: $S = \{\omega_1, \ldots, \omega_n\}$,
+			\item A \textbf{countable} number of outcomes: $S = \{\omega_1, \omega_2, \omega_3, \ldots\}$,
+			\item An \textbf{uncountable} number of outcomes, e.g.\ $S = \{\omega : 0 \le \omega \le 1\}$.
+		\end{itemize}
+	\end{itemize}
+
+	\begin{definition}{Event}{event}
+		Given a sample space $S$, an \textbf{event} $A$ is a set that contains part of the outcomes in $S$, i.e.\ $A \subset S$.
+	\end{definition}
+
+	\subsection{Probability as a Set Function}
+
+	\begin{itemize}
+		\item In probability, we are interested in assigning numbers in $[0,1]$ to a collection $\mathcal{F}$ of subsets of $S$ known as \textbf{events}.
+		\item A \textbf{probability} $P$ is a set function from $\mathcal{F}$ to $[0,1]$.
+		\item We will follow an \textit{axiomatic approach} for the behaviour of $P$.
+	\end{itemize}
+
+	\subsection{Kolmogorov Axioms}
+
+	The following axioms allow us to define probability in a consistent way.
+
+	\begin{theorem}{Axiom of Non-negativity}{nonnegativity}
+		If $A \subset S$, then $P(A) \ge 0$.
+	\end{theorem}
+
+	\begin{theorem}{Axiom of Normalization}{normalization}
+		$P(S) = 1$.
+	\end{theorem}
+
+	\begin{theorem}{Axiom of Additivity}{additivity}
+		If $A_1, A_2, \ldots$ are \textbf{mutually exclusive} sets, then
+		\[
+			P(A_1 \cup A_2 \cup \cdots \cup A_n) = P(A_1) + P(A_2) + \cdots + P(A_n)
+		\]
+		for all $n \ge 1$.
+	\end{theorem}
+
+	\begin{remark}
+		$A_1, A_2, \ldots$ are said to be \textbf{mutually exclusive} if $A_i \cap A_j = \emptyset$ for all $i \ne j$.
+	\end{remark}
+
+	\begin{warningbox}
+		This set of axioms was first proposed by \textbf{Andrey Kolmogorov} in 1933. He is the father of modern probability theory.
+	\end{warningbox}
+
+	\begin{remark}
+		You can think of A1, A2, A3 as some fundamental properties (or axioms) that are satisfied by all probability models.
+		These axioms have been carefully chosen and they have many profound implications.
+		The axioms do not tell us how to assign probabilities to events, but they insist that probabilities are assigned in a \textit{consistent} way.
+		In practice, probabilities are assigned via experiments or under reasonable assumptions.
+	\end{remark}
+
+	\subsection{Examples}
+
+	\begin{example}[Discrete Sample Space]
+		Let $S = \{h, t\}$ be the sample space corresponding to the experiment of tossing a single coin, where $h$ represents heads and $t$ represents tails.
+
+		The relevant subsets of $S$ are $\emptyset$, $\{h\}$, $\{t\}$, and $\{h,t\}$.
+
+		If the coin is fair, we assign
+		\[
+			P(\{h\}) = P(\{t\}) = 0.5, \quad P(\emptyset) = 0, \quad P(\{h,t\}) = 1.
+		\]
+		These assignments agree with Axioms A1, A2, and A3.
+	\end{example}
+
+	\begin{example}[Continuous Sample Space]
+		Let $S = \{(x,y) : 0 \le x \le 1,\; 0 \le y \le 1\}$ be the unit square. For each rectangle
+		\[
+			A = \{(x,y) : x_1 \le x \le x_2,\; y_1 \le y \le y_2\} \subset S,
+		\]
+		define the probability
+		\[
+			P(A) = (x_2 - x_1)(y_2 - y_1).
+		\]
+
+		\begin{itemize}
+			\item For each $z \in [0,1]$, let $A_z = \{(x,y) : x = z,\; 0 \le y \le 1\}$ be a vertical line segment.
+			\item Then $P(A_z) = 0$ since it has zero area.
+			\item Notice that $S = \bigcup_{z \in [0,1]} A_z$, and $A_x \cap A_z = \emptyset$ for all $x \ne z$, so the sets $\{A_z : z \in [0,1]\}$ are mutually exclusive.
+		\end{itemize}
+
+		\begin{warningbox}
+			Can we apply Axiom~A3? If we do, we get
+			\[
+				1 = P(S) = P\!\Bigl(\bigcup_{z \in [0,1]} A_z\Bigr) = \sum_{z \in [0,1]} P(A_z) = 0.
+			\]
+			This is a contradiction! The issue is that we applied Axiom~A3 to an \textbf{uncountable} collection of disjoint subsets. Axiom~A3 only guarantees countable additivity.
+		\end{warningbox}
+	\end{example}
+
+	\subsection{Properties of Probability}
+
+	The following useful properties can all be derived from the Kolmogorov axioms.
+
+	\begin{theorem}{Complement Rule}{complement}
+		For any event $A$,
+		\[
+			P(A^c) = 1 - P(A).
+		\]
+		In particular, $P(\emptyset) = 0$ and $P(A) \le 1$ for all $A$.
+	\end{theorem}
+
+	\begin{theorem}{Monotonicity}{monotonicity}
+		If $A \subset B$, then
+		\[
+			P(A) \le P(B).
+		\]
+	\end{theorem}
+
+	\begin{theorem}{Inclusion--Exclusion (Two Sets)}{inclusion_exclusion}
+		For any events $A$ and $B$,
+		\[
+			P(A \cup B) = P(A) + P(B) - P(A \cap B).
+		\]
+		In particular, $P(A \cup B) \le P(A) + P(B)$.
+	\end{theorem}
+
+	\begin{keyidea}
+		\textbf{Challenge:} Find an inclusion--exclusion formula for $P(A \cup B \cup C)$.
+	\end{keyidea}
+
+\end{document}

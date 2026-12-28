@@ -1,0 +1,667 @@
+% ============================================================
+% LN1 --- Propositional Logic
+% Detailed English study notes based on the professor's slides.
+% ============================================================
+
+% ----------------------------------------------------------------
+\section{Why Logic?}
+% ----------------------------------------------------------------
+
+Mathematics needs \emph{rigorous proof} --- not just pictures or
+intuition.  The professor opens with two demonstrations.
+
+\subsection{A Good Proof: The Pythagorean Theorem}
+
+Cut a right triangle with legs $a,b$ and hypotenuse $c$ into five
+pieces.  Rearrange them to form (i)~a square of side $c$ and
+(ii)~squares of sides $a$ and~$b$.  The area match forces
+$a^2+b^2=c^2$.
+
+74 different proofs exist at \texttt{cut-the-knot.org}.
+
+\subsection{A Bad Proof: $65=63$}
+
+The same ``rearrangement'' trick applied to a $5\times 13$ rectangle
+appears to produce a $8\times 8$ square.  The hidden flaw: the
+two ``diagonal'' pieces do not actually meet --- there is a thin
+gap whose area is exactly~$1$.
+
+\begin{remark}
+Pictures can be misleading.  We need a formal system.
+\end{remark}
+
+\subsection{Euclid's Axiomatic Method (c.\ 300 BC)}
+
+Start with \textbf{axioms} (self-evident truths, taken for granted),
+then use \textbf{logic} to deduce \textbf{theorems}.  Euclid's five
+postulates for geometry include: draw a straight line, extend a line,
+draw a circle, all right angles are equal, and the parallel postulate.
+
+% ----------------------------------------------------------------
+\section{Statements (Propositions)}
+% ----------------------------------------------------------------
+
+\begin{definition}[Statement]
+A \textbf{statement} (or \textbf{proposition}) is a sentence that is
+either \textbf{true} or \textbf{false}, but not both.
+\end{definition}
+
+\begin{example}
+$2+2=4$ \; (True), \quad $3\times 3=8$ \; (False),
+\quad ``787009911 is prime'' \; (True).
+\end{example}
+
+\begin{remark}[Non-examples]
+$x+y>0$ and $x^2+y^2=z^2$ are \textbf{not} statements --- their
+truth depends on the values of the variables.  (They become
+\emph{predicates} in first-order logic.)
+\end{remark}
+
+% ----------------------------------------------------------------
+\section{Logical Operators}
+% ----------------------------------------------------------------
+
+Operators build new statements from existing ones.
+
+\subsection{NOT ($\neg$)}
+
+\begin{center}
+\begin{tabular}{cc}
+\toprule
+$P$ & $\neg P$ \\
+\midrule
+T & F \\
+F & T \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+$\neg P$ is true iff $P$ is false.
+
+\subsection{AND ($\wedge$)}
+
+\begin{center}
+\begin{tabular}{ccc}
+\toprule
+$P$ & $Q$ & $P\wedge Q$ \\
+\midrule
+T & T & T \\
+T & F & F \\
+F & T & F \\
+F & F & F \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+$P\wedge Q$ is true only when \emph{both} are true.
+
+\subsection{OR ($\vee$)}
+
+\begin{center}
+\begin{tabular}{ccc}
+\toprule
+$P$ & $Q$ & $P\vee Q$ \\
+\midrule
+T & T & T \\
+T & F & T \\
+F & T & T \\
+F & F & F \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+$P\vee Q$ is true when \emph{at least one} is true (inclusive OR).
+
+\subsection{Compound Statements}
+
+Let $p$ = ``it is hot'', $q$ = ``it is sunny''.
+\begin{itemize}[leftmargin=1.5em]
+\item ``It is hot and sunny'': $p\wedge q$.
+\item ``It is not hot but sunny'': $\neg p\wedge q$.
+\item ``It is neither hot nor sunny'': $\neg p\wedge\neg q$.
+  (Equivalently $\neg(p\vee q)$ by De Morgan.)
+\end{itemize}
+
+% ----------------------------------------------------------------
+\section{More Operators: XOR and Majority}
+% ----------------------------------------------------------------
+
+We can define as many operators as we like.  Two important ones:
+
+\subsection{Exclusive-Or ($\oplus$)}
+
+$P\oplus Q$ is true when exactly one of $P,Q$ is true.
+
+\begin{center}
+\begin{tabular}{ccc}
+\toprule
+$P$ & $Q$ & $P\oplus Q$ \\
+\midrule
+T & T & F \\
+T & F & T \\
+F & T & T \\
+F & F & F \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Majority Function $M(P,Q,R)$}
+
+$M$ is true when \emph{at least two} of three inputs are true.
+
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+$P$ & $Q$ & $R$ & $M(P,Q,R)$ \\
+\midrule
+T & T & T & T \\
+T & T & F & T \\
+T & F & T & T \\
+T & F & F & F \\
+F & T & T & T \\
+F & T & F & F \\
+F & F & T & F \\
+F & F & F & F \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% ----------------------------------------------------------------
+\section{Constructing Any Operator from $\neg$, $\wedge$, $\vee$}
+% ----------------------------------------------------------------
+
+Given a truth table, how do we build a formula using only $\neg$,
+$\wedge$, $\vee$ that matches it?
+
+\subsection{Idea~1: Look at True Rows (DNF)}
+
+For each row where the output is \textbf{true}, write a
+\emph{conjunction} that is true only for that input row
+(literal $= $ variable if T, $\neg$variable if F).
+Then \textbf{OR} them all together.
+
+\begin{example}[XOR via Idea~1]
+True rows: $(P{=}F, Q{=}T)$ and $(P{=}T, Q{=}F)$.
+\[
+  P\oplus Q \;=\; (\neg P\wedge Q)\;\vee\;(P\wedge\neg Q).
+\]
+\end{example}
+
+\subsection{Idea~2: Look at False Rows (CNF)}
+
+For each row where the output is \textbf{false}, write a
+\emph{disjunction} that is false only for that input.
+Then \textbf{AND} them all together.
+
+\begin{example}[Majority via Idea~2]
+False rows give three disjunctions; AND them:
+\[
+  M = (P\vee Q\vee R)\wedge(\neg P\vee Q\vee R)
+      \wedge(\neg P\vee\neg Q\vee R)\wedge\cdots
+\]
+(The full CNF has four clauses.)
+\end{example}
+
+\begin{remark}
+Idea~1 yields \textbf{disjunctive normal form} (DNF);
+Idea~2 yields \textbf{conjunctive normal form} (CNF).
+Both use only $\neg,\wedge,\vee$, proving these three operators
+are \textbf{functionally complete}.
+\end{remark}
+
+% ----------------------------------------------------------------
+\section{Logical Equivalence}
+% ----------------------------------------------------------------
+
+\begin{definition}[Logical Equivalence]
+Two statements $P$ and $Q$ are \textbf{logically equivalent}
+($P\equiv Q$) iff they have the \emph{same truth table}.
+\end{definition}
+
+One can \emph{always} check equivalence by brute-force truth table
+($2^n$ rows for $n$ variables).  In practice, we prefer algebraic
+manipulation using established rules.
+
+% ----------------------------------------------------------------
+\section{De Morgan's Laws}
+% ----------------------------------------------------------------
+
+\begin{theorem}[De Morgan]
+\[
+  \neg(P\wedge Q) \;\equiv\; \neg P\;\vee\;\neg Q,
+  \qquad
+  \neg(P\vee Q) \;\equiv\; \neg P\;\wedge\;\neg Q.
+\]
+\end{theorem}
+
+\begin{proof}
+Verify by truth table (all four input rows give matching outputs on
+both sides).  Alternatively, note that $P\wedge Q$ is true exactly
+when neither $\neg P$ nor $\neg Q$ is true, so its negation holds
+when at least one of $\neg P$, $\neg Q$ holds.
+\end{proof}
+
+\begin{example}[Natural Language]
+Statement: ``Tom is on the football team \textbf{and} the basketball
+team.''
+
+Negation: ``Tom is not on the football team \textbf{or} not on the
+basketball team.''
+
+\emph{Not} ``Tom is not on the football team \textbf{and} not on the
+basketball team'' --- that would require \emph{both} to be false,
+but the negation only needs \emph{at least one} to be false.
+\end{example}
+
+\begin{example}
+``783477841 is divisible by 7 \textbf{or} 11.''
+
+Negation: ``783477841 is \textbf{not} divisible by 7 \textbf{and}
+\textbf{not} divisible by 11.''
+\end{example}
+
+\begin{remark}
+In both cases, the inner operator \emph{flips} ($\wedge\leftrightarrow\vee$)
+and $\neg$ pushes inward.  This pattern generalizes to arbitrary
+quantifiers in first-order logic.
+\end{remark}
+
+% ----------------------------------------------------------------
+\section{Logical Rules and Simplification}
+% ----------------------------------------------------------------
+
+The professor provides a reference table of equivalences
+($\sim = \neg$; \textsf{t} = tautology; \textsf{c} = contradiction):
+
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{ll}
+\toprule
+\textbf{Law} & \textbf{Identity} \\
+\midrule
+Involution      & $\neg(\neg P) \equiv P$ \\
+Domination      & $P\vee\textsf{t}\equiv\textsf{t}$, \;
+                   $P\wedge\textsf{c}\equiv\textsf{c}$ \\
+Idempotent      & $P\vee P\equiv P$, \; $P\wedge P\equiv P$ \\
+Commutative     & $P\vee Q\equiv Q\vee P$ \\
+Associative     & $(P\vee Q)\vee R\equiv P\vee(Q\vee R)$ \\
+Distributive    & $P\vee(Q\wedge R)\equiv(P\vee Q)\wedge(P\vee R)$ \\
+De Morgan       & $\neg(P\wedge Q)\equiv\neg P\vee\neg Q$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{example}[Simplification]
+\begin{align*}
+  \neg(\neg P\wedge Q)
+  &\equiv \neg(\neg P)\;\vee\;\neg Q \quad\text{(De Morgan)}\\
+  &\equiv P\;\vee\;\neg Q.
+\end{align*}
+\end{example}
+
+% ----------------------------------------------------------------
+\section{Tautology and Contradiction}
+% ----------------------------------------------------------------
+
+\begin{definition}
+A \textbf{tautology} is a statement that is true under \emph{every}
+truth assignment.
+A \textbf{contradiction} is a statement that is false under
+\emph{every} truth assignment (the negation of a tautology).
+\end{definition}
+
+\begin{example}
+$P\vee\neg P$ is a tautology; \; $P\wedge\neg P$ is a contradiction.
+\end{example}
+
+\begin{remark}
+In general, determining whether a formula is a contradiction
+(\textbf{satisfiability problem}) is computationally hard --- one of
+the most important problems in computer science.
+\end{remark}
+
+% ----------------------------------------------------------------
+\section{Conditional Statement (If\ldots then\ldots)}
+% ----------------------------------------------------------------
+
+\begin{definition}[Implication]
+$P\Rightarrow Q$ (``if $P$ then $Q$'') is defined by:
+
+\begin{center}
+\begin{tabular}{ccc}
+\toprule
+$P$ & $Q$ & $P\Rightarrow Q$ \\
+\midrule
+T & T & T \\
+T & F & \textbf{F} \\
+F & T & T \\
+F & F & T \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The \emph{only} case where $P\Rightarrow Q$ is false is
+$P$~true and $Q$~false.
+\end{definition}
+
+\begin{remark}[Convention]
+``If we don't say anything wrong, it is not false, and thus true.''
+When $P$ is false (hypothesis not met), the implication is
+\textbf{vacuously true} regardless of~$Q$.
+\end{remark}
+
+\subsection{Key Equivalence: If-Then as Or}
+
+\begin{theorem}
+$P\Rightarrow Q \;\equiv\; \neg P\;\vee\; Q.$
+\end{theorem}
+
+\begin{proof}
+Check the truth table: both sides differ only when $P$~T, $Q$~F,
+where both are false.  All other rows match.
+\end{proof}
+
+\subsection{Negation of If-Then}
+
+$\neg(P\Rightarrow Q) \;\equiv\; P\;\wedge\;\neg Q.$
+
+\begin{example}
+``If you eat an apple everyday, then you have no toothache.''
+
+Negation: ``You eat an apple everyday \textbf{but} you \textbf{do
+have} toothache.''
+\end{example}
+
+% ----------------------------------------------------------------
+\section{Contrapositive}
+% ----------------------------------------------------------------
+
+\begin{definition}
+The \textbf{contrapositive} of $P\Rightarrow Q$ is
+$\neg Q\Rightarrow\neg P$.
+\end{definition}
+
+\begin{theorem}[Contrapositive is Equivalent]
+$P\Rightarrow Q \;\equiv\; \neg Q\Rightarrow\neg P.$
+\end{theorem}
+
+\begin{proof}
+\begin{align*}
+  \neg Q\Rightarrow\neg P
+  &\equiv \neg(\neg Q)\;\vee\;\neg P \quad\text{(if-then as or)}\\
+  &\equiv Q\;\vee\;\neg P
+  \equiv \neg P\;\vee\; Q
+  \equiv P\Rightarrow Q.
+\end{align*}
+\end{proof}
+
+\begin{example}
+Statement: ``If $x$ is even, then $x^2$ is even.''
+Contrapositive: ``If $x^2$ is odd, then $x$ is odd.''
+
+The contrapositive is often \emph{easier} to prove.
+\end{example}
+
+% ----------------------------------------------------------------
+\section{If, Only If, If and Only If}
+% ----------------------------------------------------------------
+
+\begin{definition}
+\begin{itemize}[leftmargin=1.5em]
+\item $R$ \textbf{if} $S$: \;$S\Rightarrow R$ \;
+  ($S$ is a \textbf{sufficient} condition for $R$).
+\item $R$ \textbf{only if} $S$: \;$R\Rightarrow S$ \;
+  ($S$ is a \textbf{necessary} condition for $R$).
+\item $R$ \textbf{if and only if} $S$ (iff):
+  \;$R\Leftrightarrow S$, i.e.\ $R\Rightarrow S$ \textbf{and}
+  $S\Rightarrow R$.
+\end{itemize}
+\end{definition}
+
+\begin{theorem}
+$P\Leftrightarrow Q \;\equiv\; (P\Rightarrow Q)\;\wedge\;(Q\Rightarrow
+P)
+\;\equiv\; (P\wedge Q)\;\vee\;(\neg P\wedge\neg Q).$
+\end{theorem}
+
+\begin{remark}[Math vs.\ English]
+``If you don't clean your room, then you can't watch a DVD.''
+In everyday English this also \emph{means}
+``If you clean your room, then you can watch a DVD,''
+but in \emph{mathematics} it does \textbf{not} --- the mathematical
+statement only says what happens when the condition is met.
+Always translate natural language carefully!
+\end{remark}
+
+% ----------------------------------------------------------------
+\section{Arguments and Validity}
+% ----------------------------------------------------------------
+
+\begin{definition}[Argument]
+An \textbf{argument} is a sequence of statements.
+All but the last are \textbf{assumptions} (hypotheses);
+the last is the \textbf{conclusion}.
+\end{definition}
+
+\begin{definition}[Validity]
+An argument is \textbf{valid} iff \emph{whenever all assumptions are
+true, the conclusion is also true}.
+\end{definition}
+
+\begin{example}
+\textbf{Assumptions}: If today is Wednesday, then yesterday was
+Tuesday. \; Today is Wednesday.
+\textbf{Conclusion}: Yesterday was Tuesday.
+
+This is valid: whenever both assumptions hold, the conclusion
+necessarily holds.
+\end{example}
+
+% ----------------------------------------------------------------
+\section{Modus Ponens and Modus Tollens}
+% ----------------------------------------------------------------
+
+\subsection{Modus Ponens (Method of Affirming)}
+
+\[
+  P,\quad P\Rightarrow Q \quad\vdash\quad Q.
+\]
+If $P$ is true and $P$ implies $Q$, then $Q$ is true.
+
+\begin{example}
+``If typhoon, then class cancelled.''\; + \;``Typhoon.'\;
+$\Rightarrow$ \;Class cancelled.
+\end{example}
+
+\subsection{Modus Tollens (Method of Denying)}
+
+\[
+  \neg Q,\quad P\Rightarrow Q \quad\vdash\quad \neg P.
+\]
+If $Q$ is false and $P$ implies $Q$, then $P$ must be false.
+
+\begin{example}
+``If typhoon, then class cancelled.'\; + \;``Class not cancelled.'\;
+$\Rightarrow$ \;No typhoon.
+\end{example}
+
+% ----------------------------------------------------------------
+\section{Common Logical Fallacies}
+% ----------------------------------------------------------------
+
+The following are \textbf{not} valid inference rules.
+
+\begin{example}[Affirming the Consequent]
+$Q,\; P\Rightarrow Q \;\not\vdash\; P$.
+
+``If you are a fish, then you drink water. \;
+You drink water. \; Therefore you are a fish.'' \;
+\textbf{Invalid --- the conclusion does not follow.}
+\end{example}
+
+\begin{example}[Denying the Antecedent]
+$\neg P,\; P\Rightarrow Q \;\not\vdash\; \neg Q$.
+
+``If you are a fish, then you drink water. \;
+You are not a fish. \; Therefore you do not drink water.'' \;
+\textbf{Invalid --- you could drink water for other reasons.}
+\end{example}
+
+\begin{remark}
+To \emph{disprove} validity, one counterexample suffices.
+Build a truth-table row where all assumptions are true but the
+conclusion is false.
+\end{remark}
+
+% ----------------------------------------------------------------
+\section{The Liar Puzzle: Proof by Contradiction}
+% ----------------------------------------------------------------
+
+\begin{remark}[The Liar Puzzle]
+A (truth-teller) and B (liar or truth-teller) speak:
+\begin{itemize}[leftmargin=1.5em]
+\item A says: ``B is a truth-teller.''
+\item B says: ``A and I are of opposite type.''
+\end{itemize}
+Determine the types of A and B.
+\end{remark}
+
+\begin{proof}[Solution (by contradiction)]
+Suppose A is a truth-teller.  Then what A says is true, so B is a
+truth-teller.  But then B's statement (``A and I are of opposite
+type'') must also be true --- yet A and B are both truth-tellers,
+\emph{not} opposite.  Contradiction.
+
+Therefore A is a \textbf{liar}.  A's statement ``B is a
+truth-teller'' is false, so B is also a \textbf{liar}.
+Check: B says ``A and I are opposite type'' --- both are liars,
+so they are \emph{not} opposite, and B's statement is indeed false.
+Consistent. \qed
+\end{proof}
+
+% ----------------------------------------------------------------
+\section{Exercises with Solutions}
+% ----------------------------------------------------------------
+
+\begin{exercise}[From Lecture --- XOR Formula]
+Write $P\oplus Q$ using only $\neg$, $\wedge$, $\vee$.
+\end{exercise}
+
+\begin{proof}[Solution]
+Using Idea~1 (true rows are $(F,T)$ and $(T,F)$):
+\[
+  P\oplus Q \;=\; (\neg P\wedge Q)\;\vee\;(P\wedge\neg Q).
+\]
+\end{proof}
+
+\begin{exercise}[From Lecture --- Majority CNF]
+Write $M(P,Q,R)$ (majority function) in CNF using only $\neg$,
+$\wedge$, $\vee$.
+\end{exercise}
+
+\begin{proof}[Solution]
+The four false rows are $(T,F,F)$, $(F,T,F)$, $(F,F,T)$, $(F,F,F)$.
+For each, negate the input: $(\neg P\vee Q\vee R) \wedge
+(P\vee\neg Q\vee R) \wedge (P\vee Q\vee\neg R) \wedge
+(P\vee Q\vee R)$.
+\end{proof}
+
+\begin{exercise}[From Lecture --- Equivalence Check]
+Is the argument
+$(P\Rightarrow Q),\; (Q\Rightarrow R),\; (R\Rightarrow P)
+\;\vdash\; P\wedge Q\wedge R$
+valid?
+\end{exercise}
+
+\begin{proof}[Solution]
+\textbf{Invalid.}  Counterexample: $P{=}T$, $Q{=}T$, $R{=}F$.
+
+All three premises are true ($T{\Rightarrow}T$, $T{\Rightarrow}F$
+is \textbf{false} --- wait, $Q{\Rightarrow}R = T{\Rightarrow}F = F$).
+Let us re-check: actually we need \emph{all} premises true.
+
+$P{=}T$, $Q{=}F$, $R{=}F$:
+$P{\Rightarrow}Q = F$ --- premise not all true.
+
+In fact the only row where all three premises hold is
+$P{=}Q{=}R{=}T$, where the conclusion is also true.
+However, $P{=}Q{=}R{=}F$ gives $P{\Rightarrow}Q = T$,
+$Q{\Rightarrow}R = T$, $R{\Rightarrow}P = T$, all true ---
+but the conclusion $P{\wedge}Q{\wedge}R = F$.
+
+\textbf{Counterexample}: $P{=}Q{=}R{=}F$. \;\textbf{Invalid.}
+\end{proof}
+
+\begin{exercise}[From Lecture --- Affirming the Consequent]
+Show that $(P\Rightarrow Q),\; Q \;\vdash\; P$ is invalid.
+\end{exercise}
+
+\begin{proof}[Solution]
+Take $P{=}F$, $Q{=}T$.  Then $P\Rightarrow Q = T$ and $Q = T$
+(both assumptions true), but $P = F$ (conclusion false).
+\end{proof}
+
+\begin{exercise}[Adapted]
+Prove using only truth tables: $\neg(P\Rightarrow Q) \equiv P\wedge\neg Q$.
+\end{exercise}
+
+\begin{proof}[Solution]
+\begin{center}
+\begin{tabular}{cccccc}
+\toprule
+$P$ & $Q$ & $\neg Q$ & $P\Rightarrow Q$ & $\neg(P\Rightarrow Q)$ & $P\wedge\neg Q$ \\
+\midrule
+T & T & F & T & F & F \\
+T & F & T & F & T & T \\
+F & T & F & T & F & F \\
+F & F & T & T & F & F \\
+\bottomrule
+\end{tabular}
+\end{center}
+Columns 5 and 6 are identical for all rows, so the equivalence holds.
+\end{proof}
+
+\begin{exercise}[New Practice]
+Translate into propositional logic and determine validity:
+``If it rains, the ground is wet. \; The ground is not wet.
+\; Therefore it did not rain.''
+\end{exercise}
+
+\begin{proof}[Solution]
+Let $P$ = ``it rains'', $Q$ = ``ground is wet''.
+Assumptions: $P\Rightarrow Q$ and $\neg Q$.
+Conclusion: $\neg P$.
+
+This is \textbf{modus tollens}, which is \textbf{valid}.
+Formally: $\neg Q$ is true $\Rightarrow$ by $P\Rightarrow Q\equiv\neg P\vee Q$,
+we get $\neg P$.
+\end{proof}
+
+% ----------------------------------------------------------------
+\section{Summary}
+% ----------------------------------------------------------------
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{ll}
+\toprule
+\textbf{Topic} & \textbf{Key Takeaway} \\
+\midrule
+Statements & True or False; variables alone are not statements \\
+$\neg,\wedge,\vee$ & Basic operators; truth tables define them \\
+XOR, Majority & Can be built from $\neg,\wedge,\vee$ \\
+Completeness & DNF (true rows $\vee$) and CNF (false rows $\wedge$) \\
+Equivalence & Same truth table; checkable by enumeration \\
+De Morgan & $\neg(P\wedge Q)\equiv\neg P\vee\neg Q$ (and dual) \\
+Simplification & Use De Morgan, distributive, involution, etc. \\
+Tautology / Contradiction & Always true / always false \\
+$\Rightarrow$ & False only when $P$ true, $Q$ false; $\equiv\neg P\vee Q$ \\
+Contrapositive & $\neg Q\Rightarrow\neg P \equiv P\Rightarrow Q$ \\
+If, Only If, Iff & Sufficient / necessary / both \\
+Modus Ponens & $P,\;P\Rightarrow Q\;\vdash\;Q$ \\
+Modus Tollens & $\neg Q,\;P\Rightarrow Q\;\vdash\;\neg P$ \\
+Fallacies & Affirming consequent / denying antecedent are \emph{invalid} \\
+Contradiction & Assume $\neg P$; derive a contradiction $\Rightarrow P$ \\
+\bottomrule
+\end{tabular}
+\end{center}

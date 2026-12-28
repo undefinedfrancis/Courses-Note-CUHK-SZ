@@ -1,0 +1,454 @@
+\documentclass[11pt,a4paper]{article}
+
+% ============================================================
+% Packages
+% ============================================================
+\usepackage[
+a4paper,
+left=1.8cm,
+right=1.8cm,
+top=2.2cm,
+bottom=2.2cm
+]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{bm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[inline]{enumitem}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{hyperref}
+\usepackage[nameinlink,capitalise]{cleveref}
+\usepackage{float}
+
+\setlength{\parindent}{0pt}
+
+% ============================================================
+% Hyperref setup
+% ============================================================
+\hypersetup{
+	linkcolor=blue!55!black,
+	citecolor=green!45!black,
+	urlcolor=blue!65!black,
+	pdftitle={STA2001 Lecture 3 Notes},
+	pdfauthor={Francis LU}
+}
+
+% ============================================================
+% Boxed theorem and definition
+% ============================================================
+
+% Create the main shared counter through the boxed theorem
+\definecolor{skybg}{HTML}{EAF4FB}
+\definecolor{skyframe}{HTML}{5B9BD5}
+\definecolor{skytitle}{HTML}{2E5F8A}
+
+\newtcbtheorem[number within=section]
+{theorem}{Theorem}
+{
+	enhanced,
+	breakable,
+	boxrule=0.8pt,
+	colback=skybg,
+	colframe=skyframe,
+	colbacktitle=skyframe,
+	coltitle=white,
+	fonttitle=\bfseries,
+	left=8pt,
+	right=8pt,
+	top=8pt,
+	bottom=8pt,
+	before skip=10pt,
+	after skip=10pt
+}
+{thm}
+
+% Definition uses the same counter as theorem
+\definecolor{mintbg}{HTML}{EAF7F0}
+\definecolor{mintframe}{HTML}{4FAE8A}
+\definecolor{minttitle}{HTML}{2E7D5B}
+
+\newtcbtheorem[use counter from=theorem]
+{definition}{Definition}
+{
+	enhanced,
+	breakable,
+	boxrule=0.8pt,
+	colback=mintbg,
+	colframe=mintframe,
+	colbacktitle=mintframe,
+	coltitle=white,
+	fonttitle=\bfseries,
+	left=8pt,
+	right=8pt,
+	top=8pt,
+	bottom=8pt,
+	before skip=10pt,
+	after skip=10pt
+}
+{def}
+
+% ============================================================
+% Plain theorem environments using the same counter
+% ============================================================
+
+\makeatletter
+\theoremstyle{plain}
+\newtheorem{proposition}[tcb@cnt@theorem]{Proposition}
+\newtheorem{lemma}[tcb@cnt@theorem]{Lemma}
+\newtheorem{corollary}[tcb@cnt@theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{example}[tcb@cnt@theorem]{Example}
+
+\theoremstyle{remark}
+\newtheorem{remark}[tcb@cnt@theorem]{Remark}
+
+\makeatother
+
+% ============================================================
+% Boxes
+% ============================================================
+
+\newtcolorbox{keyidea}{
+	breakable,
+	colback=purple!4,
+	colframe=purple!55!pink,
+	title=Key Idea,
+	fonttitle=\bfseries
+}
+
+\definecolor{coralbg}{HTML}{FDF1EC}
+\definecolor{coralframe}{HTML}{E8926B}
+\definecolor{coraltitle}{HTML}{C05B36}
+
+\newtcolorbox{warningbox}{
+	breakable,
+	colback=coralbg,
+	colframe=coralframe,
+	colbacktitle=coralframe,
+	title=Warning,
+	fonttitle=\bfseries
+}
+
+\newtcolorbox{derivationbox}{
+	breakable,
+	colback=green!3,
+	colframe=green!45!black,
+	title=Derivation,
+	fonttitle=\bfseries
+}
+
+% ============================================================
+% Commands
+% ============================================================
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\dd}{\mathrm{d}}
+
+% ============================================================
+% Proof style
+% ============================================================
+\renewcommand{\proofname}{\textnormal{\textbf{\underline{Proof}}}}
+
+\newenvironment{solution}
+{\begin{proof}[\textnormal{\textbf{\underline{Sol}}}]}
+	{\end{proof}}
+
+% ============================================================
+% Title
+% ============================================================
+\title{\textbf{STA2001 Notes}}
+\author{Francis LU}
+\date{Lecture 3: Conditional Probability \& Independence}
+
+% ============================================================
+% Document
+% ============================================================
+\begin{document}
+
+\maketitle
+
+% ============================================================
+% Section 1: Review
+% ============================================================
+\section{Review: Counting Techniques}
+
+\begin{itemize}
+	\item \textbf{Ordering with replacement:} $n^r$ ways to choose $r$ items from $n$ types, where repetition is allowed and order matters.
+	\item \textbf{Permutation (order, no replacement):}
+	\[
+		{}_{n}P_{r} = \frac{n!}{(n-r)!}
+	\]
+	\item \textbf{Combination (subset, no replacement):}
+	\[
+		\binom{n}{r} = {}_{n}C_{r} = \frac{n!}{(n-r)!\,r!}
+	\]
+	\item \textbf{Multinomial coefficient:}
+	\[
+		\binom{n}{n_1, n_2, \ldots, n_m}
+		= \frac{n!}{n_1!\, n_2!\, \cdots\, n_m!},
+		\qquad n_1 + n_2 + \cdots + n_m = n.
+	\]
+\end{itemize}
+
+% ============================================================
+% Section 2: Conditional Probability
+% ============================================================
+\section{Conditional Probability}
+
+\begin{definition}{Conditional Probability}{cond_prob}
+	Let $A, B \subset S$ with $P(B) > 0$. The \textbf{conditional probability} of $A$ given $B$ is
+	\[
+		P(A \mid B) \;:=\; \frac{P(A \cap B)}{P(B)}.
+	\]
+\end{definition}
+
+\begin{keyidea}
+	\textbf{Intuition:} Conditioning on $B$ means we \emph{shrink} the sample space from $S$ to $B$. Only outcomes inside $B$ are possible, and among those, we ask what fraction also belong to $A$.
+\end{keyidea}
+
+\begin{remark}
+	Terminology: $P(A)$ is called the \textbf{prior} probability; $P(A \mid B)$ is the \textbf{posterior} probability of $A$ after learning that $B$ occurred.
+\end{remark}
+
+\begin{remark}[Abuse of Notation]
+	Strictly speaking, $P(\cdot \mid B)$ is a new probability measure on the restricted sample space $B$. That is,
+	\[
+		B \supseteq A \cap B \;\longmapsto\; P(A \mid B) = \frac{P(A \cap B)}{P(B)}.
+	\]
+	We reuse the symbol $P$ for this new measure; this is standard but technically an abuse of notation.
+\end{remark}
+
+\begin{example}[Dice Sum]
+	Toss two dice. Let $A = \{\text{sum is } 8\}$ and $B = \{\text{first die is } 3\}$.
+	\begin{itemize}
+		\item $P(A) = 5/36$.
+		\item The outcomes in $B$ are $(3,1),(3,2),\ldots,(3,6)$ --- six equally likely outcomes.
+		\item Among these, only $(3,5)$ gives sum~$8$, so
+		\[
+			P(A \mid B) = \frac{1}{6}.
+		\]
+	\end{itemize}
+\end{example}
+
+\begin{example}[Two-Child Problem]
+	A family has two children, chosen at random from $S = \{(b,b),\, (b,g),\, (g,b),\, (g,g)\}$, each equally likely. Given that one child is a boy, what is the probability that the other child is a girl?
+	\begin{itemize}
+		\item $B = \{(b,b),\, (b,g),\, (g,b)\}$ (at least one boy).
+		\item $A = \{(b,g),\, (g,b)\}$ (one boy and one girl).
+		\item
+		\[
+			P(A \mid B) = \frac{2}{3}.
+		\]
+	\end{itemize}
+\end{example}
+
+% --- Axioms ---
+\subsection{Axioms of Conditional Probability}
+
+For any event $B$ with $P(B) > 0$, the function $P(\cdot \mid B)$ satisfies:
+\begin{enumerate}[label=\textbf{A\arabic*}]
+	\item \textbf{Non-negativity:} $P(A \mid B) \ge 0$.
+	\item \textbf{Normalization:} $P(B \mid B) = 1$.
+	\item \textbf{Countable additivity:} If $A_1 \cap B,\, A_2 \cap B, \ldots$ are mutually exclusive, then
+	\[
+		P\!\left(\bigcup_{i=1}^{n} A_i \;\Big|\; B\right) = \sum_{i=1}^{n} P(A_i \mid B), \qquad n \ge 1.
+	\]
+\end{enumerate}
+
+\begin{remark}
+	Every ``ordinary'' probability is a special conditional probability:
+	\[
+		P(A) = P(A \mid S).
+	\]
+\end{remark}
+
+% ============================================================
+% Section 3: Multiplicative Law
+% ============================================================
+\section{Multiplicative Law}
+
+\begin{theorem}{The Multiplicative Law}{mult_law}
+	If $P(B) > 0$, then
+	\[
+		P(A \cap B) = P(A \mid B)\,P(B).
+	\]
+	Symmetrically, if $P(A) > 0$, then
+	\[
+		P(A \cap B) = P(B \mid A)\,P(A).
+	\]
+\end{theorem}
+
+\begin{derivationbox}
+	\textbf{Proof.} Multiply both sides of $P(A \mid B) = P(A \cap B)/P(B)$ by $P(B)$.
+\end{derivationbox}
+
+\begin{example}[Urn: Two Red Balls]
+	An urn contains 4 red and 3 blue balls. Two balls are drawn \emph{without replacement}. Find $P(\text{both red})$.
+	\begin{itemize}
+		\item Let $R_1 = \{\text{first ball is red}\}$, $R_2 = \{\text{second ball is red}\}$.
+		\item $P(R_1) = 4/7$.
+		\item Given $R_1$, there are 3 red left among 6, so $P(R_2 \mid R_1) = 3/6$.
+		\item By the Multiplicative Law:
+		\[
+			P(R_1 \cap R_2) = P(R_1)\,P(R_2 \mid R_1) = \frac{4}{7} \cdot \frac{3}{6} = \frac{2}{7}.
+		\]
+	\end{itemize}
+\end{example}
+
+\begin{warningbox}
+	Can $P(A \mid B)$ exceed~$1$ or be negative? No --- $P(\cdot \mid B)$ is itself a valid probability distribution, so $0 \le P(A \mid B) \le 1$ for all $A$.
+\end{warningbox}
+
+\begin{example}[Numeric Computation]
+	$P(A) = 0.4$, $P(B) = 0.5$, $P(A \cap B) = 0.3$. Then
+	\[
+		P(A \mid B) = \frac{0.3}{0.5} = 0.6, \qquad
+		P(B \mid A) = \frac{0.3}{0.4} = 0.75.
+	\]
+\end{example}
+
+% ============================================================
+% Section 4: Independence
+% ============================================================
+\section{Independence}
+
+\begin{definition}{Independence of Two Events}{indep}
+	Two events $A$ and $B$ are \textbf{independent} if
+	\[
+		P(A \mid B) = P(A).
+	\]
+	Equivalently,
+	\[
+		P(A \cap B) = P(A)\,P(B).
+	\]
+	We write $A \perp B$.
+\end{definition}
+
+\begin{keyidea}
+	Independence means ``knowing $B$ happened gives no information about $A$.'' In general, $P(A \mid B) \ne P(A)$; independence is the special case where they are equal.
+\end{keyidea}
+
+% --- Complement ---
+\begin{theorem}{Independence and Complements}{indep_complement}
+	If $A$ is independent of $B$, then $A$ is independent of $B^c$.
+\end{theorem}
+
+\begin{derivationbox}
+	\textbf{Proof sketch.} Start from $P(A \cap B) = P(A)P(B)$ and use
+	\[
+		P(A) = P(A \cap B) + P(A \cap B^c),
+	\]
+	which follows from $B$ and $B^c$ being mutually exclusive.
+	Solve for $P(A \cap B^c) = P(A)\bigl(1 - P(B)\bigr) = P(A)\,P(B^c)$.
+\end{derivationbox}
+
+% --- Independence vs Mutual Exclusivity ---
+\begin{warningbox}
+	\textbf{Independence $\ne$ Mutual Exclusivity.}
+	\begin{itemize}
+		\item \textbf{Mutually exclusive:} $P(A \cap B) = 0$.
+		\item \textbf{Independent:} $P(A \cap B) = P(A)\,P(B)$.
+	\end{itemize}
+	If $P(A) > 0$ and $P(B) > 0$, and $A, B$ are mutually exclusive, then $P(A \cap B) = 0 \ne P(A)\,P(B)$, so they are \emph{not} independent. These two concepts are \textbf{opposites} in a sense: mutual exclusivity means $B$ \emph{rules out} $A$, while independence means $B$ has \emph{no effect} on $A$.
+\end{warningbox}
+
+% ============================================================
+% Section 5: Pairwise vs Mutual Independence
+% ============================================================
+\section{Pairwise vs.\ Mutual Independence}
+
+\begin{definition}{Mutual Independence of $n$ Events}{mutual_indep}
+	Events $E_1, \ldots, E_n$ are \textbf{mutually independent} if for every $2 \le r \le n$ and every choice of indices $\{i_1, \ldots, i_r\} \subseteq \{1, \ldots, n\}$,
+	\[
+		P(E_{i_1} \cap \cdots \cap E_{i_r})
+		= P(E_{i_1})\,\cdots\,P(E_{i_r}).
+	\]
+\end{definition}
+
+\begin{warningbox}
+	\textbf{For $n = 3$, mutual independence requires $7$ equations:}
+	\begin{enumerate}
+		\item $P(E_1 \cap E_2) = P(E_1)P(E_2)$
+		\item $P(E_1 \cap E_3) = P(E_1)P(E_3)$
+		\item $P(E_2 \cap E_3) = P(E_2)P(E_3)$
+		\item $P(E_1 \cap E_2 \cap E_3) = P(E_1)P(E_2)P(E_3)$
+	\end{enumerate}
+	Equations (1)--(3) are \textbf{pairwise independence}; equation (4) is the additional requirement for \textbf{mutual independence}. Pairwise alone is \textbf{not enough}.
+\end{warningbox}
+
+\begin{example}[Classic Dice Counterexample]
+	Roll two fair dice. Define:
+	\begin{itemize}
+		\item $E_7 = \{\text{sum is } 7\}$, \quad
+		$F_4 = \{\text{first die is } 4\}$, \quad
+		$S_3 = \{\text{second die is } 3\}$.
+	\end{itemize}
+	\textbf{Check pairwise:}
+	\begin{itemize}
+		\item $P(E_7) = 6/36 = 1/6$.
+		\item $P(F_4) = 1/6$, \; $P(E_7 \cap F_4) = 1/36 = (1/6)(1/6)$ \;\checkmark
+		\item $P(S_3) = 1/6$, \; $P(E_7 \cap S_3) = 1/36 = (1/6)(1/6)$ \;\checkmark
+		\item $P(F_4 \cap S_3) = 1/36 = (1/6)(1/6)$ \;\checkmark
+	\end{itemize}
+	So $E_7$, $F_4$, $S_3$ are \textbf{pairwise independent}.
+
+	\textbf{Check mutual:} If both $F_4$ and $S_3$ occur, the dice show $(4,3)$, whose sum is $7$. So
+	\[
+		P(E_7 \mid F_4 \cap S_3) = 1 \ne \frac{1}{6} = P(E_7).
+	\]
+	Equivalently, $P(E_7 \cap F_4 \cap S_3) = 1/36 \ne (1/6)^3 = 1/216$.
+	Therefore the three events are \textbf{not mutually independent}.
+\end{example}
+
+\begin{keyidea}
+	\textbf{The number of equations for mutual independence of $n$ events:}
+	\[
+		\binom{n}{2} + \binom{n}{3} + \cdots + \binom{n}{n} = 2^n - n - 1.
+	\]
+	For $n=3$: $2^3 - 3 - 1 = 4$ equations (3 pairwise + 1 triple).
+\end{keyidea}
+
+% ============================================================
+% Section 6: Properties of Mutually Independent Events
+% ============================================================
+\section{Properties of Mutually Independent Events}
+
+If $E_1, E_2, E_3$ are \textbf{mutually independent}, then:
+
+\begin{theorem}{Independence with Intersection}{indep_intersect}
+	$E_1$ and $(E_2 \cap E_3)$ are independent.
+\end{theorem}
+
+\begin{derivationbox}
+	\textbf{Proof.}
+	\begin{align*}
+		P\bigl(E_1 \cap (E_2 \cap E_3)\bigr)
+		&= P(E_1 \cap E_2 \cap E_3) \\
+		&= P(E_1)\,P(E_2)\,P(E_3) \\
+		&= P(E_1)\,P(E_2 \cap E_3).
+	\end{align*}
+\end{derivationbox}
+
+\begin{theorem}{Independence with Union}{indep_union}
+	$E_1$ and $(E_2 \cup E_3)$ are independent.
+\end{theorem}
+
+\begin{derivationbox}
+	\textbf{Proof.}
+	\begin{align*}
+		P\bigl(E_1 \cap (E_2 \cup E_3)\bigr)
+		&= P\bigl((E_1 \cap E_2) \cup (E_1 \cap E_3)\bigr) \\
+		&= P(E_1 \cap E_2) + P(E_1 \cap E_3) - P\bigl((E_1 \cap E_2) \cap (E_1 \cap E_3)\bigr) \\
+		&= P(E_1)P(E_2) + P(E_1)P(E_3) - P(E_1)P(E_2)P(E_3) \\
+		&= P(E_1)\bigl[P(E_2) + P(E_3) - P(E_2)P(E_3)\bigr] \\
+		&= P(E_1)\,P(E_2 \cup E_3).
+	\end{align*}
+\end{derivationbox}
+
+\begin{keyidea}
+	\textbf{General consequence:} If $E_1, \ldots, E_n$ are mutually independent, then $E_1$ is independent of \emph{any event} formed by applying set operations (union, intersection, complement) to $E_2, \ldots, E_n$. In other words, $P(E_1 \mid f(E_2, \ldots, E_n)) = P(E_1)$.
+\end{keyidea}
+
+\end{document}
